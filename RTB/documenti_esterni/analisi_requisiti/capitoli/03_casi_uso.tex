@@ -26,6 +26,11 @@ Dall'analisi del dominio applicativo sono stati individuati i seguenti attori:
     È abilitato a registrare e gestire gli store Shopify della propria organizzazione, avviare scansioni manuali, pianificare scansioni ricorrenti, esplorare lo stato degli snapshot e navigare il grafo delle dipendenze;
     \item \textbf{Temporizzatore (Scheduler):} entità temporale di sistema che avvia automaticamente, al raggiungimento delle scadenze pianificate, i flussi di lavoro durevoli per l'esecuzione delle scansioni periodiche sugli store configurati.
 \end{itemize}
+E i seguenti attori secondari:
+\begin{itemize}
+    \item \textbf{Store Shopify:} sistema esterno che espone tramite API REST e GraphQL le risorse e i dati dello store necessari alle operazioni di scansione svolte da \textbf{Sonar};
+    \item \textbf{Database:} gestisce la persistenza dei dati di \textbf{Sonar}, consentendo la memorizzazione e il recupero delle informazioni relativi agli snapshot e alle scansioni.
+\end{itemize}
 
 \subsection{Casi d'uso}
 
@@ -52,8 +57,8 @@ Dall'analisi del dominio applicativo sono stati individuati i seguenti attori:
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Autenticazione annullata dall'utente o rifiutata dal provider Google: il flusso è esteso da \textbf{UC2.1 - Visualizzazione errore autenticazione OAuth};
-        \item Account Google valido ma non associato ad alcuna organizzazione censita: il flusso è esteso da \textbf{UC2.2 - Visualizzazione errore utente non autorizzato}.
+        \item Autenticazione annullata dall'utente o rifiutata dal provider Google: il flusso è esteso da \textbf{UC1.4 - Visualizzazione errore autenticazione OAuth};
+        \item Account Google valido ma non associato ad alcuna organizzazione censita: il flusso è esteso da \textbf{UC1.5 - Visualizzazione errore utente non autorizzato}.
     \end{itemize}
     \item \textbf{User story associata:} Come utente non autenticato voglio accedere al sistema tramite il mio account Google per consultare e gestire in sicurezza gli store della mia organizzazione.
 \end{itemize}
@@ -88,11 +93,11 @@ Dall'analisi del dominio applicativo sono stati individuati i seguenti attori:
     \item \textbf{User story associata:} Come utente voglio che il sistema riconosca automaticamente la mia organizzazione al termine dell'accesso per operare nel corretto ambiente di lavoro.
 \end{itemize}
 
-\subsubsection{UC2 - Visualizzazione errore di autenticazione}
+\subsubsection{UC1.3 - Visualizzazione errore di autenticazione}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente non autenticato;
     \item \textbf{Descrizione:} Il sistema gestisce il mancato completamento della procedura di accesso notificando l'anomalia all'utente;
-    \item \textbf{Precondizioni:} È stato avviato \textbf{UC1}, ma si è verificata un'anomalia durante l'autorizzazione o la verifica organizzativa;
+    \item \textbf{Precondizioni:} È stato avviato \textbf{UC1.1}, ma si è verificata un'anomalia durante l'autorizzazione o la verifica organizzativa;
     \item \textbf{Postcondizioni:} Nessuna sessione viene attivata e l'utente visualizza un messaggio diagnostico nella schermata di login;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -102,10 +107,10 @@ Dall'analisi del dominio applicativo sono stati individuati i seguenti attori:
     \item \textbf{User story associata:} Come utente non autenticato voglio essere informato in modo chiaro qualora il tentativo di accesso non vada a buon fine.
 \end{itemize}
 
-\subsubsection{UC2.1 - Visualizzazione errore autenticazione OAuth}
+\subsubsection{UC1.4 - Visualizzazione errore autenticazione OAuth}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente non autenticato;
-    \item \textbf{Descrizione:} Specializzazione di \textbf{UC2} relativa al rifiuto, all'annullamento o al fallimento tecnico del flusso di autenticazione presso Google;
+    \item \textbf{Descrizione:} Specializzazione di \textbf{UC1.3} relativa al rifiuto, all'annullamento o al fallimento tecnico del flusso di autenticazione presso Google;
     \item \textbf{Precondizioni:} Durante \textbf{UC1.1} l'utente ha annullato il consenso oppure il provider ha restituito un errore di autenticazione;
     \item \textbf{Postcondizioni:} L'utente viene riportato alla pagina di login con un avviso che invita a ripetere l'accesso;
     \item \textbf{Scenario principale:}
@@ -116,10 +121,10 @@ Dall'analisi del dominio applicativo sono stati individuati i seguenti attori:
     \item \textbf{User story associata:} Come utente non autenticato voglio sapere se l'accesso con Google è stato annullato o non è riuscito per poter riprovare.
 \end{itemize}
 
-\subsubsection{UC2.2 - Visualizzazione errore utente non autorizzato}
+\subsubsection{UC1.5 - Visualizzazione errore utente non autorizzato}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente non autenticato;
-    \item \textbf{Descrizione:} Specializzazione di \textbf{UC2} relativa al caso in cui l'account Google sia valido, ma non risulti censito o associato ad alcuna organizzazione in \textbf{Sonar};
+    \item \textbf{Descrizione:} Specializzazione di \textbf{UC1.3} relativa al caso in cui l'account Google sia valido, ma non risulti censito o associato ad alcuna organizzazione in \textbf{Sonar};
     \item \textbf{Precondizioni:} Il flusso \textbf{UC1.1} ha avuto esito positivo, ma durante \textbf{UC1.2} non viene trovata alcuna associazione a un \textit{tenant};
     \item \textbf{Postcondizioni:} L'eventuale sessione temporanea viene invalidata e l'utente visualizza un messaggio di accesso negato;
     \item \textbf{Scenario principale:}
@@ -216,13 +221,18 @@ Dall'analisi del dominio applicativo sono stati individuati i seguenti attori:
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
-    \item \textbf{Descrizione:} ;
-    \item \textbf{Precondizioni:} ;
-    \item \textbf{Postcondizioni:} ;
+    \item \textbf{Descrizione:} L'utente connette uno store Shopify alla propria account \textbf{Sonar};
+    \item \textbf{Precondizioni:} Il sistema è operativo e l'utente dispone di una sessione autenticata attiva;
+    \item \textbf{Postcondizioni:} Lo store Shopify viene associato all'account utente e l'utente può accedere alle funzionalità integrate;
+    \item \textbf{Estensioni:}
+    \begin{itemize}
+        \item Fallimento della connessione alle API Shopify: il flusso è esteso da \textbf{UC5.4 - Errore di connessione};
+        \item Mancanza del token di accesso necessario alla scansione: il flusso è esteso da \textbf{UC5.5 - Errore mancanza di token}.
+    \end{itemize}
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item ;
-        \item ;
+        \item L'utente seleziona il comando di connessione dello store (\textit{connect shopify}) dall'interfaccia web del sistema;
+        \item Il sistema verifica le credenziali dello store e lo associa all'organizzazione dell'utente;
     \end{enumerate}
-    \item \textbf{User story associata:} .
+    \item \textbf{User story associata:} Come utente autenticato voglio poter collegare il mio store Shopify a Sonar per poter gestire le scansioni e le analisi delle dipendenze.
 \end{itemize}

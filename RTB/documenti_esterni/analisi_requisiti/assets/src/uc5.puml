@@ -5,24 +5,31 @@ skinparam shadowing false
 
 actor "Utente autenticato" as AuthUser
 
+actor "Store Shopify" as ShopifyStore <<system>>
+
 rectangle "Sonar" {
     usecase "UC5 - Scansione store Shopify" as UC5
+    usecase "UC5.1 - Estrazione dati tramite API" as UC5_1
+    usecase "UC5.2 - Acquisizione token di accesso" as UC5_2
 
-    'usecase "UC5.1 - Controllo validità link store Shopify" as UC5_1
+    usecase "UC5.3 - Fallimento estrazione" as UC5_3
+    usecase "UC5.4 - Errore di connessione" as UC5_4
+    usecase "UC5.5 - Errore mancanza di token" as UC5_5
 
-    'usecase "UC5.2 - Visualizzazione\nerrore di autenticazione" as UC5_2
-
-/'
     UC5 ..> UC5_1 : <<include>>
+    UC5_1 ..> UC5_2 : <<include>>
 
-    UC5_2 ..> UC5 : <<extend>>
+    UC5_3 ..> UC5 : <<extend>>
     note on link
       Punti di estensione:
-      - Link del store Shopify non valido
-
+      - Fallimento di connessione
+      - Fallimento nel fornire token
     end note
-'/
+
+    UC5_4 -|> UC5_3
+    UC5_5 -|> UC5_3
 }
 
 AuthUser -- UC5
+UC5_1 -- ShopifyStore
 @enduml
