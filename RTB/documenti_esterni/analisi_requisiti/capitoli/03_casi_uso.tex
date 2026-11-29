@@ -4,7 +4,7 @@
 Questa sezione illustra i casi d'uso delineati a seguito dell'analisi del capitolato d'appalto, del confronto continuo con l'azienda proponente \textit{Halue S.r.l. SB} e delle attività di analisi interne condotte dal gruppo \textit{Git Happens}. \\
 \\
 Ciascun caso d'uso fornisce una descrizione dettagliata delle funzionalità del sistema dal punto di vista degli utenti e delle entità esterne, illustrando come la piattaforma risponde a determinate azioni o scenari operativi. \\
-In conformità con quanto stabilito nel documento \textit{Norme di Progetto} (TODO: inserire sezione una volta scritta), ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt{UC[Numero caso d'uso].[Numero sottocaso d'uso] - [Titolo]} ed è accompagnato dai diagrammi UML di riferimento e da una scheda testuale strutturata nei seguenti campi:
+In conformità con quanto stabilito nel documento \textit{Norme di Progetto}, ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt{UC[Numero caso d'uso].[Numero sottocaso d'uso] - [Titolo]} ed è accompagnato dai diagrammi UML di riferimento e da una scheda testuale strutturata nei seguenti campi:
 \begin{itemize}
     \item \textbf{Identificativo e Titolo:} codice univoco e descrizione sintetica dell'obiettivo funzionale;
     \item \textbf{Attore principale:} entità esterna che avvia e guida attivamente l'interazione con il sistema per soddisfare una propria necessità;
@@ -152,4 +152,77 @@ Dall'analisi del dominio applicativo sono stati individuati i seguenti attori:
         \item Il sistema reindirizza l'utente alla pagina di autenticazione impedendo ulteriori accessi alle risorse protette.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio poter effettuare il logout per chiudere in sicurezza la mia sessione di lavoro.
+\end{itemize}
+
+\subsubsection{UC4 - Connessione di uno store Shopify}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/uc4.png}
+    \caption{UC4 - Connessione di uno store Shopify}
+    \label{fig:uc4}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente connette uno store Shopify alla propria account \textbf{Sonar};
+    \item \textbf{Precondizioni:} Il sistema è operativo e l'utente dispone di una sessione autenticata attiva;
+    \item \textbf{Postcondizioni:} Lo store Shopify viene associato all'account utente e l'utente può accedere alle funzionalità integrate;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona il comando di connessione dello store (\textit{connect shopify}) dall'interfaccia web del sistema;
+        \item Il sistema verifica le credenziali dello store e lo associa all'organizzazione dell'utente;
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio poter collegare il mio store Shopify a Sonar per poter gestire le scansioni e le analisi delle dipendenze.
+\end{itemize}
+
+\subsubsection{UC4.1 - Controllo validità del link allo store Shopify}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente interagisce con il sistema per controllare la validità del link fornito per la connessione allo store Shopify;
+    \item \textbf{Precondizioni:} Il flusso \textbf{UC1} ha avuto esito positivo;
+    \item \textbf{Postcondizioni:} Il sistema verifica la validità del link fornito e lo associa all'utente salvandolo;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema riceve il \textit{link} fornito dall'utente;
+        \item Il sistema verifica la validità del link;;
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente voglio che il sistema verifichi la validità del link fornito e lo associ a me.
+\end{itemize}
+
+\subsubsection{UC4.2 - Link store Shopify non valido}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} Specializzazione di \textbf{UC4} relativa al caso in cui il link del store \textbf{Shopify} non è valido;
+    \item \textbf{Precondizioni:} Il flusso \textbf{UC1} ha avuto esito positivo, ma durante \textbf{UC4} non viene trovata alcuna associazione a un \textit{link} valido ad uno store Shopify;
+    \item \textbf{Postcondizioni:} L'eventuale sessione temporanea viene invalidata e l'utente visualizza un messaggio di invalidità del link fornito;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema rileva che l'utente è autenticato ma non ha fornito un \textit{link} valido;
+        \item Il sistema riporta l'utente alla schermata di connessione dello store Shopify;
+        \item Il sistema visualizza un messaggio che informa l'utente ha fornito un link non valido.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente voglio ricevere un avviso esplicito se il link che ho fornito non è valido.
+\end{itemize}
+
+\subsubsection{UC5 - Scansione store Shopify}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/uc5.png}
+    \caption{UC5 - Scansione store Shopify}
+    \label{fig:uc5}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} ;
+    \item \textbf{Precondizioni:} ;
+    \item \textbf{Postcondizioni:} ;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item ;
+        \item ;
+    \end{enumerate}
+    \item \textbf{User story associata:} .
 \end{itemize}
