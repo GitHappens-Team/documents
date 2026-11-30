@@ -450,8 +450,8 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \item \textbf{Postcondizioni:} La scansione è avviata e registrata come in corso; al suo termine è disponibile un nuovo \textit{snapshot} dello store;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente seleziona il comando di avvio della scansione dal riepilogo dello store;
-        \item Il sistema registra la nuova scansione e ne conferma l'avvio;
+        \item L'utente seleziona, tra gli store della propria organizzazione, quello da scansionare e ne avvia la scansione;
+        \item Il sistema verifica che lo store appartenga all'organizzazione dell'utente, registra la nuova scansione e ne conferma l'avvio;
         \item Il sistema esegue la scansione dello store (\textbf{include UC11.1});
         \item L'utente può seguire l'avanzamento della scansione (\textbf{UC12}).
     \end{enumerate}
@@ -472,7 +472,8 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \item \textbf{Postcondizioni:} È disponibile un nuovo \textit{snapshot} immutabile, che riporta le eventuali parti dello store non acquisite o non analizzabili; le segnalazioni delle regole sono state calcolate;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema acquisisce da Shopify le famiglie di risorse dello store: applicazioni installate, \textit{webhook}, \textit{script tag}, definizioni di \textit{metafield} e \textit{metaobject}, \textit{Functions}, pubblicazioni e temi;
+        \item Il sistema ottiene da Shopify l'accesso allo store con le credenziali registrate, rinnovandolo automaticamente quando è scaduto, senza richiedere l'intervento dell'utente e senza mostrargli i dati di accesso;
+        \item Il sistema acquisisce da Shopify, anche quando gli elenchi sono molto estesi e vengono restituiti in più parti, le famiglie di risorse dello store: applicazioni installate, \textit{webhook}, \textit{script tag}, definizioni di \textit{metafield} e \textit{metaobject}, \textit{Functions}, pubblicazioni e temi;
         \item Il sistema stima l'utilizzo dei \textit{metafield} su un campione di entità, registrando la dimensione del campione e l'incertezza della stima;
         \item Il sistema analizza il codice del tema pubblicato (\textit{template}, \textit{section}, \textit{snippet}, \textit{asset} e \textit{app block}) per individuare i riferimenti alle altre entità, indicando per ciascun file se rientra nel perimetro di analisi o se ne è escluso;
         \item Il sistema costruisce il grafo delle entità e delle dipendenze, includendo gli eventuali flussi di automazione importati dall'utente (\textbf{UC16}) e associando a ogni dipendenza l'origine dell'evidenza e un livello di confidenza (accertato, probabile o ipotizzato);
@@ -483,6 +484,8 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \begin{itemize}
         \item Raggiunto il limite di richieste imposto da Shopify: il sistema sospende temporaneamente l'acquisizione e la riprende automaticamente, senza perdita di dati;
         \item Scansione interrotta (ad esempio per un errore temporaneo): il sistema la riprende dal punto raggiunto, senza ripetere le parti già acquisite;
+        \item Shopify non è raggiungibile o non risponde: il sistema ritenta l'operazione; se la comunicazione resta impossibile, segna la scansione come fallita indicando un errore di connessione;
+        \item Le credenziali registrate vengono rifiutate durante la scansione e l'accesso non può essere rinnovato: il sistema interrompe le richieste a Shopify, segna la scansione come fallita indicandone la causa e invita ad aggiornare le credenziali (\textbf{UC9});
         \item Una famiglia di risorse non può essere acquisita o un file del tema non può essere analizzato: il sistema registra la lacuna con la relativa motivazione e completa lo \textit{snapshot} indicandone la copertura parziale;
         \item Errore che impedisce di proseguire: il sistema segna la scansione come fallita, ne registra la motivazione e non presenta come completo alcuno \textit{snapshot} parziale.
     \end{itemize}
