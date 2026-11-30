@@ -67,8 +67,19 @@ Ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt
 Gli attori identificati nel sistema comprendono l'utente non autenticato, l'utente autenticato (sviluppatore o tech lead associato a un tenant) e il temporizzatore (scheduler) per l'avvio delle scansioni periodiche.
 
 \subsubsection{Diagrammi dei casi d'uso}
-I diagrammi dei casi d'uso sono strumenti di modellazione grafica che permettono di visualizzare in modo chiaro, intuitivo e immediato le funzionalità offerte dal sistema e le relative interazioni con gli attori esterni, senza approfondire i dettagli implementativi di basso livello.
+I diagrammi dei casi d'uso sono strumenti di modellazione grafica che permettono di visualizzare in modo chiaro, intuitivo e immediato le funzionalità offerte dal sistema Sonar e le relative interazioni con gli attori esterni, senza approfondire i dettagli implementativi di basso livello.
+I diagrammi sono realizzati in linguaggio UML mediante \textbf{PlantUML} (modalità \textit{Text-to-UML}) e sono versionati nella repository della documentazione insieme ai sorgenti \LaTeX. Ciascun diagramma è accompagnato dalla relativa scheda testuale del caso d'uso, in modo da garantire la tracciabilità tra modello grafico e specifica descritta nel documento \textit{Analisi dei Requisiti}.
 
+\begin{itemize}
+    \item \textbf{Attori} \\ Gli attori rappresentano le entità esterne che interagiscono con il sistema, avviando o partecipando a un caso d'uso. Nei diagrammi sono raffigurati all'esterno del perimetro del sistema e collegati ai casi d'uso mediante associazioni.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.1\textwidth]{attore.png}
+    \caption{Esempio di attore: }
+    \label{fig:attore-una}
+\end{figure}
+\end{itemize}
 \subsubsection{Requisiti}
 La sezione dei requisiti definisce in modo strutturato l'insieme delle richieste, delle specifiche e dei vincoli operativi che il software deve soddisfare. Essi si suddividono in base alla loro priorità e natura:
 \begin{itemize}
