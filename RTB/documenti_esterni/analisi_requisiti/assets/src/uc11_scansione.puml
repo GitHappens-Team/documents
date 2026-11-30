@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+actor "Temporizzatore" as Scheduler
+actor "Shopify" as Shopify <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC11 - Avvio\nscansione manuale" as UC11
+    usecase "UC14 - Esecuzione\nscansione pianificata" as UC14
+    usecase "UC11.1 - Esecuzione\ndella scansione" as UC11_1
+    usecase "UC11.2 - Visualizzazione errore\nscansione già in corso" as UC11_2
+    usecase "UC11.3 - Visualizzazione errore\ncredenziali scadute o revocate" as UC11_3
+
+    UC11 ..> UC11_1 : <<include>>
+    UC14 ..> UC11_1 : <<include>>
+    UC11_2 ..> UC11 : <<extend>>
+    note on link
+      Scansione dello store
+      già in corso
+    end note
+    UC11_3 ..> UC11 : <<extend>>
+    note on link
+      Credenziali non più valide
+    end note
+}
+
+AuthUser -- UC11
+Scheduler -- UC14
+UC11_1 -- Shopify
+@enduml

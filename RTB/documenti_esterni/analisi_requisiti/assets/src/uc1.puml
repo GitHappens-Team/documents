@@ -4,9 +4,10 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "Utente non autenticato" as User
+actor "Google" as Google <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC1 - Autenticazione\ntramite Google" as UC1
+    usecase "UC1 - Autenticazione" as UC1
     usecase "UC1.1 - Autorizzazione\ntramite provider esterno" as UC1_1
     usecase "UC1.2 - Creazione sessione e\nverifica appartenenza organizzazione" as UC1_2
 
@@ -29,4 +30,5 @@ rectangle "Sonar" {
 }
 
 User -- UC1
+UC1_1 -- Google
 @enduml
