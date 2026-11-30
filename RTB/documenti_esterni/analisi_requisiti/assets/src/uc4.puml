@@ -5,21 +5,38 @@ skinparam shadowing false
 
 actor "Utente autenticato" as AuthUser
 
+actor "Store Shopify" as ShopifyStore <<system>>
+
+actor "Database" as db <<system>>
+
 rectangle "Sonar" {
-    usecase "UC4 - Connessione di uno store Shopify" as UC4
+    usecase "UC4 - Scansione store Shopify" as UC4
+    usecase "UC4.1 - Estrazione dati tramite API" as UC4_1
+    usecase "UC4.2 - Acquisizione token di accesso" as UC4_2
 
-    usecase "UC4.1 - Controllo validità link store Shopify" as UC4_1
+    usecase "UC4.3 - Fallimento estrazione" as UC4_3
+    usecase "UC4.4 - Errore di connessione" as UC4_4
+    usecase "UC4.5 - Errore mancanza di token" as UC4_5
 
-    usecase "UC4.2 - Visualizzazione\nerrore di autenticazione" as UC4_2
+    usecase "UC4.6 - Salvataggio dati estratti" as UC4_6
 
     UC4 ..> UC4_1 : <<include>>
+    UC4_1 ..> UC4_2 : <<include>>
 
-    UC4_2 ..> UC4 : <<extend>>
+    UC4_3 ..> UC4 : <<extend>>
     note on link
       Punti di estensione:
-      - Link del store Shopify non valido
+      - Fallimento di connessione
+      - Fallimento nel fornire token
     end note
+
+    UC4_4 -|> UC4_3
+    UC4_5 -|> UC4_3
+
+    UC4 ..> UC4_6 : <<include>>
 }
 
 AuthUser -- UC4
+UC4_1 -- ShopifyStore
+db -- UC4_6
 @enduml

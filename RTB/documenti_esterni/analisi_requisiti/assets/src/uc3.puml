@@ -6,7 +6,19 @@ skinparam shadowing false
 actor "Utente autenticato" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC3 - Disconnessione dal\nsistema (Logout)" as UC3
+    usecase "UC3 - Connessione di uno store Shopify" as UC3
+
+    usecase "UC3.1 - Controllo validità link store Shopify" as UC3_1
+
+    usecase "UC3.2 - Visualizzazione\nerrore di autenticazione" as UC3_2
+
+    UC3 ..> UC3_1 : <<include>>
+
+    UC3_2 ..> UC3 : <<extend>>
+    note on link
+      Punti di estensione:
+      - Link del store Shopify non valido
+    end note
 }
 
 AuthUser -- UC3

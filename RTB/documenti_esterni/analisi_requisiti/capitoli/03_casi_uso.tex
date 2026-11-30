@@ -136,13 +136,13 @@ E i seguenti attori secondari:
     \item \textbf{User story associata:} Come utente non autorizzato voglio ricevere un avviso esplicito se il mio account Google non è associato ad alcuna organizzazione abilitata.
 \end{itemize}
 
-\subsubsection{UC3 - Disconnessione dal sistema (Logout)}
+\subsubsection{UC2 - Disconnessione dal sistema (Logout)}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{assets/uc3.png}
-    \caption{UC3 - Disconnessione}
-    \label{fig:uc3}
+    \includegraphics[width=0.9\textwidth]{assets/uc2.png}
+    \caption{UC2 - Disconnessione}
+    \label{fig:uc2}
 \end{figure}
 
 \begin{itemize}
@@ -159,13 +159,13 @@ E i seguenti attori secondari:
     \item \textbf{User story associata:} Come utente autenticato voglio poter effettuare il logout per chiudere in sicurezza la mia sessione di lavoro.
 \end{itemize}
 
-\subsubsection{UC4 - Connessione di uno store Shopify}
+\subsubsection{UC3 - Connessione di uno store Shopify}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{assets/uc4.png}
-    \caption{UC4 - Connessione di uno store Shopify}
-    \label{fig:uc4}
+    \includegraphics[width=0.9\textwidth]{assets/uc3.png}
+    \caption{UC3 - Connessione di uno store Shopify}
+    \label{fig:uc3}
 \end{figure}
 
 \begin{itemize}
@@ -181,7 +181,7 @@ E i seguenti attori secondari:
     \item \textbf{User story associata:} Come utente autenticato voglio poter collegare il mio store Shopify a Sonar per poter gestire le scansioni e le analisi delle dipendenze.
 \end{itemize}
 
-\subsubsection{UC4.1 - Controllo validità del link allo store Shopify}
+\subsubsection{UC3.1 - Controllo validità del link allo store Shopify}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente interagisce con il sistema per controllare la validità del link fornito per la connessione allo store Shopify;
@@ -195,11 +195,11 @@ E i seguenti attori secondari:
     \item \textbf{User story associata:} Come utente voglio che il sistema verifichi la validità del link fornito e lo associ a me.
 \end{itemize}
 
-\subsubsection{UC4.2 - Link store Shopify non valido}
+\subsubsection{UC3.2 - Link store Shopify non valido}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
-    \item \textbf{Descrizione:} Specializzazione di \textbf{UC4} relativa al caso in cui il link del store \textbf{Shopify} non è valido;
-    \item \textbf{Precondizioni:} Il flusso \textbf{UC1} ha avuto esito positivo, ma durante \textbf{UC4} non viene trovata alcuna associazione a un \textit{link} valido ad uno store Shopify;
+    \item \textbf{Descrizione:} Specializzazione di \textbf{UC3} relativa al caso in cui il link del store \textbf{Shopify} non è valido;
+    \item \textbf{Precondizioni:} Il flusso \textbf{UC1} ha avuto esito positivo, ma durante \textbf{UC3} non viene trovata alcuna associazione a un \textit{link} valido ad uno store Shopify;
     \item \textbf{Postcondizioni:} L'eventuale sessione temporanea viene invalidata e l'utente visualizza un messaggio di invalidità del link fornito;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -210,29 +210,153 @@ E i seguenti attori secondari:
     \item \textbf{User story associata:} Come utente voglio ricevere un avviso esplicito se il link che ho fornito non è valido.
 \end{itemize}
 
-\subsubsection{UC5 - Scansione store Shopify}
+\subsubsection{UC4 - Scansione store Shopify}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{assets/uc5.png}
-    \caption{UC5 - Scansione store Shopify}
-    \label{fig:uc5}
+    \includegraphics[width=0.9\textwidth]{assets/uc4.png}
+    \caption{UC4 - Scansione store Shopify}
+    \label{fig:uc4}
 \end{figure}
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
-    \item \textbf{Descrizione:} L'utente connette uno store Shopify alla propria account \textbf{Sonar};
-    \item \textbf{Precondizioni:} Il sistema è operativo e l'utente dispone di una sessione autenticata attiva;
-    \item \textbf{Postcondizioni:} Lo store Shopify viene associato all'account utente e l'utente può accedere alle funzionalità integrate;
+    \item \textbf{Descrizione:} L'utente scansiona lo store \textbf{Shopify} con il sistema \textbf{Sonar};
+    \item \textbf{Precondizioni:} Il sistema è operativo, l'utente dispone di una sessione autenticata attiva e almeno uno store Shopify è associato alla sua organizzazione;
+    \item \textbf{Postcondizioni:} \textbf{Sonar} ha completato la scansione dello store selezionato e ha salvato lo snapshot e i relativi dati;
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Fallimento della connessione alle API Shopify: il flusso è esteso da \textbf{UC5.4 - Errore di connessione};
-        \item Mancanza del token di accesso necessario alla scansione: il flusso è esteso da \textbf{UC5.5 - Errore mancanza di token}.
+        \item In caso di errore durante l'estrazione, il flusso è esteso da \textbf{UC4.3 - Fallimento estrazione};
+        \item In caso di errore di connessione alle API Shopify, si applica il caso specifico \textbf{UC4.4 - Errore di connessione};
+        \item Se non è possibile ottenere un token di accesso valido, si applica il caso specifico \textbf{UC4.5 - Errore mancanza di token}.
     \end{itemize}
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente seleziona il comando di connessione dello store (\textit{connect shopify}) dall'interfaccia web del sistema;
-        \item Il sistema verifica le credenziali dello store e lo associa all'organizzazione dell'utente;
+        \item L'utente seleziona uno store associato alla propria organizzazione e avvia il comando di scansione (\textit{scan shopify});
+        \item \textbf{Sonar} verifica che l'utente possa accedere allo store selezionato e avvia il flusso di scansione;
+        \item \textbf{Sonar} acquisisce i dati dello store tramite \textbf{UC4.1}, ottenendo il token necessario tramite \textbf{UC4.2};
+        \item Al termine dell'estrazione, \textbf{Sonar} salva i dati tramite \textbf{UC4.6};
+        \item \textbf{Sonar} registra il completamento della scansione e ne comunica l'esito all'utente.
     \end{enumerate}
-    \item \textbf{User story associata:} Come utente autenticato voglio poter collegare il mio store Shopify a Sonar per poter gestire le scansioni e le analisi delle dipendenze.
+    \item \textbf{User story associata:} Come utente autenticato voglio poter scansionare il mio store Shopify con Sonar per poter salvare i dati estratti in un database.
+\end{itemize}
+
+\subsubsection{UC4.1 - Estrazione dati tramite API Shopify}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Attore secondario:} Store Shopify;
+    \item \textbf{Descrizione:} Nell'ambito di una scansione, \textbf{Sonar} interroga le API REST e GraphQL dello store Shopify per acquisire i dati necessari alla costruzione dello snapshot;
+    \item \textbf{Precondizioni:} L'utente è autenticato, lo store Shopify è associato alla sua organizzazione ed è stata avviata una scansione tramite \textbf{UC4};
+    \item \textbf{Postcondizioni:} I dati richiesti sono stati raccolti e restituiti al flusso di scansione per il successivo salvataggio tramite \textbf{UC4.6}; nessun dato è ancora persistito da questo caso d'uso;
+    \item \textbf{Estensioni:}
+    \begin{itemize}
+        \item Se non è possibile ottenere un token di accesso valido, il flusso è esteso da \textbf{UC4.3 - Fallimento estrazione}, con il caso specifico \textbf{UC4.5 - Errore mancanza di token};
+        \item Se non è possibile raggiungere le API Shopify o completare le richieste, il flusso è esteso da \textbf{UC4.3 - Fallimento estrazione}, con il caso specifico \textbf{UC4.4 - Errore di connessione}.
+    \end{itemize}
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il flusso \textbf{UC4} richiede l'estrazione dei dati dallo store associato;
+        \item \textbf{Sonar} acquisisce un token di accesso valido tramite \textbf{UC4.2};
+        \item \textbf{Sonar} invia alle API Shopify le richieste necessarie per recuperare le risorse previste dalla scansione;
+        \item Shopify restituisce i dati richiesti;
+        \item Se i risultati sono suddivisi in più pagine, \textbf{Sonar} segue i cursori di paginazione e richiede le pagine successive fino al completamento dell'estrazione, gestendo i limiti delle API;
+        \item \textbf{Sonar} restituisce i dati raccolti al flusso \textbf{UC4}, che prosegue con il salvataggio previsto da \textbf{UC4.6}.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio che \textbf{Sonar} recuperi tramite le API Shopify i dati del mio store, così da poter generare uno snapshot completo e aggiornato.
+\end{itemize}
+
+\subsubsection{UC4.2 - Acquisizione token di accesso}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Attore secondario:} Store Shopify;
+    \item \textbf{Descrizione:} \textbf{Sonar} rende disponibile alla scansione un token di accesso valido per le API Shopify, riutilizzando quello già memorizzato se non è scaduto oppure richiedendone uno nuovo tramite il flusso \textit{client credentials};
+    \item \textbf{Precondizioni:} L'utente è autenticato, lo store Shopify è associato alla sua organizzazione, è stata avviata una scansione tramite \textbf{UC4} e sono disponibili le credenziali necessarie per l'accesso allo store;
+    \item \textbf{Postcondizioni:} Un token valido è restituito al flusso \textbf{UC4.1}; se ne è stato acquisito uno nuovo, il token e la relativa scadenza sono memorizzati in modo cifrato per il successivo utilizzo;
+    \item \textbf{Estensioni:}
+    \begin{itemize}
+        \item Se Shopify non è raggiungibile durante la richiesta del token, il flusso è esteso da \textbf{UC4.3 - Fallimento estrazione}, con il caso specifico \textbf{UC4.4 - Errore di connessione};
+        \item Se non è possibile ottenere un token valido, il flusso è esteso da \textbf{UC4.3 - Fallimento estrazione}, con il caso specifico \textbf{UC4.5 - Errore mancanza di token}.
+    \end{itemize}
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il flusso \textbf{UC4.1} richiede un token di accesso per lo store associato;
+        \item \textbf{Sonar} controlla la presenza e la scadenza del token memorizzato;
+        \item Se il token esistente è ancora valido, \textbf{Sonar} lo restituisce al flusso \textbf{UC4.1};
+        \item Se il token è assente o scaduto, \textbf{Sonar} richiede un nuovo token a Shopify utilizzando le credenziali dello store tramite il flusso \textit{client credentials};
+        \item Shopify verifica la richiesta e restituisce il token e le informazioni sulla sua scadenza;
+        \item \textbf{Sonar} memorizza il nuovo token in forma cifrata e registra la scadenza, prevista dopo 24 ore;
+        \item \textbf{Sonar} restituisce il token al flusso \textbf{UC4.1} senza esporlo all'utente.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio che \textbf{Sonar} acquisisca e rinnovi in modo sicuro il token di accesso al mio store, così da poter avviare le scansioni senza gestire manualmente le credenziali Shopify.
+\end{itemize}
+
+\subsubsection{UC4.3 - Fallimento estrazione}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC4} attivata quando si verifica un errore non recuperabile durante l'estrazione dei dati o l'acquisizione del token necessario;
+    \item \textbf{Precondizioni:} È stata avviata una scansione tramite \textbf{UC4} e si è verificato un errore che impedisce di completare l'estrazione;
+    \item \textbf{Postcondizioni:} La scansione è registrata come non completata e l'errore è segnalato all'utente; non viene presentato uno snapshot parziale come scansione completata;
+    \item \textbf{Estensioni:}
+    \begin{itemize}
+        \item Errore di connessione alle API Shopify, specializzato in \textbf{UC4.4 - Errore di connessione};
+        \item Impossibilità di ottenere un token di accesso valido, specializzata in \textbf{UC4.5 - Errore mancanza di token}.
+    \end{itemize}
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item \textbf{Sonar} rileva che un errore durante l'estrazione o l'autenticazione impedisce di proseguire;
+        \item Per gli errori transitori, il flusso durevole tenta la ripresa dell'operazione secondo la propria gestione dei tentativi;
+        \item Se l'errore non è recuperabile, \textbf{Sonar} ne identifica la tipologia tramite il caso specifico \textbf{UC4.4} o \textbf{UC4.5};
+        \item \textbf{Sonar} registra l'esito negativo della scansione e informa l'utente.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio essere informato se una scansione non può essere completata, così da conoscerne l'esito e la causa.
+\end{itemize}
+
+\subsubsection{UC4.4 - Errore di connessione}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Attore secondario:} Store Shopify;
+    \item \textbf{Descrizione:} Specializzazione di \textbf{UC4.3} che gestisce l'impossibilità di stabilire o mantenere la comunicazione con le API Shopify durante una scansione;
+    \item \textbf{Precondizioni:} È in corso una scansione e \textbf{Sonar} deve comunicare con Shopify per acquisire i dati o il token di accesso;
+    \item \textbf{Postcondizioni:} Se la comunicazione non può essere ripristinata, la scansione è registrata come non completata tramite \textbf{UC4.3} e l'utente è informato dell'errore;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item \textbf{Sonar} invia una richiesta al servizio Shopify necessario alla scansione;
+        \item La connessione non può essere stabilita o la richiesta termina senza una risposta utilizzabile;
+        \item Il flusso durevole tenta di riprendere l'operazione in caso di errore transitorio;
+        \item Se la comunicazione continua a non essere disponibile, \textbf{Sonar} registra l'errore di connessione e attiva la gestione prevista da \textbf{UC4.3}.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio ricevere un avviso se Sonar non riesce a comunicare con Shopify, così da sapere perché la scansione non è stata completata.
+\end{itemize}
+
+\subsubsection{UC4.5 - Errore mancanza di token}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} Specializzazione di \textbf{UC4.3} che gestisce l'impossibilità di disporre di un token di accesso valido per le API Shopify;
+    \item \textbf{Precondizioni:} È in corso una scansione e non è disponibile un token valido; il tentativo di acquisizione o rinnovo previsto da \textbf{UC4.2} non ha prodotto un token utilizzabile;
+    \item \textbf{Postcondizioni:} \textbf{Sonar} non invia richieste di estrazione senza autenticazione valida, registra la scansione come non completata tramite \textbf{UC4.3} e informa l'utente;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item \textbf{Sonar} verifica che non sia disponibile un token valido per lo store selezionato;
+        \item \textbf{Sonar} avvia l'acquisizione o il rinnovo del token tramite \textbf{UC4.2};
+        \item Il tentativo non restituisce un token valido;
+        \item \textbf{Sonar} interrompe le richieste alle API Shopify, registra la causa del fallimento e attiva la gestione prevista da \textbf{UC4.3}.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio essere informato se Sonar non riesce ad autenticarsi al mio store, così da poter verificare la connessione e riprovare la scansione.
+\end{itemize}
+
+\subsubsection{UC4.6 - Salvataggio dati estratti}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Attore secondario:} Database;
+    \item \textbf{Descrizione:} \textbf{Sonar} persiste i dati raccolti durante la scansione e li associa allo store, all'organizzazione e allo snapshot corrispondenti;
+    \item \textbf{Precondizioni:} L'estrazione tramite \textbf{UC4.1} è terminata e i dati e i metadati della scansione sono disponibili per il salvataggio;
+    \item \textbf{Postcondizioni:} Lo snapshot e i relativi dati sono salvati e associati allo store e all'organizzazione corretti; la scansione può essere registrata come completata;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item \textbf{Sonar} riceve dal flusso di scansione i dati estratti e i metadati dello snapshot;
+        \item \textbf{Sonar} salva lo snapshot grezzo nell'archiviazione dedicata e persiste nel database le informazioni relazionali e i metadati della scansione;
+        \item Il database conferma il salvataggio dei dati;
+        \item \textbf{Sonar} associa il risultato allo store e all'organizzazione dell'utente e registra la scansione come completata.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio che i dati estratti siano salvati come snapshot associato al mio store, così da poterli consultare nelle analisi successive.
 \end{itemize}
