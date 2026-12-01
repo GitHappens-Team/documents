@@ -7,16 +7,16 @@ actor "Utente autenticato" as AuthUser
 actor "Shopify" as Shopify <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC7 - Registrazione\nstore Shopify" as UC7
-    usecase "UC8 - Visualizzazione store\ndell'organizzazione" as UC8
-    usecase "UC9 - Aggiornamento\ncredenziali store" as UC9
-    usecase "UC10 - Rimozione store" as UC10
+    usecase "UC5 - Registrazione\nstore Shopify" as UC5
+    usecase "UC6 - Visualizzazione store\ndell'organizzazione" as UC6
+    usecase "UC7 - Aggiornamento\ncredenziali store" as UC7
+    usecase "UC8 - Rimozione store" as UC8
 }
 
+AuthUser -- UC5
+AuthUser -- UC6
 AuthUser -- UC7
 AuthUser -- UC8
-AuthUser -- UC9
-AuthUser -- UC10
+UC5 -- Shopify
 UC7 -- Shopify
-UC9 -- Shopify
 @enduml

@@ -7,17 +7,19 @@ actor "Utente autenticato" as AuthUser
 actor "Servizio di generazione\ndel linguaggio" as LLM <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC17 - Consultazione\ncatalogo entità" as UC17
-    usecase "UC18 - Visualizzazione\ndettaglio entità" as UC18
-    usecase "UC19 - Generazione descrizione\nin linguaggio naturale" as UC19
-    usecase "UC20 - Gestione annotazioni\nsu un'entità" as UC20
-    usecase "UC21 - Stima dell'impatto della\nrimozione di un'entità" as UC21
-    usecase "UC22 - Consultazione\nsegnalazioni" as UC22
-    usecase "UC23 - Visualizzazione\ndettaglio segnalazione" as UC23
-    usecase "UC24 - Visualizzazione\ngrafo delle dipendenze" as UC24
-    usecase "UC25 - Ispezione evidenza\ndi una dipendenza" as UC25
+    usecase "UC15 - Consultazione\ncatalogo entità" as UC15
+    usecase "UC16 - Visualizzazione\ndettaglio entità" as UC16
+    usecase "UC17 - Generazione descrizione\nin linguaggio naturale" as UC17
+    usecase "UC18 - Gestione annotazioni\nsu un'entità" as UC18
+    usecase "UC19 - Stima dell'impatto della\nrimozione di un'entità" as UC19
+    usecase "UC20 - Consultazione\nsegnalazioni" as UC20
+    usecase "UC21 - Visualizzazione\ndettaglio segnalazione" as UC21
+    usecase "UC22 - Visualizzazione\ngrafo delle dipendenze" as UC22
+    usecase "UC23 - Ispezione evidenza\ndi una dipendenza" as UC23
 }
 
+AuthUser -- UC15
+AuthUser -- UC16
 AuthUser -- UC17
 AuthUser -- UC18
 AuthUser -- UC19
@@ -25,7 +27,5 @@ AuthUser -- UC20
 AuthUser -- UC21
 AuthUser -- UC22
 AuthUser -- UC23
-AuthUser -- UC24
-AuthUser -- UC25
-UC19 -- LLM
+UC17 -- LLM
 @enduml
