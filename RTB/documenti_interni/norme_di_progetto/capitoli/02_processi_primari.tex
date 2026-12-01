@@ -71,14 +71,62 @@ I diagrammi dei casi d'uso sono strumenti di modellazione grafica che permettono
 I diagrammi sono realizzati in linguaggio UML mediante \textbf{PlantUML} (modalità \textit{Text-to-UML}) e sono versionati nella repository della documentazione insieme ai sorgenti \LaTeX. Ciascun diagramma è accompagnato dalla relativa scheda testuale del caso d'uso, in modo da garantire la tracciabilità tra modello grafico e specifica descritta nel documento \textit{Analisi dei Requisiti}.
 
 \begin{itemize}
-    \item \textbf{Attori} \\ Gli attori rappresentano le entità esterne che interagiscono con il sistema, avviando o partecipando a un caso d'uso. Nei diagrammi sono raffigurati all'esterno del perimetro del sistema e collegati ai casi d'uso mediante associazioni.
+    \item \textbf{Attori}\\
+    Sono le entità esterne al sistema che interagiscono con esso e possono essere utenti umani o sistemi esterni. Sono rappresentati come \textit{stickman} all'esterno del rettangolo che delimita il sistema.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.1\textwidth]{attore.png}
+        \caption{Rappresentazione di un attore}
+    \end{figure}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.1\textwidth]{attore.png}
-    \caption{Esempio di attore: }
-    \label{fig:attore-una}
-\end{figure}
+    \item \textbf{Casi d'uso}\\
+    Identificano le funzionalità offerte dal sistema con cui l'attore può interagire. Sono rappresentati da un'ellisse contenente l'identificativo e un titolo esplicativo.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.35\textwidth]{caso-uso.png}
+        \caption{Rappresentazione di un caso d'uso}
+    \end{figure}
+
+    \item \textbf{Sistema}\\
+    È rappresentato da un rettangolo con il nome del sistema. All'interno sono collocati i casi d'uso, all'esterno gli attori.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{sistema.png}
+        \caption{Rappresentazione del sistema}
+    \end{figure}
+
+    \item \textbf{Associazione}\\
+    Collega un attore a un caso d'uso quando l'attore è coinvolto nell'interazione descritta da quel caso d'uso.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.4\textwidth]{associazione.png}
+        \caption{Rappresentazione di un'associazione}
+    \end{figure}
+
+    \item \textbf{Inclusione}\\
+    Indica che un caso d'uso (includente) comprende sempre l'esecuzione di un altro caso d'uso (incluso). È utile per evitare duplicazioni. È rappresentata da una freccia tratteggiata etichettata \textit{include}.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{inclusione.png}
+        \caption{Rappresentazione dell'inclusione}
+    \end{figure}
+
+    \item \textbf{Estensione}\\
+    Indica che un caso d'uso (estendente) può arricchire il comportamento di un altro (esteso) solo al verificarsi di determinate condizioni. È rappresentata da una freccia tratteggiata etichettata \textit{extend}.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\textwidth]{estensione.png}
+        \caption{Rappresentazione dell'estensione}
+    \end{figure}
+
+    \item \textbf{Generalizzazione}\\
+    Indica che un attore o un caso d'uso più specifico eredita il comportamento di uno più generico. È rappresentata da una linea continua con freccia vuota che punta dall'elemento specifico a quello generico.
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.1\textwidth]{generalizzazione.png}
+        \caption{Rappresentazione della generalizzazione}
+    \end{figure}
+
 \end{itemize}
 \subsubsection{Requisiti}
 La sezione dei requisiti definisce in modo strutturato l'insieme delle richieste, delle specifiche e dei vincoli operativi che il software deve soddisfare. Essi si suddividono in base alla loro priorità e natura:
