@@ -128,13 +128,74 @@ I diagrammi sono realizzati in linguaggio UML mediante \textbf{PlantUML} (modali
     \end{figure}
 
 \end{itemize}
+
 \subsubsection{Requisiti}
-La sezione dei requisiti definisce in modo strutturato l'insieme delle richieste, delle specifiche e dei vincoli operativi che il software deve soddisfare. Essi si suddividono in base alla loro priorità e natura:
+I requisiti di un prodotto software sono specifiche documentate che descrivono le funzionalità, le prestazioni, i vincoli e gli altri aspetti che il sistema deve soddisfare. Costituiscono la guida per la progettazione, la verifica e la validazione del prodotto e devono essere chiari, non ambigui e rispondenti alle attese del proponente.\\
+Ogni requisito è descritto nell'\textit{Analisi dei Requisiti} mediante una riga di tabella con i seguenti campi:
+
 \begin{itemize}
-    \item \textbf{Requisiti funzionali obbligatori:} rappresentano il nucleo essenziale e irrinunciabile del sistema, costituendo la base fondamentale su cui viene valutata la realizzazione del progetto.
-    \item \textbf{Requisiti funzionali desiderabili:} comprendono funzionalità non strettamente indispensabili per il funzionamento primario, ma che offrono un significativo valore aggiunto all'utente.
-    \item \textbf{Requisiti funzionali opzionali:} raggruppano caratteristiche secondarie o migliorative la cui implementazione può essere valutata o eventualmente contrattata in base all'effettivo avanzamento temporale e delle risorse.
+    \item \textbf{Codice:} identificativo univoco del requisito;
+    \item \textbf{Descrizione:} spiegazione chiara e sintetica del comportamento o della caratteristica richiesta al sistema;
+    \item \textbf{Fonti:} origine da cui il requisito è stato ricavato;
+    \item \textbf{Verifica:} metodo con cui sarà accertato il soddisfacimento del requisito.
 \end{itemize}
+
+\paragraph*{Codifica dei requisiti}
+Ogni requisito è identificato da un codice con la sintassi:
+
+\begin{center}
+    \texttt{R[Tipo]-[Importanza]-[Numero]}\quad (ad esempio \texttt{RF-O-01})
+\end{center}
+
+dove:
+
+\begin{itemize}
+    \item \textbf{Tipo:} classe del requisito:
+    \begin{itemize}
+        \item \textbf{F} (funzionale): funzionalità che il sistema deve offrire;
+        \item \textbf{Q} (qualitativo): attributi di qualità del prodotto e del processo che lo realizza;
+        \item \textbf{V} (vincolo): vincoli tecnologici, di dominio e di ambiente imposti alla soluzione;
+        \item \textbf{P} (prestazionale): limiti di volume, tempo e carico che il sistema deve sostenere;
+    \end{itemize}
+    \item \textbf{Importanza:} rilevanza del requisito, concordata con il proponente:
+    \begin{itemize}
+        \item \textbf{O} (obbligatorio): irrinunciabile, necessario per l'accettazione del prodotto;
+        \item \textbf{D} (desiderabile): non strettamente necessario, ma con un valore aggiunto riconoscibile;
+        \item \textbf{Op} (opzionale): relativamente utile oppure negoziabile più avanti nel progetto;
+    \end{itemize}
+    \item \textbf{Numero:} numero progressivo di due cifre, univoco all'interno della coppia tipo e importanza.
+\end{itemize}
+
+\paragraph*{Fonti}
+Le fonti indicano da dove è stato ricavato ciascun requisito e possono essere:
+
+\begin{itemize}
+    \item \textbf{Capitolato:} codice del requisito (ad esempio \texttt{RFO-05}) o paragrafo del capitolato d'appalto (\textit{Cap. \S n}). I codici del capitolato compaiono solo nella colonna \textit{Fonti}, mai come codice del requisito;
+    \item \textbf{Caso d'uso:} caso d'uso da cui il requisito è stato derivato (ad esempio \texttt{UC1});
+    \item \textbf{Verbale:} verbale esterno o interno in cui il requisito è stato concordato o deciso, indicato tramite il relativo codice;
+    \item \textbf{Interno:} bisogno implicito derivato dall'analisi del dominio condotta dal gruppo.
+\end{itemize}
+
+\paragraph*{Metodi di verifica}
+La colonna \textit{Verifica} indica il metodo con cui sarà accertato il requisito:
+
+\begin{itemize}
+    \item \textbf{T} (test): test automatico di unità, di integrazione o \textit{end-to-end};
+    \item \textbf{I} (ispezione): esame della documentazione, del codice o della configurazione;
+    \item \textbf{D} (dimostrazione): esecuzione del prodotto davanti al proponente o documentata passo per passo.
+\end{itemize}
+
+\paragraph*{Esempio}
+\begin{center}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|l|p{0.45\textwidth}|l|c|}
+        \hline
+        \textbf{Codice} & \textbf{Descrizione} & \textbf{Fonti} & \textbf{Verifica} \\
+        \hline
+        RF-O-01 & Il sistema deve permettere all'utente non autenticato di accedere tramite un provider di autenticazione esterno. & UC1 & T \\
+        \hline
+    \end{tabular}
+\end{center}
 
 \subsubsection{Strumenti}
 PlantUML (tramite estensione dedicata per Visual Studio Code): strumento utilizzato dal team per la generazione e la gestione visuale dei diagrammi dei casi d'uso in modalità \emph{Text-to-UML}.
