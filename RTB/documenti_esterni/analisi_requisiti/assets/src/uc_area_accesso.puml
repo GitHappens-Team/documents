@@ -9,12 +9,10 @@ actor "Google" as Google <<sistema esterno>>
 
 rectangle "Sonar" {
     usecase "UC1 - Autenticazione" as UC1
-    usecase "UC3 - Disconnessione\ndal sistema (Logout)" as UC3
-    usecase "UC4 - Visualizzazione membri\ndell'organizzazione" as UC4
+    usecase "UC2 - Disconnessione\ndal sistema (Logout)" as UC2
 }
 
 Guest -- UC1
 UC1 -- Google
-AuthUser -- UC3
-AuthUser -- UC4
+AuthUser -- UC2
 @enduml
