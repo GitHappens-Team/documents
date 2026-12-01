@@ -8,20 +8,20 @@ actor "Temporizzatore" as Scheduler
 actor "Shopify" as Shopify <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC9 - Avvio\nscansione manuale" as UC9
+    usecase "UC7 - Avvio\nscansione manuale" as UC7
+    usecase "UC8 - Esecuzione\nscansione pianificata" as UC8
+    usecase "UC9 - Configurazione\nscansione pianificata" as UC9
     usecase "UC10 - Monitoraggio\ndella scansione" as UC10
-    usecase "UC11 - Configurazione\nscansione pianificata" as UC11
-    usecase "UC12 - Esecuzione\nscansione pianificata" as UC12
-    usecase "UC13 - Consultazione\nnotifiche" as UC13
-    usecase "UC14 - Importazione dei\nflussi di automazione" as UC14
+    usecase "UC11 - Consultazione\nnotifiche" as UC11
+    usecase "UC12 - Importazione dei\nflussi di automazione" as UC12
 }
 
-AuthUser -- UC9
+AuthUser -- UC7
 AuthUser -- UC10
+AuthUser -- UC9
 AuthUser -- UC11
-AuthUser -- UC13
-AuthUser -- UC14
-Scheduler -- UC12
-UC9 -- Shopify
-UC12 -- Shopify
+AuthUser -- UC12
+Scheduler -- UC8
+UC7 -- Shopify
+UC8 -- Shopify
 @enduml

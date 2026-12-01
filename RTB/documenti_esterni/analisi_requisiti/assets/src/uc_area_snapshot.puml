@@ -6,16 +6,16 @@ skinparam shadowing false
 actor "Utente autenticato" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC24 - Consultazione\nelenco snapshot" as UC24
-    usecase "UC25 - Confronto\ntra snapshot" as UC25
-    usecase "UC26 - Confronto\ntra temi" as UC26
-    usecase "UC27 - Esportazione\ndella documentazione" as UC27
-    usecase "UC28 - Esportazione\ndel grafo" as UC28
+    usecase "UC22 - Consultazione\nelenco snapshot" as UC22
+    usecase "UC23 - Confronto\ntra snapshot" as UC23
+    usecase "UC24 - Confronto\ntra temi" as UC24
+    usecase "UC25 - Esportazione\ndella documentazione" as UC25
+    usecase "UC26 - Esportazione\ndel grafo" as UC26
 }
 
+AuthUser -- UC22
+AuthUser -- UC23
 AuthUser -- UC24
 AuthUser -- UC25
 AuthUser -- UC26
-AuthUser -- UC27
-AuthUser -- UC28
 @enduml
