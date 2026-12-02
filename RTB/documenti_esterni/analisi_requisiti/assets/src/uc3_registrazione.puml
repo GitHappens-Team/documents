@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+actor "Shopify" as Shopify <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC3 - Registrazione\nstore Shopify" as UC3
+    usecase "UC5 - Aggiornamento\ncredenziali store" as UC5
+    usecase "UC3.1 - Verifica delle\ncredenziali dello store" as UC3_1
+    usecase "UC3.2 - Visualizzazione errore\ncredenziali non valide" as UC3_2
+    usecase "UC3.3 - Visualizzazione avviso\ncopertura permessi parziale" as UC3_3
+    usecase "UC3.4 - Visualizzazione errore\nstore non registrabile" as UC3_4
+
+    UC3 ..> UC3_1 : <<include>>
+    UC5 ..> UC3_1 : <<include>>
+    UC3_2 ..> UC3_1 : <<extend>>
+    note on link
+      Store irraggiungibile, credenziali
+      rifiutate o permessi minimi assenti
+    end note
+    UC3_3 ..> UC3_1 : <<extend>>
+    note on link
+      Permessi mancanti per
+      alcune famiglie di risorse
+    end note
+    UC3_4 ..> UC3 : <<extend>>
+    note on link
+      Store già registrato o limite
+      dell'organizzazione raggiunto
+    end note
+}
+
+AuthUser -- UC3
+AuthUser -- UC5
+UC3_1 -- Shopify
+@enduml

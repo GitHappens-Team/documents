@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+actor "Shopify" as Shopify <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC7 - Avvio\nscansione manuale" as UC7
+    usecase "UC7.1 - Esecuzione\ndella scansione" as UC7_1
+    usecase "UC7.2 - Visualizzazione errore\nscansione già in corso" as UC7_2
+    usecase "UC7.3 - Visualizzazione errore\ncredenziali scadute o revocate" as UC7_3
+
+    UC7 ..> UC7_1 : <<include>>
+    UC7_2 ..> UC7 : <<extend>>
+    note on link
+      Scansione dello store
+      già in corso
+    end note
+    UC7_3 ..> UC7 : <<extend>>
+    note on link
+      Credenziali non più valide
+    end note
+}
+
+AuthUser -- UC7
+UC7_1 -- Shopify
+@enduml
