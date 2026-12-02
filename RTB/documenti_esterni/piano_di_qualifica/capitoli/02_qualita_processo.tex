@@ -1,0 +1,190 @@
+% !TEX root = ../main.tex
+\newpage
+\section{Qualità di processo}
+
+La qualità di processo misura l'efficacia e l'efficienza con cui il gruppo \textbf{Git Happens} conduce le attività lungo l'intero ciclo di vita del progetto. In coerenza con lo standard \textbf{ISO/IEC 12207:1995} e con le \textit{Norme di Progetto}, le metriche di processo (identificate dal prefisso \texttt{MPC}) sono suddivise in processi primari, processi di supporto e processi organizzativi. Per ciascuna metrica sono fissati un valore accettabile e un valore ottimale, utilizzati come riferimento nel cruscotto di valutazione.
+
+\subsection{Processi primari}
+
+\subsubsection{Fornitura}
+Le metriche del processo di fornitura monitorano l'andamento economico e temporale del progetto mediante la tecnica dell'\textit{Earned Value Management} (EVM), a partire dai dati di preventivo e consuntivo riportati nel \textit{Piano di Progetto} e dal budget complessivo previsto (\textit{Budget at Completion}, \textbf{BAC}).
+
+\begin{itemize}
+    \item \textbf{MPC-PV (\textit{Planned Value})}: valore economico del lavoro pianificato fino al termine del periodo considerato.
+    \item \textbf{MPC-EV (\textit{Earned Value})}: valore economico del lavoro effettivamente completato fino al termine del periodo considerato.
+    \item \textbf{MPC-AC (\textit{Actual Cost})}: costo effettivamente sostenuto fino al termine del periodo considerato sulla base delle ore rendicontate.
+    \item \textbf{MPC-CPI (\textit{Cost Performance Index})}: misura l'efficienza nell'utilizzo del budget rispetto al lavoro completato:
+    \[
+        \text{CPI} = \frac{\text{EV}}{\text{AC}}
+    \]
+    \item \textbf{MPC-SPI (\textit{Schedule Performance Index})}: misura il rispetto della pianificazione temporale rispetto a quanto preventivato:
+    \[
+        \text{SPI} = \frac{\text{EV}}{\text{PV}}
+    \]
+    \item \textbf{MPC-EAC (\textit{Estimate at Completion})}: stima del costo finale complessivo del progetto proiettando l'attuale andamento di spesa:
+    \[
+        \text{EAC} = \frac{\text{BAC}}{\text{CPI}}
+    \]
+    \item \textbf{MPC-ETC (\textit{Estimate to Complete})}: stima del costo ancora necessario per completare il progetto a partire dal periodo corrente:
+    \[
+        \text{ETC} = \text{EAC} - \text{AC}
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPC-PV & Planned Value & $\ge 0$ & $\le \text{BAC}$ \\
+    \hline
+    MPC-EV & Earned Value & $\ge 0$ & $\ge \text{PV}$ \\
+    \hline
+    MPC-AC & Actual Cost & $\ge 0$ & $\le \text{EV}$ \\
+    \hline
+    MPC-CPI & Cost Performance Index & $\ge 0,90$ & $\ge 1,00$ \\
+    \hline
+    MPC-SPI & Schedule Performance Index & $\ge 0,90$ & $\ge 1,00$ \\
+    \hline
+    MPC-EAC & Estimate at Completion & $\le 1,05 \cdot \text{BAC}$ & $\le \text{BAC}$ \\
+    \hline
+    MPC-ETC & Estimate to Complete & $\ge 0$ & $\le \text{BAC} - \text{AC}$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di processo per la fornitura.}
+\label{tab:mpc_fornitura}
+\end{table}
+
+\subsubsection{Sviluppo}
+Le metriche del processo di sviluppo valutano la stabilità dei requisiti individuati durante l'analisi, così da contenere l'impatto delle variazioni in corso d'opera.
+
+\begin{itemize}
+    \item \textbf{MPC-RSI (\textit{Requirements Stability Index})}: misura il grado di stabilità dei requisiti tra un periodo e il successivo, considerando i requisiti aggiunti ($R_{\text{agg}}$), modificati ($R_{\text{mod}}$) ed eliminati ($R_{\text{elim}}$) rispetto al totale dei requisiti ($R_{\text{tot}}$):
+    \[
+        \text{RSI} = \left(1 - \frac{R_{\text{agg}} + R_{\text{mod}} + R_{\text{elim}}}{R_{\text{tot}}}\right) \times 100
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPC-RSI & Requirements Stability Index & $\ge 75\%$ & $100\%$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di processo per lo sviluppo.}
+\label{tab:mpc_sviluppo}
+\end{table}
+
+\newpage
+\subsection{Processi di supporto}
+
+\subsubsection{Documentazione}
+Le metriche di documentazione controllano la leggibilità e la correttezza formale dei documenti prodotti dal gruppo.
+
+\begin{itemize}
+    \item \textbf{MPC-IG (\textit{Indice di Gulpease})}: valuta la leggibilità dei testi in lingua italiana su una scala da $0$ a $100$, in funzione del numero di frasi ($N_{\text{frasi}}$), di lettere ($N_{\text{lettere}}$) e di parole ($N_{\text{parole}}$):
+    \[
+        G = 89 + \frac{300 \cdot N_{\text{frasi}} - 10 \cdot N_{\text{lettere}}}{N_{\text{parole}}}
+    \]
+    Per lettori con istruzione superiore o universitaria, un valore pari almeno a $40$ è considerato accettabile e un valore pari almeno a $60$ è considerato ottimale.
+    \item \textbf{MPC-EO (\textit{Errori ortografici})}: indica il numero di errori ortografici o refusi presenti nei documenti sottoposti a verifica e approvazione.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPC-IG & Indice di Gulpease & $\ge 40$ & $\ge 60$ \\
+    \hline
+    MPC-EO & Errori ortografici & $0$ & $0$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di processo per la documentazione.}
+\label{tab:mpc_documentazione}
+\end{table}
+
+\subsubsection{Verifica}
+Le metriche di verifica misurano l'efficacia e l'estensione delle attività di prova sul codice sorgente, a partire dall'avvio dei test automatizzati nella fase di sviluppo.
+
+\begin{itemize}
+    \item \textbf{MPC-TS (\textit{Percentuale di test superati})}: rapporto percentuale tra i casi di test superati ($T_{\text{superati}}$) e il totale dei casi di test eseguiti ($T_{\text{eseguiti}}$):
+    \[
+        \text{TS} = \frac{T_{\text{superati}}}{T_{\text{eseguiti}}} \times 100
+    \]
+    \item \textbf{MPC-CC (\textit{Code Coverage})}: percentuale di istruzioni del codice sorgente eseguite dalla suite di test automatizzati ($I_{\text{eseguite}}$ su $I_{\text{totali}}$):
+    \[
+        \text{CC} = \frac{I_{\text{eseguite}}}{I_{\text{totali}}} \times 100
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPC-TS & Percentuale di test superati & $\ge 90\%$ & $100\%$ \\
+    \hline
+    MPC-CC & Code Coverage & $\ge 70\%$ & $\ge 80\%$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di processo per la verifica.}
+\label{tab:mpc_verifica}
+\end{table}
+
+\subsubsection{Gestione della qualità}
+La gestione della qualità sintetizza il grado complessivo di conformità agli obiettivi metrici definiti nel presente documento.
+
+\begin{itemize}
+    \item \textbf{MPC-MS (\textit{Percentuale di metriche soddisfatte})}: percentuale di metriche monitorate nel periodo che rispettano almeno la soglia di accettabilità ($M_{\text{soddisfatte}}$ su $M_{\text{totali}}$):
+    \[
+        \text{MS} = \frac{M_{\text{soddisfatte}}}{M_{\text{totali}}} \times 100
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPC-MS & Percentuale di metriche soddisfatte & $\ge 80\%$ & $100\%$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di processo per la gestione della qualità.}
+\label{tab:mpc_qualita}
+\end{table}
+
+\subsection{Processi organizzativi}
+
+\subsubsection{Gestione dei processi e dei rischi}
+Le metriche organizzative monitorano l'efficacia dell'analisi e della prevenzione dei rischi condotta nel \textit{Piano di Progetto}.
+
+\begin{itemize}
+    \item \textbf{MPC-RI (\textit{Rischi imprevisti})}: numero di rischi non precedentemente identificati nell'analisi dei rischi del \textit{Piano di Progetto} che si manifestano durante uno \term{sprint}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPC-RI & Rischi imprevisti & $\le 2$ & $0$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di processo per la gestione dei processi e dei rischi.}
+\label{tab:mpc_rischi}
+\end{table}
