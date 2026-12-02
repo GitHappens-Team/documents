@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Temporizzatore" as Scheduler
+actor "Shopify" as Shopify <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC8 - Esecuzione\nscansione pianificata" as UC8
+    usecase "UC7.1 - Esecuzione\ndella scansione" as UC7_1
+
+    UC8 ..> UC7_1 : <<include>>
+}
+
+Scheduler -- UC8
+UC7_1 -- Shopify
+@enduml
