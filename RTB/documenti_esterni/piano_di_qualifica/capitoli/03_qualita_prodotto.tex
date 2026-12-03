@@ -2,14 +2,196 @@
 \newpage
 \section{Qualità di prodotto}
 
-\subsection{Funzionalità}
+La qualità di prodotto misura le caratteristiche intrinseche del software \textbf{Sonar} realizzato dal gruppo \textbf{Git Happens} e la sua rispondenza ai requisiti definiti nell'\textit{Analisi dei Requisiti}. In conformità con lo standard \textbf{ISO/IEC 25010} (recepito nelle \textit{Norme di Progetto}), le metriche di prodotto (identificate dal prefisso \texttt{MPD}) sono articolate in funzionalità, affidabilità, usabilità, efficienza, sicurezza, manutenibilità e portabilità. Le soglie qui fissate definiscono gli obiettivi quantitativi del prodotto, la cui misurazione sistematica avverrà progressivamente durante la fase di sviluppo e consolidamento (\term{PB}).
 
+\subsection{Funzionalità}
+Le metriche di adeguatezza funzionale valutano la completezza con cui il prodotto soddisfa i requisiti funzionali classificati nell'\textit{Analisi dei Requisiti} in obbligatori (\texttt{RFO}), desiderabili (\texttt{RFD}) e opzionali (\texttt{RFOp}).
+
+\begin{itemize}
+    \item \textbf{MPD-RFO (\textit{Requisiti funzionali obbligatori soddisfatti})}: percentuale di requisiti funzionali obbligatori implementati e verificati rispetto al totale degli \texttt{RFO}:
+    \[
+        \text{RFO} = \frac{R_{\text{obb, soddisfatti}}}{R_{\text{obb, totali}}} \times 100
+    \]
+    \item \textbf{MPD-RFD (\textit{Requisiti funzionali desiderabili soddisfatti})}: percentuale di requisiti funzionali desiderabili implementati e verificati rispetto al totale degli \texttt{RFD}:
+    \[
+        \text{RFD} = \frac{R_{\text{des, soddisfatti}}}{R_{\text{des, totali}}} \times 100
+    \]
+    \item \textbf{MPD-RFOp (\textit{Requisiti funzionali opzionali soddisfatti})}: percentuale di requisiti funzionali opzionali implementati e verificati rispetto al totale degli \texttt{RFOp}:
+    \[
+        \text{RFOp} = \frac{R_{\text{opz, soddisfatti}}}{R_{\text{opz, totali}}} \times 100
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPD-RFO & Requisiti funzionali obbligatori soddisfatti & $100\%$ & $100\%$ \\
+    \hline
+    MPD-RFD & Requisiti funzionali desiderabili soddisfatti & $\ge 50\%$ & $100\%$ \\
+    \hline
+    MPD-RFOp & Requisiti funzionali opzionali soddisfatti & $\ge 0\%$ & $\ge 50\%$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di prodotto per la funzionalità.}
+\label{tab:mpd_funzionalita}
+\end{table}
+
+\newpage
 \subsection{Affidabilità}
+Le metriche di affidabilità valutano la capacità del sistema di operare senza malfunzionamenti nelle condizioni d'uso previste e l'estensione della copertura dei percorsi decisionali del codice.
+
+\begin{itemize}
+    \item \textbf{MPD-DF (\textit{Densità di fallimenti})}: rapporto percentuale tra il numero di casi di test falliti ($T_{\text{falliti}}$) e il totale dei casi di test eseguiti ($T_{\text{eseguiti}}$):
+    \[
+        \text{DF} = \frac{T_{\text{falliti}}}{T_{\text{eseguiti}}} \times 100
+    \]
+    \item \textbf{MPD-BC (\textit{Branch Coverage})}: percentuale di rami decisionali del codice sorgente percorsi dalla suite di test automatizzati (eseguiti mediante \textit{Vitest}):
+    \[
+        \text{BC} = \frac{B_{\text{eseguiti}}}{B_{\text{totali}}} \times 100
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPD-DF & Densità di fallimenti & $\le 5\%$ & $0\%$ \\
+    \hline
+    MPD-BC & Branch Coverage & $\ge 60\%$ & $\ge 80\%$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di prodotto per l'affidabilità.}
+\label{tab:mpd_affidabilita}
+\end{table}
 
 \subsection{Usabilità}
+Le metriche di usabilità valutano la semplicità con cui gli utenti tecnici di riferimento (sviluppatori Shopify, architetti software e project manager tecnici) riescono a completare le operazioni principali tramite l'interfaccia web.
 
+\begin{itemize}
+    \item \textbf{MPD-TOT (\textit{Time on Task})}: tempo medio (in secondi) impiegato dall'utente per completare un flusso operativo principale sull'interfaccia web, escludendo l'attesa per l'esecuzione asincrona delle scansioni verso Shopify.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPD-TOT & Time on Task & $\le 60\text{ s}$ & $\le 30\text{ s}$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di prodotto per l'usabilità.}
+\label{tab:mpd_usabilita}
+\end{table}
+
+\newpage
 \subsection{Efficienza}
+Le metriche di efficienza prestazionale monitorano la reattività dell'applicazione web nelle operazioni interattive di consultazione.
 
+\begin{itemize}
+    \item \textbf{MPD-TR (\textit{Tempo medio di risposta})}: tempo medio intercorrente tra l'invio di una richiesta dell'utente alle viste o alle API interne di \term{Next.js} e la restituzione della risposta, al netto delle scansioni asincrone orchestrate mediante \term{Vercel Workflows}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPD-TR & Tempo medio di risposta & $\le 3\text{ s}$ & $\le 1\text{ s}$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di prodotto per l'efficienza.}
+\label{tab:mpd_efficienza}
+\end{table}
+
+\subsection{Sicurezza}
+In coerenza con la caratteristica \textit{Sicurezza} dello standard \textbf{ISO/IEC 25010} e con i vincoli architetturali e di dominio di \textbf{Sonar} (multi-tenancy su \term{Supabase}, gestione dei token Shopify e operatività in sola lettura), il gruppo definisce le seguenti metriche di sicurezza.
+
+\begin{itemize}
+    \item \textbf{MPD-VC (\textit{Vulnerabilità critiche o alte})}: numero di vulnerabilità di severità critica o alta rilevate nelle dipendenze software del progetto tramite controllo automatico (\textit{audit}) nella pipeline di \term{CI}.
+    \item \textbf{MPD-RLS (\textit{Copertura delle policy RLS})}: percentuale di tabelle multi-tenant presenti nel database \term{Supabase} (PostgreSQL) protette da policy di \term{Row Level Security} attive e verificate, in accordo con le misure di mitigazione del rischio \texttt{RT-06} del \textit{Piano di Progetto}:
+    \[
+        \text{RLS} = \frac{T_{\text{protette}}}{T_{\text{multi-tenant}}} \times 100
+    \]
+    \item \textbf{MPD-RO (\textit{Conformità ai permessi in sola lettura})}: percentuale di integrazioni e richieste verso gli store Shopify che utilizzano esclusivamente permessi (\textit{scope}) di sola lettura, in conformità al vincolo di dominio dell'\textit{Analisi dei Requisiti}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPD-VC & Vulnerabilità critiche o alte & $0$ & $0$ \\
+    \hline
+    MPD-RLS & Copertura delle policy RLS & $100\%$ & $100\%$ \\
+    \hline
+    MPD-RO & Conformità ai permessi in sola lettura & $100\%$ & $100\%$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di prodotto per la sicurezza.}
+\label{tab:mpd_sicurezza}
+\end{table}
+
+\newpage
 \subsection{Manutenibilità}
+Le metriche di manutenibilità misurano la leggibilità, la modularità e la facilità di evoluzione del codice sorgente \term{TypeScript}, in linea con i principi di \textit{Clean Code} e gli strumenti di analisi statica adottati nelle \textit{Norme di Progetto}.
+
+\begin{itemize}
+    \item \textbf{MPD-CC (\textit{Complessità ciclomatica})}: misura il numero di cammini linearmente indipendenti nel grafo di controllo di flusso di una funzione o metodo ($V(G) = E - N + 2P$, dove $E$ è il numero di archi, $N$ il numero di nodi e $P$ il numero di componenti connesse), rilevata tramite regole di analisi statica (\textit{ESLint}).
+    \item \textbf{MPD-CS (\textit{Densità di code smells e avvisi di linting})}: numero medio di avvisi di analisi statica (\textit{ESLint} e compilatore \term{TypeScript} in \textit{strict mode}) per mille righe di codice (\textit{KLOC}), ferma restando l'assenza di errori bloccanti in \term{CI}:
+    \[
+        \text{CS} = \frac{N_{\text{warning}}}{\text{KLOC}}
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPD-CC & Complessità ciclomatica & $\le 15$ & $\le 10$ \\
+    \hline
+    MPD-CS & Densità di code smells e avvisi di linting & $\le 5 / \text{KLOC}$ & $0 / \text{KLOC}$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di prodotto per la manutenibilità.}
+\label{tab:mpd_manutenibilita}
+\end{table}
 
 \subsection{Portabilità}
+Le metriche di portabilità accertano il corretto funzionamento dell'applicazione web nei diversi ambienti browser supportati.
+
+\begin{itemize}
+    \item \textbf{MPD-CB (\textit{Compatibilità tra browser})}: percentuale dei principali browser desktop supportati (Chrome, Firefox, Edge, Safari) sui quali l'interfaccia web supera i test end-to-end (mediante \textit{Playwright}) senza anomalie funzionali o di visualizzazione:
+    \[
+        \text{CB} = \frac{B_{\text{supportati}}}{B_{\text{previsti}}} \times 100
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPD-CB & Compatibilità tra browser & $\ge 75\%$ & $100\%$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di prodotto per la portabilità.}
+\label{tab:mpd_portabilita}
+\end{table}
