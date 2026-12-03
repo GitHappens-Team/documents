@@ -13,6 +13,14 @@ Le metriche del processo di fornitura monitorano l'andamento economico e tempora
     \item \textbf{MPC-PV (\textit{Planned Value})}: valore economico del lavoro pianificato fino al termine del periodo considerato.
     \item \textbf{MPC-EV (\textit{Earned Value})}: valore economico del lavoro effettivamente completato fino al termine del periodo considerato.
     \item \textbf{MPC-AC (\textit{Actual Cost})}: costo effettivamente sostenuto fino al termine del periodo considerato sulla base delle ore rendicontate.
+    \item \textbf{MPC-CV (\textit{Cost Variance})}: scostamento economico tra il valore del lavoro completato e il costo effettivamente sostenuto:
+    \[
+        \text{CV} = \text{EV} - \text{AC}
+    \]
+    \item \textbf{MPC-SV (\textit{Schedule Variance})}: scostamento temporale espresso in termini di valore tra il lavoro completato e quello pianificato:
+    \[
+        \text{SV} = \text{EV} - \text{PV}
+    \]
     \item \textbf{MPC-CPI (\textit{Cost Performance Index})}: misura l'efficienza nell'utilizzo del budget rispetto al lavoro completato:
     \[
         \text{CPI} = \frac{\text{EV}}{\text{AC}}
@@ -43,6 +51,10 @@ Le metriche del processo di fornitura monitorano l'andamento economico e tempora
     MPC-EV & Earned Value & $\ge 0$ & $\ge \text{PV}$ \\
     \hline
     MPC-AC & Actual Cost & $\ge 0$ & $\le \text{EV}$ \\
+    \hline
+    MPC-CV & Cost Variance & $\ge -0,10 \cdot \text{AC}$ & $\ge 0$ \\
+    \hline
+    MPC-SV & Schedule Variance & $\ge -0,10 \cdot \text{PV}$ & $\ge 0$ \\
     \hline
     MPC-CPI & Cost Performance Index & $\ge 0,90$ & $\ge 1,00$ \\
     \hline
@@ -169,9 +181,13 @@ La gestione della qualità sintetizza il grado complessivo di conformità agli o
 \subsection{Processi organizzativi}
 
 \subsubsection{Gestione dei processi e dei rischi}
-Le metriche organizzative monitorano l'efficacia dell'analisi e della prevenzione dei rischi condotta nel \textit{Piano di Progetto}.
+Le metriche organizzative monitorano la capacità di completamento delle attività pianificate nei singoli \term{sprint} e l'efficacia dell'analisi dei rischi condotta nel \textit{Piano di Progetto}.
 
 \begin{itemize}
+    \item \textbf{MPC-CI (\textit{Completeness Issue})}: percentuale di attività o ticket pianificati all'avvio dello \term{sprint} (su \term{Jira} e nel \textit{Piano di Progetto}) effettivamente completati entro la chiusura del periodo ($A_{\text{completate}}$ su $A_{\text{pianificate}}$):
+    \[
+        \text{CI} = \frac{A_{\text{completate}}}{A_{\text{pianificate}}} \times 100
+    \]
     \item \textbf{MPC-RI (\textit{Rischi imprevisti})}: numero di rischi non precedentemente identificati nell'analisi dei rischi del \textit{Piano di Progetto} che si manifestano durante uno \term{sprint}.
 \end{itemize}
 
@@ -181,6 +197,8 @@ Le metriche organizzative monitorano l'efficacia dell'analisi e della prevenzion
 \begin{tabularx}{\textwidth}{|l|X|c|c|}
     \hline
     \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPC-CI & Completeness Issue & $\ge 80\%$ & $100\%$ \\
     \hline
     MPC-RI & Rischi imprevisti & $\le 2$ & $0$ \\
     \hline

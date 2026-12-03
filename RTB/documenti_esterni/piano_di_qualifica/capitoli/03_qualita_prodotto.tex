@@ -72,10 +72,10 @@ Le metriche di affidabilità valutano la capacità del sistema di operare senza 
 \end{table}
 
 \subsection{Usabilità}
-Le metriche di usabilità valutano la semplicità con cui gli utenti tecnici di riferimento (sviluppatori Shopify, architetti software e project manager tecnici) riescono a completare le operazioni principali tramite l'interfaccia web.
+Le metriche di usabilità valutano la semplicità con cui gli utenti tecnici di riferimento (sviluppatori Shopify, architetti software e project manager tecnici) riescono a raggiungere e completare le operazioni principali tramite l'interfaccia web.
 
 \begin{itemize}
-    \item \textbf{MPD-TOT (\textit{Time on Task})}: tempo medio (in secondi) impiegato dall'utente per completare un flusso operativo principale sull'interfaccia web, escludendo l'attesa per l'esecuzione asincrona delle scansioni verso Shopify.
+    \item \textbf{MPD-PMN (\textit{Profondità massima di navigazione})}: numero massimo di interazioni (\textit{click}) necessarie all'utente, a partire dalla dashboard principale, per raggiungere ed eseguire una funzionalità primaria sull'interfaccia web.
 \end{itemize}
 
 \begin{table}[H]
@@ -85,7 +85,7 @@ Le metriche di usabilità valutano la semplicità con cui gli utenti tecnici di 
     \hline
     \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
     \hline
-    MPD-TOT & Time on Task & $\le 60\text{ s}$ & $\le 30\text{ s}$ \\
+    MPD-PMN & Profondità massima di navigazione & $\le 7\text{ click}$ & $\le 3\text{ click}$ \\
     \hline
 \end{tabularx}
 \caption{Metriche di qualità di prodotto per l'usabilità.}
