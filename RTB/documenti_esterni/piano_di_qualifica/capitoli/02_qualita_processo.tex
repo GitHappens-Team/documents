@@ -48,9 +48,9 @@ Le metriche del processo di fornitura monitorano l'andamento economico e tempora
     \hline
     MPC-PV & Planned Value & $\ge 0$ & $\le \text{BAC}$ \\
     \hline
-    MPC-EV & Earned Value & $\ge 0$ & $\ge \text{PV}$ \\
+    MPC-EV & Earned Value & $\ge 0,90 \cdot \text{PV}$ & $\ge \text{PV}$ \\
     \hline
-    MPC-AC & Actual Cost & $\ge 0$ & $\le \text{EV}$ \\
+    MPC-AC & Actual Cost & $\le 1,10 \cdot \text{EV}$ & $\le \text{EV}$ \\
     \hline
     MPC-CV & Cost Variance & $\ge -0,10 \cdot \text{AC}$ & $\ge 0$ \\
     \hline
@@ -132,9 +132,9 @@ Le metriche di verifica misurano l'efficacia e l'estensione delle attività di p
     \[
         \text{TS} = \frac{T_{\text{superati}}}{T_{\text{eseguiti}}} \times 100
     \]
-    \item \textbf{MPC-CC (\textit{Code Coverage})}: percentuale di istruzioni del codice sorgente eseguite dalla suite di test automatizzati ($I_{\text{eseguite}}$ su $I_{\text{totali}}$):
+    \item \textbf{MPC-SC (\textit{Statement Coverage})}: percentuale di istruzioni del codice sorgente eseguite dalla suite di test automatizzati ($I_{\text{eseguite}}$ su $I_{\text{totali}}$):
     \[
-        \text{CC} = \frac{I_{\text{eseguite}}}{I_{\text{totali}}} \times 100
+        \text{SC} = \frac{I_{\text{eseguite}}}{I_{\text{totali}}} \times 100
     \]
 \end{itemize}
 
@@ -147,7 +147,7 @@ Le metriche di verifica misurano l'efficacia e l'estensione delle attività di p
     \hline
     MPC-TS & Percentuale di test superati & $\ge 90\%$ & $100\%$ \\
     \hline
-    MPC-CC & Code Coverage & $\ge 70\%$ & $\ge 80\%$ \\
+    MPC-SC & Statement Coverage & $\ge 70\%$ & $\ge 80\%$ \\
     \hline
 \end{tabularx}
 \caption{Metriche di qualità di processo per la verifica.}

@@ -2,7 +2,7 @@
 \newpage
 \section{Qualità di prodotto}
 
-La qualità di prodotto misura le caratteristiche intrinseche del software \textbf{Sonar} realizzato dal gruppo \textbf{Git Happens} e la sua rispondenza ai requisiti definiti nell'\textit{Analisi dei Requisiti}. In conformità con lo standard \textbf{ISO/IEC 25010} (recepito nelle \textit{Norme di Progetto}), le metriche di prodotto (identificate dal prefisso \texttt{MPD}) sono articolate in funzionalità, affidabilità, usabilità, efficienza, sicurezza, manutenibilità e portabilità. Le soglie qui fissate definiscono gli obiettivi quantitativi del prodotto, la cui misurazione sistematica avverrà progressivamente durante la fase di sviluppo e consolidamento (\term{PB}).
+La qualità di prodotto misura le caratteristiche intrinseche del software \textbf{Sonar} realizzato dal gruppo \textbf{Git Happens} e la sua rispondenza ai requisiti definiti nell'\textit{Analisi dei Requisiti}. In conformità con lo standard \textbf{ISO/IEC 25010} (recepito nelle \textit{Norme di Progetto}), le metriche di prodotto (identificate dal prefisso \texttt{MPD}) coprono tutte le otto caratteristiche del modello: funzionalità, affidabilità, usabilità, efficienza, compatibilità, sicurezza, manutenibilità e portabilità. Le soglie qui fissate definiscono gli obiettivi quantitativi del prodotto, la cui misurazione sistematica avverrà progressivamente durante la fase di sviluppo e consolidamento (\term{PB}).
 
 \subsection{Funzionalità}
 Le metriche di adeguatezza funzionale valutano la completezza con cui il prodotto soddisfa i requisiti funzionali classificati nell'\textit{Analisi dei Requisiti} in obbligatori (\texttt{RFO}), desiderabili (\texttt{RFD}) e opzionali (\texttt{RFOp}).
@@ -114,6 +114,31 @@ Le metriche di efficienza prestazionale monitorano la reattività dell'applicazi
 \label{tab:mpd_efficienza}
 \end{table}
 
+\subsection{Compatibilità}
+Le metriche di compatibilità valutano l'interoperabilità del sistema con i servizi e le API esterne su cui si fonda l'architettura di \textbf{Sonar} (\textit{Shopify Admin API} GraphQL/REST, \term{Supabase} e servizi \textit{Vercel}).
+
+\begin{itemize}
+    \item \textbf{MPD-INT (\textit{Interoperabilità con API e servizi esterni})}: percentuale di test di integrazione verso le interfacce esterne superati correttamente rispetto al totale eseguito ($T_{\text{int, superati}}$ su $T_{\text{int, eseguiti}}$):
+    \[
+        \text{INT} = \frac{T_{\text{int, superati}}}{T_{\text{int, eseguiti}}} \times 100
+    \]
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
+    \hline
+    MPD-INT & Interoperabilità con API e servizi esterni & $\ge 95\%$ & $100\%$ \\
+    \hline
+\end{tabularx}
+\caption{Metriche di qualità di prodotto per la compatibilità.}
+\label{tab:mpd_compatibilita}
+\end{table}
+
+\newpage
 \subsection{Sicurezza}
 In coerenza con la caratteristica \textit{Sicurezza} dello standard \textbf{ISO/IEC 25010} e con i vincoli architetturali e di dominio di \textbf{Sonar} (multi-tenancy su \term{Supabase}, gestione dei token Shopify e operatività in sola lettura), il gruppo definisce le seguenti metriche di sicurezza.
 
