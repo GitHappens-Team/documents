@@ -146,10 +146,19 @@ Il processo di verifica garantisce che i prodotti sviluppati (documentazione e c
 Esso si avvale di:
 \begin{itemize}
     \item \textbf{Analisi statica}: controllo formale e strutturale eseguito mediante linters, type-check e l'ausilio di flussi automatici in CI per prevenire errori sintattici o violazioni delle norme di codifica.
-    \item \textbf{Analisi dinamica e Testing}: esecuzione di test automatici (unitari, di integrazione e di sistema) per validare il comportamento effettivo del software.
-    \item \textbf{Strumenti a supporto}: integrazione continua tramite GitHub Actions e utilizzo di strumenti di preview e controllo integrati nell'ambiente di sviluppo (es. estensione LaTeX Workshop per VS Code).
+    \item \textbf{Analisi dinamica e Testing}: esecuzione di test automatici per validare il comportamento effettivo del software.
 \end{itemize}
 
+\subsubsection{Testing}
+L'obiettivo del testing è assicurare il corretto funzionamento delle componenti sviluppate, verificando che producano i risultati attesi. Le attività di test si articolano in:
+\begin{itemize}
+    \item \textbf{Test di unità}: progettati per verificare singole unità di codice (funzioni, componenti o metodi) in modo isolato. Per separare l'unità dalle dipendenze esterne vengono impiegati oggetti simulati quali \textit{mock} e \textit{stub}. Vige l'obiettivo di massimizzare la copertura strutturale del codice.
+    \item \textbf{Test di integrazione}: mirano a verificare la sinergia e la corretta interazione tra le diverse unità di codice quando vengono combinate.
+    \item \textbf{Test di sistema}: verificano l'intero software rispetto ai requisiti specificati, simulando l'esperienza completa dell'utente attraverso test \textit{End-to-End}.
+\end{itemize}
+
+\subsubsection{Strumenti a supporto}
+Il team adotta framework dedicati (come \textbf{Vitest} per i test di unità e integration, e \textbf{Playwright} per i test E2E), integrati all'interno della pipeline di Continuous Integration su GitHub Actions per l'esecuzione automatica ad ogni Pull Request.
 \subsection{Validazione}
 La validazione consiste nella dimostrazione oggettiva che il prodotto finale risponda alle esigenze reali del committente e dell'azienda proponente Halue S.r.l. SB. \\
 Tale processo si realizza attraverso sessioni di riscontro periodico (come i SAL bisettimanali) e l'esecuzione di test di accettazione mirati a verificare il soddisfacimento dei requisiti funzionali e di qualità definiti nel Piano di Qualifica.
