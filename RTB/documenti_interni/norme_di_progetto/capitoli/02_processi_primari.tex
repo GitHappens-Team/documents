@@ -14,7 +14,7 @@ Il processo prende avvio con l'analisi approfondita del capitolato d'appalto e d
     \item \textbf{Analisi dei Requisiti}: documento contenente la descrizione dettagliata dei casi d'uso, dei requisiti funzionali e di qualità del sistema Sonar;
     \item \textbf{Piano di Progetto}: documento di pianificazione che include l'analisi dei rischi, la suddivisione dei ruoli, il preventivo e il consuntivo di periodo;
     \item \textbf{Piano di Qualifica}: documento che illustra le strategie di verifica, validazione e le metriche di qualità adottate dal gruppo;
-    \item \textbf{Specifica Tecnica}: documento orientato all'architettura di riferimento (basata su Next.js, Vercel Workflows e Supabas) e alle scelte di design adottate;
+    \item \textbf{Specifica Tecnica}: documento orientato all'architettura di riferimento (basata su Next.js, Vercel Workflows e Supabase) e alle scelte di design adottate;
     \item \textbf{Glossario}: raccolta dei termini tecnici e degli acronimi per garantire un'interpretazione univoca della documentazione;
     \item \textbf{Lettera di Presentazione}: documento di accompagnamento per le revisioni di progetto (RTB).
 \end{itemize}
@@ -56,7 +56,9 @@ I casi d'uso forniscono una descrizione dettagliata delle funzionalità del sist
 Ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt{UC[Numero caso d'uso].[Numero sottocaso d'uso] - [Titolo]} ed è corredato da una scheda testuale strutturata nei seguenti campi:
 \begin{enumerate}
     \item \textbf{Identificativo e Titolo:} codice univoco e descrizione sintetica dell'obiettivo funzionale;
-    \item \textbf{Attore principale:} entità esterna che avvia e guida attivamente l'interazione con il sistema;
+    \item \textbf{Attore primario:} entità esterna che avvia e guida attivamente l'interazione con il sistema;
+    \item \textbf{Attore secondario:} è un sistema esterno che non avvia l’interazione, ma di cui Sonar
+si serve per completarla. Nei diagrammi è rappresentato fuori dal perimetro del sistema.;
     \item \textbf{Descrizione:} sintesi esplicativa della funzionalità modellata;
     \item \textbf{Precondizioni:} stato in cui deve trovarsi il sistema affinché l'interazione possa avere inizio;
     \item \textbf{Postcondizioni:} stato risultante del sistema al termine della corretta esecuzione;
@@ -65,6 +67,8 @@ Ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt
     \item \textbf{User story associata:} formulazione sintetica della funzionalità dal punto di vista dell'utente nella forma \emph{``Come [utente] desidero poter [funzionalità] per [valore aggiunto]''}.
 \end{enumerate}
 Gli attori identificati nel sistema comprendono l'utente non autenticato, l'utente autenticato (sviluppatore o tech lead associato a un tenant) e il temporizzatore (scheduler) per l'avvio delle scansioni periodiche.
+\paragraph{Etichette di estensione}~\\[0.15cm]
+Per garantire la chiarezza e la tracciabilità dei flussi alternativi rispetto allo scenario principale, ogni estensione viene contrassegnata da un'etichetta univoca composta dal codice del caso d'uso padre seguito da un progressivo numerico e da un titolo esplicativo (es. \texttt{UC1.1 - Credenziali non valide} nel caso d'uso \texttt{UC1 - Autenticazione}). L'etichetta identifica il punto esatto di diramazione (trigger o condizione di errore) e introduce la sequenza di azioni alternative che il sistema compie per gestire l'eccezione.\\
 
 \subsubsection{Diagrammi dei casi d'uso}
 I diagrammi dei casi d'uso sono strumenti di modellazione grafica che permettono di visualizzare in modo chiaro, intuitivo e immediato le funzionalità offerte dal sistema Sonar e le relative interazioni con gli attori esterni, senza approfondire i dettagli implementativi di basso livello.
