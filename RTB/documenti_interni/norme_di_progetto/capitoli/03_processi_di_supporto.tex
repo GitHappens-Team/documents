@@ -97,7 +97,7 @@ La repository ufficiale della documentazione (\url{https://github.com/GitHappens
 \begin{itemize}
     \item \texttt{candidatura/}: raccoglie la documentazione prodotta nella fase iniziale di valutazione e presentazione dei capitolati;
     \item \texttt{verbali/}: suddivisa nelle sottocartelle \texttt{esterni} e \texttt{interni}, archivia i verbali ufficiali delle riunioni denominati secondo il formato standard \texttt{AAAA-MM-DD.tex};
-    \item \texttt{rtb/}: cartella dedicata ai documenti formali della fase di \emph{Requirements and Technology Baseline} (Analisi dei Requisiti, Specifica Tecnica, Piano di Qualifica, Glossario) sottoposti a verifica e valutazione per le milestone. I relativi contenuti evolvono e vengono integrati all'interno di branch di sviluppo dedicati prima del merge sul ramo principale.
+    \item \texttt{RTB/}: cartella dedicata ai documenti formali della fase di \emph{Requirements and Technology Baseline} (Analisi dei Requisiti, Specifica Tecnica, Piano di Qualifica, Glossario) sottoposti a verifica e valutazione per le milestone. I relativi contenuti evolvono e vengono integrati all'interno di branch di sviluppo dedicati prima del merge sul ramo principale.
 \end{itemize}
 \subsubsection{Nominazione dei file e struttura della documentazione}
 La stesura e la pubblicazione della documentazione seguono uno standard organizzativo basato su cartelle dedicate all'interno della repository di progetto (ad esempio, la suddivisione temporale o tipologica per i verbali in \texttt{verbali/esterni/yyyy-mm-dd} o \texttt{verbali/interni/yyyy-mm-dd}). \\
@@ -170,3 +170,13 @@ Le attività di tracciamento operativo si basano sulla sinergia tra l'Issue Trac
 \\
 La gestione dei flussi di lavoro adotta il modello \emph{GitHub flow}, garantendo che ogni modifica sia isolata in appositi branch, sottoposta a revisione paritaria tramite Pull Request e validata da controlli automatici prima dell'incorporazione nel ramo stabile. \\
 Il coordinamento interno del team \textbf{Git Happens} e le comunicazioni esterne con il proponente completano l'infrastruttura di governo del progetto, i cui indicatori di qualità e le metriche di riferimento trovano riscontro puntuale all'interno del documento \textbf{Piano di Qualifica}.
+
+\subsubsection{Struttura della repository del Proof of Concept (PoC)}
+La repository dedicata allo sviluppo del Proof of Concept (\url{https://github.com/GitHappens-Team/PoC}) adotta una struttura a directory orientata alla modularità per la validazione delle scelte architetturali e tecnologiche del sistema:
+\begin{itemize}
+    \item \texttt{src/}: raccoglie il codice sorgente dell'applicazione e dei moduli core (acquisizione e normalizzazione);
+    \item \texttt{tests/}: contiene i test automatici di unità e integrazione sviluppati per verificare il prototipo;
+    \item \texttt{supabase/}: raggruppa le migrazioni e le configurazioni del database Supabase protetto da Row Level Security (RLS);
+    \item \texttt{config/}: file di configurazione e impostazioni per i servizi di supporto;
+    \item \texttt{Dockerfile} e \texttt{docker-compose.yml}: file per la containerizzazione e l'esecuzione isolata dell'ambiente di test.
+\end{itemize}
