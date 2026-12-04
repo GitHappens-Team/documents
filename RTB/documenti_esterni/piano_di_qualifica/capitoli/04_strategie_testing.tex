@@ -2,20 +2,137 @@
 \newpage
 \section{Strategie di verifica e testing}
 
+In accordo con lo standard \textbf{ISO/IEC 12207:1995} e con le \textit{Norme di Progetto}, il gruppo \textbf{Git Happens} distingue le attività di \textbf{verifica} da quelle di \textbf{validazione}:
+\begin{itemize}
+    \item la \textbf{verifica} accerta, lungo ciascun segmento di sviluppo e in corrispondenza delle \term{milestone} di progetto, che i prodotti intermedi (documentazione e software) siano coerenti, completi e privi di errori rispetto alle specifiche del livello precedente;
+    \item la \textbf{validazione} accerta, a fine progetto, che il prodotto finale \textbf{Sonar} risponda pienamente alle esigenze e alle attese dell'azienda proponente \textbf{Halue S.r.l. SB}.
+\end{itemize}
+
+Il percorso di qualifica segue il \textbf{modello a V}: sul ramo discendente il tracciamento assicura che tutti i bisogni del capitolato trovino copertura nell'\textit{Analisi dei Requisiti} e nelle fasi di progettazione logica e di dettaglio, senza introdurre funzionalità superflue né dimenticare requisiti; sul ramo ascendente ciascun livello progettuale è verificato dalla corrispondente attività di prova fino al collaudo. Coerentemente con i metodi di verifica adottati nell'\textit{Analisi dei Requisiti} e nelle \textit{Norme di Progetto} -- \textbf{Test} (\texttt{T}), \textbf{Ispezione} (\texttt{I}) e \textbf{Dimostrazione} (\texttt{D}) -- il gruppo persegue un approccio costruttivo (\textit{correctness by construction}), mirando a rilevare e correggere i difetti all'origine, quando il costo di intervento è minimo.
+
+La presente sezione assolve inoltre al ruolo di \textbf{\textit{Test book}} richiesto dal requisito obbligatorio \texttt{RNF-02} (deliverable \texttt{D8}) del capitolato \textbf{C8} (\texttt{RQ-O-13}), strutturando i casi di prova con precondizioni, passi, risultati attesi, esiti e criteri di validazione.
+
 \subsection{Analisi statica}
+L'analisi statica esamina documentazione e codice sorgente senza richiederne l'esecuzione, risultando applicabile fin dall'avvio del progetto a ogni artefatto prodotto. Sul codice sorgente, essa consente di verificare proprietà relative al flusso di controllo, al flusso dei dati, ai tipi e ai limiti operativi prima ancora dell'avvio delle prove dinamiche.
 
 \subsubsection{Walkthrough e Inspection}
+Per la revisione umana (\textit{desk check}) il gruppo adotta due tecniche di lettura complementari, caratterizzate dall'\textbf{indipendenza dei verificatori} (chi verifica non modifica direttamente l'artefatto in esame; la correzione compete sempre ed esclusivamente agli autori) e dalla tracciabilità dei singoli passi:
+\begin{itemize}
+    \item \textbf{Walkthrough}: lettura critica ad ampio spettro condotta senza assunzioni a priori sull'ubicazione dei difetti, percorrendo il codice simulandone possibili esecuzioni o esaminando ogni parte di un documento narrativo in modo analitico. Si articola in quattro passi: (1) pianificazione concordata tra autori e verificatori; (2) lettura autonoma svolta dai \textbf{soli verificatori}; (3) discussione congiunta tra autori e verificatori sulle anomalie riscontrate; (4) correzione svolta dai \textbf{soli autori};
+    \item \textbf{Inspection}: lettura mirata guidata da una lista di controllo (\textit{checklist}) definita tramite \textit{error guessing} sui difetti più probabili, integrando i criteri della \textit{Definition of Done} delle \textit{Norme di Progetto} con i vincoli specifici di \textbf{Sonar} (correttezza ortografica e tipografica, coerenza del registro delle modifiche e di \texttt{metadata.json}, uso coerente del \textit{Glossario}, assenza di segreti in chiaro, rispetto dell'isolamento \term{RLS} e della sola lettura verso Shopify). Si articola in quattro passi: (1) pianificazione; (2) definizione e aggiornamento della \textit{checklist}; (3) lettura mirata e segnalazione tracciata dei difetti svolta dai \textbf{soli verificatori} (senza discussione congiunta obbligatoria); (4) correzione svolta dai \textbf{soli autori}. Nel flusso operativo del gruppo l'\textit{inspection} si concretizza nella revisione formale delle \textit{Pull Request} su \term{GitHub} prima del merge su \texttt{main}.
+\end{itemize}
 
 \subsubsection{Controlli automatici}
+Alla revisione umana si affiancano controlli automatici eseguiti nella pipeline di \textit{Continuous Integration} (\term{CI}) tramite \term{GitHub} Actions a ogni \textit{push} e \textit{Pull Request}, distinguendo tra artefatti documentali e codice sorgente:
+\begin{itemize}
+    \item \textbf{Repository della documentazione}: il workflow \texttt{Build documenti} compila automaticamente tutti i sorgenti \term{\LaTeX}{} tramite \textit{latexmk} (bloccando il merge in presenza di errori di compilazione) ed esegue lo script \texttt{metadata.py} per la generazione dei metadati di pubblicazione; a esso si affianca l'automazione del \textit{Glossario} per il controllo e il collegamento dei termini definiti;
+    \item \textbf{Repository del codice}: il workflow \texttt{CI} (definito in \texttt{.github/workflows/build.yml} sul repository del \textit{Proof of Concept}, comprensivo del job di migrazione \texttt{migrate} su \texttt{main}) esegue l'installazione deterministica delle dipendenze (\texttt{pnpm install {-}{-}frozen-lockfile}), l'analisi statica di stile e regole di codifica (\texttt{pnpm lint} con \textit{ESLint}), la verifica statica dei tipi (\texttt{pnpm typecheck} con \term{TypeScript} in \textit{strict mode}) e la verifica di compilazione (\texttt{pnpm build}). Sul piano architetturale, la validazione statica e strutturale degli ingressi è rafforzata tramite schemi tipizzati (es. \textit{Zod}) e dall'esecuzione isolata del parsing di codice \textit{Liquid} non fidato (\textit{Vercel Sandbox}, \texttt{RQ-O-05}). In vista della \term{PB} la pipeline verrà estesa con il controllo automatico delle vulnerabilità delle dipendenze (\texttt{pnpm audit}, metrica \texttt{MPD-VC}), la verifica automatica della soglia sulla complessità ciclomatica (regola \texttt{complexity} di \textit{ESLint}, metrica \texttt{MPD-CC}) e la verifica della copertura dei test (\texttt{vitest {-}{-}coverage} con soglia bloccante al $70\%$, requisito \texttt{RNF-01}).
+\end{itemize}
 
 \subsection{Analisi dinamica}
+L'analisi dinamica verifica il comportamento del software tramite prove (\textit{test}) eseguite sul codice a valle della codifica. Affinché le verifiche siano oggettive e riproducibili, ogni caso di prova deve essere \textbf{ripetibile} (definendo ambiente di esecuzione, stato iniziale, ingressi, uscite attese e procedura) e \textbf{automatizzato} in \term{CI}. Per l'esecuzione isolata e non intrusiva dei test si ricorre, ove necessario, ad apposita strumentazione software: \textbf{driver} (componenti attive fittizie che pilotano il test dal basso verso l'alto), \textbf{stub} (componenti passive fittizie che simulano moduli o servizi chiamati dall'alto verso il basso) e \textbf{logger} (registrazione non intrusiva dei dati di esecuzione).
 
 \subsubsection{Test di unità}
+I test di unità (\texttt{TU}) verificano in isolamento le singole \textbf{unità} software -- intese, in distinzione dai singoli moduli del linguaggio e dai componenti architetturali, come la più piccola quantità di software utilmente verificabile come oggetto singolo (elemento dell'architettura di dettaglio). Saranno realizzati mediante \textit{Vitest} in fase di \term{PB} per accertare la correttezza logica di parser, normalizzatore del grafo, regole di rilevamento e funzioni ausiliarie.
 
 \subsubsection{Test di integrazione}
+I test di integrazione (\texttt{TI}) verificano in modo incrementale la cooperazione tra unità correlate che formano i \textbf{componenti} dell'architettura logica, rilevando errori di interfaccia, disallineamenti nei contratti dati o anomalie nell'interazione con sistemi esterni. Per \textbf{Sonar} riguarderanno l'integrazione tra \term{Next.js}, il database \term{Supabase} (incluse prove automatiche cross-tenant delle policy \term{RLS}, \texttt{RQ-O-02}), l'orchestrazione su \term{Vercel Workflows}, \textit{Vercel AI Gateway} e le \textit{Shopify Admin GraphQL API}. In conformità con le tecnologie consigliate dal capitolato \textbf{C8} (Sezione~6.2), l'interazione con le API di Shopify viene simulata in modo deterministico mediante \textbf{MSW (\textit{Mock Service Worker})} nel ruolo di \textit{stub} di rete, consentendo di riprodurre fedelmente paginazione, errori parziali su singole risorse e \textit{rate limiting} (\texttt{HTTP 429}).
 
 \subsubsection{Test di sistema}
+I test di sistema (\texttt{TS}) costituiscono la verifica interna del fornitore sul sistema integrato rispetto alla \term{baseline} dei requisiti dell'\textit{Analisi dei Requisiti}, in preparazione al collaudo. Includono prove end-to-end automatizzate con \textit{Playwright} sui tre motori di rendering \textit{Chromium}, \textit{Firefox} e \textit{WebKit}, nonché la misurazione del tasso di falsi positivi (\texttt{MPD-FP}) sull'insieme di controllo derivato dallo store di sviluppo stratificato.
 
 \subsubsection{Test di accettazione}
+I test di accettazione (\texttt{TA}), o collaudo, rappresentano l'attività formale di validazione svolta sotto la supervisione dell'azienda proponente \textbf{Halue S.r.l. SB}, finalizzata a dimostrare tramite casi di prova (\texttt{T}), ispezioni (\texttt{I}) e dimostrazioni dal vivo (\texttt{D}) la piena conformità del prodotto finale ai sette criteri di accettazione della Sezione~11 del capitolato \textbf{C8}, inclusa la dimostrazione dell'estensibilità a modulo singolo (\texttt{RNF-03} / \texttt{RQ-O-10}) e l'utilizzabilità della documentazione generata in un passaggio di consegne reale.
 
 \subsubsection{Test di regressione}
+I test di regressione assicurano che ogni modifica introdotta per aggiunta, correzione o rimozione di funzionalità in una parte del software non pregiudichi funzionalità già verificate, né nella parte modificata né in altre parti del sistema soggette ad accoppiamento. A tale scopo, la suite dei test automatizzati verrà rieseguita sistematicamente in \term{CI} a ogni \textit{push} e \textit{Pull Request}.
+
+\subsubsection{Nomenclatura e stato dei test}
+In linea con l'evoluzione incrementale del \textit{Piano di Qualifica}, durante la fase \term{RTB} vengono specificati i \textbf{test di accettazione} (a partire dai criteri del capitolato) e i \textbf{test di sistema} (non appena consolidata la \term{baseline} dei requisiti nell'\textit{Analisi dei Requisiti}), mentre la specifica dei \textbf{test di integrazione} e dei \textbf{test di unità} e tutti gli esiti di esecuzione verranno completati in fase \term{PB}.
+
+Ciascun caso di test è identificato dal codice \texttt{T[Categoria]-[Numero]} -- dove il prefisso \texttt{TU}, \texttt{TI}, \texttt{TS} o \texttt{TA} indica rispettivamente unità, integrazione, sistema e accettazione (riportati come prefissi di categoria nella Tabella~\ref{tab:strategie_vv}) -- ed è associato a uno dei seguenti stati:
+\begin{itemize}
+    \item \textbf{NI} (\textit{Non implementato}): il caso di test è stato specificato ma non ancora implementato o eseguito;
+    \item \textbf{S} (\textit{Superato}): l'esecuzione del test ha prodotto l'esito atteso;
+    \item \textbf{NS} (\textit{Non superato}): l'esecuzione del test ha evidenziato uno scostamento rispetto all'esito atteso.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.4cm}|}
+    \hline
+    \textbf{Attività (Prefisso)} & \textbf{Riferimento V} & \textbf{Modalità e strumenti} & \textbf{Specifica / Esito} \\
+    \hline
+    Analisi statica (\texttt{I}) & Tutti i livelli & Walkthrough, Inspection via PR, \textit{latexmk}, \texttt{pnpm lint}, \texttt{pnpm typecheck}, \texttt{pnpm audit} & \term{RTB}, \term{PB} \\
+    \hline
+    Test di unità (\texttt{TU}) & Architettura di dettaglio & Test automatici isolati con \textit{Vitest} (\textit{stub}, \textit{driver}) & \term{PB} \\
+    \hline
+    Test di integrazione (\texttt{TI}) & Architettura logica & Test incrementali con \textit{Vitest} e \textit{MSW} (Shopify GraphQL, \term{Supabase}/\term{RLS}, Workflows) & \term{PB} \\
+    \hline
+    Test di sistema (\texttt{TS}) & \textit{Analisi dei Requisiti} & Verifica requisiti, store di controllo e test E2E con \textit{Playwright} & Specifica \term{RTB}, esito \term{PB} \\
+    \hline
+    Test di accettazione (\texttt{TA}) & Capitolato \textbf{C8} & Collaudo e dimostrazione (\texttt{D}) con \textbf{Halue S.r.l. SB} & Specifica \term{RTB}, esito \term{PB} \\
+    \hline
+    Test di regressione & Ramo ascendente & Riesecuzione automatica della suite in \term{CI} a ogni modifica & \term{PB} \\
+    \hline
+\end{tabularx}
+\caption{Riepilogo delle strategie di verifica e validazione lungo il modello a V.}
+\label{tab:strategie_vv}
+\end{table}
+
+\newpage
+\subsection{Specifica dei test di accettazione}
+La tabella seguente definisce i test di accettazione (\texttt{TA}) derivati direttamente dai sette criteri di accettazione stabiliti nella Sezione~11 del capitolato \textbf{C8}, comprensivi di precondizioni, procedura di verifica, criterio di validazione e stato corrente.
+
+{\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{4.3cm}|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Descrizione, precondizioni e passi di verifica} & \textbf{Criterio di validazione} & \textbf{Met.} & \textbf{Stato} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Codice} & \textbf{Descrizione, precondizioni e passi di verifica} & \textbf{Criterio di validazione} & \textbf{Met.} & \textbf{Stato} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \caption{Specifica dei test di accettazione derivati dai criteri del capitolato C8.}
+    \label{tab:test_accettazione}
+    \endlastfoot
+    \texttt{TA-01} & \textbf{Copertura dei requisiti obbligatori.} Precondizione: \textit{Analisi dei Requisiti} e \textit{Test book} consolidati. Verifica incrociata tra l'elenco dei requisiti obbligatori (\texttt{RFO-01}--\texttt{20}, \texttt{RQS-01}--\texttt{07}, \texttt{RNF-01}--\texttt{07} o perimetro ridotto concordato per iscritto) e i relativi test di sistema. & $100\%$ dei requisiti obbligatori tracciati e soddisfatti (\texttt{MPD-RO} $= 100\%$). & \texttt{I} & \texttt{NI} \\
+    \hline
+    \texttt{TA-02} & \textbf{Esito complessivo della suite di test.} Precondizione: pipeline \term{CI} attiva su release \term{PB}. Esecuzione completa della suite di test automatizzati e verifica del report finale. & Percentuale di test superati $\ge 95\%$ (\texttt{MPC-TS}) e $0$ fallimenti su requisiti obbligatori. & \texttt{T} & \texttt{NI} \\
+    \hline
+    \texttt{TA-03} & \textbf{Copertura del codice in CI.} Precondizione: configurazione \texttt{vitest {-}{-}coverage} nella pipeline \term{CI}. Esecuzione del workflow \texttt{CI} sul ramo \texttt{main} e ispezione del report di copertura. & \textit{Statement Coverage} complessiva $\ge 70\%$ (\texttt{MPC-SC}, \texttt{RNF-01}) verificata automaticamente. & \texttt{T} & \texttt{NI} \\
+    \hline
+    \texttt{TA-04} & \textbf{Scansione completa dello store di sviluppo e utilizzabilità del bundle.} Precondizione: store di sviluppo stratificato documentato e registrato in \textbf{Sonar}. Avvio di una scansione end-to-end, generazione dello \textit{snapshot} ed esportazione del \textit{bundle} Markdown/HTML. & Scansione completata con successo; documentazione giudicata utilizzabile da \textbf{Halue} in un passaggio di consegne reale. & \texttt{D} & \texttt{NI} \\
+    \hline
+    \texttt{TA-05} & \textbf{Accuratezza del motore di rilevamento (falsi positivi).} Precondizione: insieme di controllo noto derivato dallo store di sviluppo (Sezione~12 del capitolato). Confronto tra le segnalazioni ad alta severità emesse da \textbf{Sonar} e la verità di riferimento. & Tasso di falsi positivi $\le 10\%$ (\texttt{MPD-FP}, \texttt{RQ-O-09}); ogni falso positivo residuo spiegabile dalle evidenze. & \texttt{T} & \texttt{NI} \\
+    \hline
+    \texttt{TA-06} & \textbf{Dimostrazione dell'estensibilità del motore di regole.} Precondizione: architettura a strati separati completata. Aggiunta dal vivo (o dimostrazione passo-passo documentata) di una nuova regola di rilevamento non prevista e del relativo test. & Nessuna modifica richiesta agli strati di acquisizione, normalizzazione e presentazione (\texttt{RNF-03}, \texttt{RQ-O-10}). & \texttt{D} & \texttt{NI} \\
+    \hline
+    \texttt{TA-07} & \textbf{Qualità del repository e riproducibilità locale.} Precondizione: repository finale consegnato con \texttt{README} operativo e file \texttt{.env.example}. Ispezione della storia Git, scansione assenza segreti in chiaro e avvio locale da ambiente pulito. & Storia leggibile, avvio locale funzionante con comandi documentati (\texttt{RNF-04}, \texttt{RNF-05}), nessun segreto in chiaro e $0$ errori di analisi statica (\texttt{RNF-06}). & \texttt{I/D} & \texttt{NI} \\
+    \hline
+\end{xltabular}}
+
+\subsection{Specifica dei test di sistema e tracciamento}
+In preparazione alla revisione \term{RTB}, la specifica puntuale dei \textbf{test di sistema} (\texttt{TS-01}, \texttt{TS-02}, \dots) e la relativa matrice di tracciamento verso i requisiti dell'\textit{Analisi dei Requisiti} (\texttt{RF-O-xx}, \texttt{RF-D-xx}, \texttt{RQ-O-xx}, \texttt{RV-O-xx}, \texttt{RP-O-xx}) verranno popolate sistematicamente al consolidamento definitivo della sezione requisiti (attualmente in fase di finalizzazione e verifica).
+
+Ogni caso di prova del \textit{Test book} adotterà lo schema strutturato riportato nella Tabella~\ref{tab:schema_ts}, garantendo la piena conformità al requisito \texttt{RNF-02} del capitolato \textbf{C8}.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|c|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.4cm}|c|}
+    \hline
+    \textbf{Codice} & \textbf{Requisiti} & \textbf{Precondizioni e passi di esecuzione} & \textbf{Risultato atteso} & \textbf{Stato} \\
+    \hline
+    \texttt{TS-xx} & \texttt{RF-O-xx} & Descrizione stato iniziale e sequenza ripetibile di passi sull'interfaccia o sulle API & Comportamento atteso verificabile e criteri di esito \texttt{PASS} & \texttt{NI} \\
+    \hline
+\end{tabularx}
+\caption{Schema tabellare adottato per la specifica e il tracciamento dei test di sistema (\textit{Test book}, \texttt{RNF-02}).}
+\label{tab:schema_ts}
+\end{table}

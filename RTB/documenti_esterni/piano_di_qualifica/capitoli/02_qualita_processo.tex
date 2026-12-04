@@ -2,16 +2,20 @@
 \newpage
 \section{Qualità di processo}
 
-La qualità di processo misura l'efficacia e l'efficienza con cui il gruppo \textbf{Git Happens} conduce le attività lungo l'intero ciclo di vita del progetto. In coerenza con lo standard \textbf{ISO/IEC 12207:1995} e con le \textit{Norme di Progetto}, le metriche di processo (identificate dal prefisso \texttt{MPC}) sono suddivise in processi primari, processi di supporto e processi organizzativi. Per ciascuna metrica sono fissati un valore accettabile e un valore ottimale, utilizzati come riferimento nel cruscotto di valutazione.
+La qualità di processo misura l'efficacia e l'efficienza con cui il gruppo \textbf{Git Happens} conduce le attività lungo l'intero ciclo di vita del progetto. In coerenza con lo standard \textbf{ISO/IEC 12207:1995} e con le \textit{Norme di Progetto}, le metriche di processo (identificate dal prefisso \texttt{MPC}) sono suddivise in processi primari, processi di supporto e processi organizzativi. Per ciascuna metrica sono fissati un valore accettabile e un valore ottimale, rilevati a chiusura di ogni \term{sprint} bisettimanale e riportati nel cruscotto di valutazione (Sezione~5) per guidare il ciclo di miglioramento continuo \term{PDCA}.
 
 \subsection{Processi primari}
 
 \subsubsection{Fornitura}
-Le metriche del processo di fornitura monitorano l'andamento economico e temporale del progetto mediante la tecnica dell'\textit{Earned Value Management} (EVM), a partire dai dati di preventivo e consuntivo riportati nel \textit{Piano di Progetto} e dal budget complessivo previsto (\textit{Budget at Completion}, \textbf{BAC}).
-
+Le metriche del processo di fornitura monitorano l'andamento economico e temporale del progetto mediante la tecnica dell'\textit{Earned Value Management} (EVM), a partire dalle seguenti grandezze di \term{baseline} tratte dal \textit{Piano di Progetto}:
 \begin{itemize}
-    \item \textbf{MPC-PV (\textit{Planned Value})}: valore economico del lavoro pianificato fino al termine del periodo considerato.
-    \item \textbf{MPC-EV (\textit{Earned Value})}: valore economico del lavoro effettivamente completato fino al termine del periodo considerato.
+    \item \textbf{BAC (\textit{Budget at Completion})}: budget complessivo massimo previsto per la realizzazione del progetto, fissato in \texteuro{}~12.845,00 (651 ore produttive);
+    \item \textbf{PV (\textit{Planned Value})}: valore economico del lavoro pianificato fino al termine del periodo considerato ($0 \le \text{PV} \le \text{BAC}$).
+\end{itemize}
+
+Su tali riferimenti si calcolano le metriche di controllo seguenti:
+\begin{itemize}
+    \item \textbf{MPC-EV (\textit{Earned Value})}: valore economico del lavoro effettivamente completato fino al termine del periodo considerato, calcolato valorizzando alle tariffe di preventivo le attività portate a termine.
     \item \textbf{MPC-AC (\textit{Actual Cost})}: costo effettivamente sostenuto fino al termine del periodo considerato sulla base delle ore rendicontate.
     \item \textbf{MPC-CV (\textit{Cost Variance})}: scostamento economico tra il valore del lavoro completato e il costo effettivamente sostenuto:
     \[
@@ -21,15 +25,15 @@ Le metriche del processo di fornitura monitorano l'andamento economico e tempora
     \[
         \text{SV} = \text{EV} - \text{PV}
     \]
-    \item \textbf{MPC-CPI (\textit{Cost Performance Index})}: misura l'efficienza nell'utilizzo del budget rispetto al lavoro completato:
+    \item \textbf{MPC-CPI (\textit{Cost Performance Index})}: misura l'efficienza nell'utilizzo del budget rispetto al lavoro completato (definito per $\text{AC} > 0$):
     \[
         \text{CPI} = \frac{\text{EV}}{\text{AC}}
     \]
-    \item \textbf{MPC-SPI (\textit{Schedule Performance Index})}: misura il rispetto della pianificazione temporale rispetto a quanto preventivato:
+    \item \textbf{MPC-SPI (\textit{Schedule Performance Index})}: misura il rispetto della pianificazione temporale rispetto a quanto preventivato (definito per $\text{PV} > 0$):
     \[
         \text{SPI} = \frac{\text{EV}}{\text{PV}}
     \]
-    \item \textbf{MPC-EAC (\textit{Estimate at Completion})}: stima del costo finale complessivo del progetto proiettando l'attuale andamento di spesa:
+    \item \textbf{MPC-EAC (\textit{Estimate at Completion})}: stima del costo finale complessivo del progetto proiettando l'attuale andamento di spesa (definito per $\text{CPI} > 0$):
     \[
         \text{EAC} = \frac{\text{BAC}}{\text{CPI}}
     \]
@@ -46,31 +50,31 @@ Le metriche del processo di fornitura monitorano l'andamento economico e tempora
     \hline
     \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
     \hline
-    MPC-PV & Planned Value & $\ge 0$ & $\le \text{BAC}$ \\
-    \hline
     MPC-EV & Earned Value & $\ge 0,90 \cdot \text{PV}$ & $\ge \text{PV}$ \\
     \hline
-    MPC-AC & Actual Cost & $\le 1,10 \cdot \text{EV}$ & $\le \text{EV}$ \\
+    MPC-AC & Actual Cost & $\le 1,05 \cdot \text{EV}$ & $\le \text{EV}$ \\
     \hline
-    MPC-CV & Cost Variance & $\ge -0,10 \cdot \text{AC}$ & $\ge 0$ \\
+    MPC-CV & Cost Variance & $\ge -0,05 \cdot \text{EV}$ & $\ge 0$ \\
     \hline
     MPC-SV & Schedule Variance & $\ge -0,10 \cdot \text{PV}$ & $\ge 0$ \\
     \hline
-    MPC-CPI & Cost Performance Index & $\ge 0,90$ & $\ge 1,00$ \\
+    MPC-CPI & Cost Performance Index & $\ge 0,95$ & $\ge 1,00$ \\
     \hline
     MPC-SPI & Schedule Performance Index & $\ge 0,90$ & $\ge 1,00$ \\
     \hline
     MPC-EAC & Estimate at Completion & $\le 1,05 \cdot \text{BAC}$ & $\le \text{BAC}$ \\
     \hline
-    MPC-ETC & Estimate to Complete & $\ge 0$ & $\le \text{BAC} - \text{AC}$ \\
+    MPC-ETC & Estimate to Complete & $\le 1,05 \cdot (\text{BAC} - \text{AC})$ & $\le \text{BAC} - \text{AC}$ \\
     \hline
 \end{tabularx}
 \caption{Metriche di qualità di processo per la fornitura.}
 \label{tab:mpc_fornitura}
 \end{table}
 
+\noindent\textbf{Coerenza delle soglie e casi limite.} Le soglie di costo (\texttt{MPC-AC}, \texttt{MPC-CV}, \texttt{MPC-CPI}, \texttt{MPC-EAC} e \texttt{MPC-ETC}) sono reciprocamente coerenti entro una tolleranza interna del $5\%$, più restrittiva rispetto a quella di schedulazione ($10\%$) poiché il tetto di spesa $\text{BAC} = \text{\texteuro{} }12.845{,}00$ costituisce un vincolo non superabile. Entrambe le tolleranze interne fungono da margine di allerta anticipato rispetto alla soglia del $15\%$ sullo scostamento ore/costi che, nel \textit{Piano di Progetto}, attiva le misure di mitigazione del rischio \texttt{RO-01}. In assenza di lavoro pianificato o rendicontato ($\text{PV} = 0$ o $\text{AC} = 0$, tipicamente all'avvio del periodo), gli indici \texttt{MPC-CPI}, \texttt{MPC-SPI} e \texttt{MPC-EAC} non sono definiti (\texttt{N/D}) e vengono calcolati esclusivamente a chiusura dello \term{sprint}.
+
 \subsubsection{Sviluppo}
-Le metriche del processo di sviluppo valutano la stabilità dei requisiti individuati durante l'analisi, così da contenere l'impatto delle variazioni in corso d'opera.
+Le metriche del processo di sviluppo valutano la stabilità dei requisiti individuati durante l'analisi, così da contenere l'impatto delle variazioni in corso d'opera una volta definita la prima \term{baseline} dell'\textit{Analisi dei Requisiti}.
 
 \begin{itemize}
     \item \textbf{MPC-RSI (\textit{Requirements Stability Index})}: misura il grado di stabilità dei requisiti tra un periodo e il successivo, considerando i requisiti aggiunti ($R_{\text{agg}}$), modificati ($R_{\text{mod}}$) ed eliminati ($R_{\text{elim}}$) rispetto al totale dei requisiti ($R_{\text{tot}}$):
@@ -93,7 +97,6 @@ Le metriche del processo di sviluppo valutano la stabilità dei requisiti indivi
 \label{tab:mpc_sviluppo}
 \end{table}
 
-\newpage
 \subsection{Processi di supporto}
 
 \subsubsection{Documentazione}
@@ -104,7 +107,7 @@ Le metriche di documentazione controllano la leggibilità e la correttezza forma
     \[
         G = 89 + \frac{300 \cdot N_{\text{frasi}} - 10 \cdot N_{\text{lettere}}}{N_{\text{parole}}}
     \]
-    Per lettori con istruzione superiore o universitaria, un valore pari almeno a $40$ è considerato accettabile e un valore pari almeno a $60$ è considerato ottimale.
+    Per lettori con istruzione superiore o universitaria, un valore pari almeno a $40$ è considerato accettabile e un valore pari almeno a $60$ è considerato ottimale. La misurazione viene condotta automaticamente sul solo testo narrativo dei sorgenti \term{\LaTeX}, escludendo macro, tabelle, formule matematiche, URL e blocchi di codice; per la sua struttura a voci brevi e definizioni, il \textit{Glossario} è escluso dal calcolo aggregato.
     \item \textbf{MPC-EO (\textit{Errori ortografici})}: indica il numero di errori ortografici o refusi presenti nei documenti sottoposti a verifica e approvazione.
 \end{itemize}
 
@@ -125,16 +128,21 @@ Le metriche di documentazione controllano la leggibilità e la correttezza forma
 \end{table}
 
 \subsubsection{Verifica}
-Le metriche di verifica misurano l'efficacia e l'estensione delle attività di prova sul codice sorgente, a partire dall'avvio dei test automatizzati nella fase di sviluppo.
+Le metriche di verifica misurano l'efficacia e l'estensione strutturale delle attività di prova sul codice sorgente, a partire dall'avvio della suite di test automatizzati. In coerenza con il capitolato \textbf{C8} (Sezione~11 e requisito \texttt{RNF-01}), le soglie di verifica includono sia la percentuale di superamento dei test sia la copertura di istruzioni e rami decisionali.
 
 \begin{itemize}
     \item \textbf{MPC-TS (\textit{Percentuale di test superati})}: rapporto percentuale tra i casi di test superati ($T_{\text{superati}}$) e il totale dei casi di test eseguiti ($T_{\text{eseguiti}}$):
     \[
         \text{TS} = \frac{T_{\text{superati}}}{T_{\text{eseguiti}}} \times 100
     \]
-    \item \textbf{MPC-SC (\textit{Statement Coverage})}: percentuale di istruzioni del codice sorgente eseguite dalla suite di test automatizzati ($I_{\text{eseguite}}$ su $I_{\text{totali}}$):
+    In conformità al secondo criterio di accettazione del capitolato \textbf{C8} (\texttt{RQ-O-14}), la soglia accettabile è fissata al $95\%$ e \textbf{nessun caso fallito può riguardare un requisito obbligatorio}.
+    \item \textbf{MPC-SC (\textit{Statement Coverage})}: percentuale di istruzioni del codice sorgente eseguite dalla suite di test automatizzati ($I_{\text{eseguite}}$ su $I_{\text{totali}}$), verificata automaticamente in \term{CI} mediante \textit{Vitest} (\texttt{vitest {-}{-}coverage}) con blocco della \textit{Pull Request} al di sotto del $70\%$ (\texttt{RNF-01} / \texttt{RQ-O-12}):
     \[
         \text{SC} = \frac{I_{\text{eseguite}}}{I_{\text{totali}}} \times 100
+    \]
+    \item \textbf{MPC-BC (\textit{Branch Coverage})}: percentuale di rami decisionali del codice sorgente percorsi dalla suite di test automatizzati eseguita mediante \textit{Vitest} ($B_{\text{eseguiti}}$ su $B_{\text{totali}}$):
+    \[
+        \text{BC} = \frac{B_{\text{eseguiti}}}{B_{\text{totali}}} \times 100
     \]
 \end{itemize}
 
@@ -145,9 +153,11 @@ Le metriche di verifica misurano l'efficacia e l'estensione delle attività di p
     \hline
     \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
     \hline
-    MPC-TS & Percentuale di test superati & $\ge 90\%$ & $100\%$ \\
+    MPC-TS & Percentuale di test superati & $\ge 95\%$ (0 falliti obb.) & $100\%$ \\
     \hline
-    MPC-SC & Statement Coverage & $\ge 70\%$ & $\ge 80\%$ \\
+    MPC-SC & Statement Coverage & $\ge 70\%$ & $\ge 85\%$ \\
+    \hline
+    MPC-BC & Branch Coverage & $\ge 60\%$ & $\ge 80\%$ \\
     \hline
 \end{tabularx}
 \caption{Metriche di qualità di processo per la verifica.}
@@ -158,7 +168,7 @@ Le metriche di verifica misurano l'efficacia e l'estensione delle attività di p
 La gestione della qualità sintetizza il grado complessivo di conformità agli obiettivi metrici definiti nel presente documento.
 
 \begin{itemize}
-    \item \textbf{MPC-MS (\textit{Percentuale di metriche soddisfatte})}: percentuale di metriche monitorate nel periodo che rispettano almeno la soglia di accettabilità ($M_{\text{soddisfatte}}$ su $M_{\text{totali}}$):
+    \item \textbf{MPC-MS (\textit{Percentuale di metriche soddisfatte})}: percentuale di metriche monitorate e applicabili nel periodo che rispettano almeno la soglia di accettabilità ($M_{\text{soddisfatte}}$ su $M_{\text{totali}}$):
     \[
         \text{MS} = \frac{M_{\text{soddisfatte}}}{M_{\text{totali}}} \times 100
     \]
