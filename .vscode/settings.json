@@ -13,5 +13,9 @@
   ],
   "latex-workshop.latex.recipes": [
     { "name": "latexmk (pdf)", "tools": ["latexmk"] }
-  ]
+  ],
+  "plantuml.diagramsRoot": "RTB/documenti_esterni/analisi_requisiti/assets/src",
+  "plantuml.exportOutDir": "RTB/documenti_esterni/analisi_requisiti/assets",
+  "plantuml.exportSubFolder": false,
+  "plantuml.exportIncludeFolderHeirarchy": false
 }
