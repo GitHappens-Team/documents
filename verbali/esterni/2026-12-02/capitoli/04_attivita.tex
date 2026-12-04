@@ -4,28 +4,23 @@
 \section{Ordine del giorno}
 
 \subsection{Stato di avanzamento dell'Analisi dei Requisiti}
-Gli analisti hanno presentato al referente aziendale Valentino Baraldo lo stato attuale dell'Analisi dei Requisiti. Sono stati individuati circa 30 casi d'uso granulari, suddivisi in 5 aree funzionali principali:
+Durante l'incontro, il team ha illustrato al referente aziendale Valentino Baraldo lo stato di avanzamento dell'Analisi dei Requisiti:
 \begin{itemize}
-\item \textbf{Accesso all'organizzazione}: autenticazione, gestione degli errori di accesso e disconnessione;
-\item \textbf{Gestione dello store}: registrazione dello store, configurazione delle credenziali e rimozione;
-\item \textbf{Scansione}: avvio manuale, esecuzione, pianificazione periodica, monitoraggio dell'avanzamento e notifiche in piattaforma;
-\item \textbf{Consultazione della documentazione}: esplorazione delle entità rilevate, generazione o visualizzazione delle descrizioni tramite LLM, annotazioni utente e analisi delle dipendenze;
-\item \textbf{Snapshot}: confronto storico tra scansioni (\textit{diff}) ed esportazione documentale (HTML, JSON e grafo).
+\item \textbf{Casi d'uso}: sono stati individuati circa 30 casi d'uso granulari, suddivisi in 5 aree funzionali: accesso all'organizzazione (autenticazione, gestione degli errori di accesso e disconnessione), gestione dello store (registrazione dello store, configurazione delle credenziali e rimozione), scansione (avvio manuale, esecuzione, pianificazione periodica, monitoraggio dell'avanzamento e notifiche in piattaforma), consultazione della documentazione (esplorazione delle entità rilevate, generazione o visualizzazione delle descrizioni tramite LLM, annotazioni utente e analisi delle dipendenze) e snapshot (confronto storico tra scansioni ed esportazione documentale in HTML, JSON e grafo);
+\item \textbf{Copertura dei requisiti}: i requisiti obbligatori risultano coperti nella bozza corrente, mentre i requisiti desiderabili e opzionali sono in fase di consolidamento. Il referente aziendale ha confermato che l'Analisi dei Requisiti può evolvere in corso d'opera: eventuali modifiche emerse durante lo sviluppo potranno essere recepite aggiornando il documento e tracciandone opportunamente la variazione.
 \end{itemize}
 
-I requisiti obbligatori risultano coperti nella bozza corrente, mentre i requisiti desiderabili e opzionali sono ancora in fase di consolidamento. Il proponente ha confermato che l'Analisi dei Requisiti può evolvere in corso d'opera: eventuali modifiche emerse durante lo sviluppo potranno essere recepite aggiornando il documento e tracciandone opportunamente la variazione.
-
 \subsection{Chiarimenti su architettura multi-tenant, autenticazione e permessi}
-Il gruppo ha sottoposto ad Halue i dubbi architetturali emersi durante l'analisi, ottenendo le seguenti indicazioni:
+In merito ai quesiti posti dal team sulla modellazione dei dati, sulla sicurezza e sulle operazioni di gestione degli store, sono state fornite le seguenti indicazioni:
 \begin{itemize}
-\item \textbf{Rapporto tra tenant e organizzazione}: i due concetti coincidono con un rapporto 1:1. All'interno di una singola organizzazione possono operare più utenti ed essere collegati più store Shopify, tutti visibili ai membri dell'organizzazione stessa. Viene garantito l'isolamento logico completo tra organizzazioni diverse, evitando per la versione corrente la complessità di sub-account o accessi cross-tenant;
+\item \textbf{Rapporto tra tenant e organizzazione}: i due concetti vengono fatti coincidere con un rapporto 1:1. All'interno di una singola organizzazione possono operare più utenti ed essere collegati più store Shopify, tutti visibili ai membri dell'organizzazione stessa. Viene garantito l'isolamento logico completo tra organizzazioni diverse, evitando per la fase attuale la complessità di sub-account o accessi cross-tenant;
 \item \textbf{Collegamento allo store Shopify}: per la fase attuale e per il POC viene confermato l'inserimento manuale del token di accesso in sola lettura. L'adozione del flusso OAuth di Shopify viene indicata come evoluzione preferibile per sviluppi futuri, in particolare nell'ottica di una distribuzione SaaS pubblica;
-\item \textbf{Modello dei permessi (RBAC)}: si consiglia un controllo degli accessi basato su tre ruoli distinti: \textit{Admin} (accesso completo a tutte le funzionalità e impostazioni dell'organizzazione), \textit{Tecnico} (gestione degli store e configurazione dei riferimenti Shopify) e \textit{Utente base} (avvio delle scansioni e consultazione della documentazione);
-\item \textbf{Cancellazione dello store}: la rimozione di uno store dalla piattaforma deve avvenire tramite cancellazione fisica diretta (\textit{hard delete}), senza introdurre logiche di \textit{soft delete} o cestino nella release attuale.
+\item \textbf{Modello dei permessi (RBAC)}: si consiglia un controllo degli accessi basato su tre ruoli distinti: \textit{Admin} (accesso completo a tutte le funzionalità e impostazioni dell'organizzazione), \textit{Tecnico} (gestione degli store e configurazione dei riferimenti e delle credenziali Shopify) e \textit{Utente base} (avvio delle scansioni e consultazione della documentazione generata);
+\item \textbf{Cancellazione dello store}: la rimozione di uno store dalla piattaforma deve avvenire tramite cancellazione fisica diretta (\textit{hard delete}), senza introdurre logiche di \textit{soft delete} o cestino nella release corrente.
 \end{itemize}
 
 \subsection{Prioritizzazione dei requisiti desiderabili e opzionali}
-Il referente aziendale ha fornito indicazioni sul grado di priorità dei requisiti desiderabili e opzionali del capitolato, distinguendo quelli da mantenere da quelli a bassa priorità o da escludere dal perimetro attuale:
+Durante la discussione sulla pianificazione evolutiva delle funzionalità, il referente aziendale ha fornito indicazioni sulle priorità relative ai requisiti desiderabili e opzionali:
 \begin{itemize}
 \item \textbf{Requisiti da escludere o a bassa priorità}:
 \begin{itemize}
@@ -38,14 +33,14 @@ Il referente aziendale ha fornito indicazioni sul grado di priorità dei requisi
 \end{itemize}
 \item \textbf{Requisiti desiderabili da mantenere}:
 \begin{itemize}
-\item \textbf{RFD02} (\textit{Descrizioni in linguaggio naturale tramite LLM}): confermato; il requisito \textbf{RFD07} (\textit{Esportazione del grafo in formato JSON}) costituisce una precondizione tecnica fondamentale, poiché fornire l'intero grafo come contesto migliora sensibilmente la qualità delle descrizioni. A livello di interfaccia si suggerisce l'introduzione di un pulsante dedicato (\textit{Explain field}) con finestra modale e salvataggio della risposta generata;
+\item \textbf{RFD02} (\textit{Descrizioni in linguaggio naturale tramite LLM}): confermato; il requisito \textbf{RFD07} (\textit{Esportazione del grafo in formato JSON}) costituisce una precondizione tecnica rilevante, poiché fornire l'intero grafo come contesto migliora sensibilmente la qualità delle descrizioni. A livello di interfaccia si suggerisce l'introduzione di un pulsante dedicato (\textit{Explain field}) con finestra modale e salvataggio della risposta generata;
 \item \textbf{RFD03} (\textit{Annotazioni umane sui campi}): confermato come funzionalità semplice da integrare, pur mantenendo priorità contenuta;
 \item \textbf{RFD04} (\textit{Stima dell'impatto di rimozione}): confermato limitatamente all'interrogazione delle dipendenze sul grafo, escludendo la componente di valutazione qualitativa del rischio.
 \end{itemize}
 \end{itemize}
 
 \subsection{Ruolo della dashboard e integrazione LLM}
-Il referente ha chiarito che la dashboard non costituisce il cuore applicativo di Sonar e deve mantenersi minimale, dando priorità all'esito dell'ultima scansione e agli eventuali alert attivi. L'analisi dell'evoluzione storica degli snapshot viene rimandata a fasi successive, privilegiando un approccio orientato all'esplorazione dinamica dei dati tramite MCP e modelli linguistici rispetto a cruscotti statici.
+Il referente ha chiarito che la dashboard non costituisce il cuore applicativo di Sonar e deve mantenersi minimale, privilegiando la concretezza delle informazioni rispetto a elementi superflui di interfaccia e dando priorità all'esito dell'ultima scansione e agli eventuali alert attivi. L'analisi dell'evoluzione storica degli snapshot viene rimandata a fasi successive, in linea con le tendenze attuali di esplorazione dinamica dei dati tramite MCP e modelli linguistici rispetto a cruscotti statici.
 
 Per l'erogazione delle funzionalità basate su LLM si concorda l'adozione di \textbf{Vercel AI Gateway} con una chiave API centralizzata a livello di sistema, gestita da chi ospita l'istanza, garantendo così un'architettura agnostica rispetto al singolo modello linguistico utilizzato.
 
