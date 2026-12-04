@@ -12,23 +12,20 @@ Gli analisti hanno presentato al resto del gruppo lo stato dei casi d'uso. Ne so
     \item \textbf{Rappresentazione schematica}: nella rappresentazione schematica i componenti del sistema vanno trattati come parti interne e non come sistemi esterni, errore ricorrente nei progetti degli anni precedenti.
 \end{itemize}
 
-La sezione dei requisiti è stata aggiornata in prima bozza e caricata sul branch, senza ancora una Pull Request aperta. Una prima raccolta di 138 voci, ricavata a partire dai progetti degli anni precedenti, è stata giudicata eccessiva e non fondata sulle esigenze del proponente. Il gruppo ha quindi deciso di partire dai circa 20 requisiti funzionali e non funzionali indicati nel capitolato Sonar, trascrivendoli nel documento del team, e di aggiungerne altri man mano che emergono dall'analisi dei casi d'uso. Il completamento della sezione è affidato ad A. Tang e T. Caon.
+La sezione dei requisiti è stata aggiornata in prima bozza e caricata sul branch, senza ancora una Pull Request aperta. Il gruppo ha deciso di partire dai circa 20 requisiti funzionali e non funzionali indicati nel capitolato Sonar e di integrarne di nuovi man mano che emergono dall'analisi dei casi d'uso. Il completamento della sezione è affidato ad A. Tang e T. Caon.
 
 \subsection{Domande da sottoporre al proponente}
 Durante l'analisi sono emersi alcuni punti che il gruppo non può risolvere autonomamente e che verranno sottoposti a Halue:
 \begin{enumerate}
-    \item \textbf{Collegamento dello store}: se lo store debba essere collegato incollando manualmente il token ottenuto da Shopify (cifrato e salvato nel database) oppure tramite OAuth di Shopify, più sicuro e in grado di gestire gli scope in modo automatico;
-    \item \textbf{Permessi}: conferma che gli scope richiesti siano di sola lettura e verifica di quali famiglie di risorse siano coperte;
-    \item \textbf{Gestione degli utenti}: se l'aggiunta di nuovi utenti, oggi eseguita manualmente, debba essere in futuro compito di un utente amministratore. La risposta influisce sugli attori e sui casi d'uso;
-    \item \textbf{Ambito della scansione}: se la scansione acquisisca sempre tutte le famiglie di risorse o se l'utente possa scegliere quali acquisire;
+    \item \textbf{Collegamento dello store}: se lo store possa essere collegato incollando manualmente il token generato da Shopify (cifrato e salvato nel database) oppure sia preferibile il flusso OAuth di Shopify;
+    \item \textbf{Rimozione dello store}: se il riferimento vada cancellato dal database o contrassegnato come obsoleto e non visibile, e se l'operazione sia consentita a qualsiasi utente o solo a un amministratore;
+    \item \textbf{Tenant e proprietà dello store}: se uno stesso store possa essere registrato da più tenant diversi, quale sia la differenza formale tra tenant e amministrazione e a chi appartenga la proprietà dello store;
+    \item \textbf{Gestione degli utenti}: se l'aggiunta di nuovi utenti, oggi eseguita manualmente, sarà in futuro compito di un utente amministratore;
+    \item \textbf{Ambito della scansione}: se la scansione acquisisca sempre tutte le famiglie di risorse o se l'utente possa sceglierle;
     \item \textbf{Dashboard}: quali informazioni minime debba mostrare (ad esempio stato delle credenziali e data della prossima scansione);
-    \item \textbf{Rinnovo delle credenziali}: se il rinnovo debba essere eseguito manualmente dall'utente (operazione onerosa, da ripetere ogni giorno) o automaticamente da uno scheduler. Nel secondo caso l'attore di UC9 diventa lo scheduler;
-    \item \textbf{Rimozione dello store}: se il riferimento vada cancellato dal database o mantenuto e contrassegnato come non visibile, e se l'operazione sia consentita a qualsiasi utente o solo all'amministratore;
-    \item \textbf{Requisiti opzionali}: sono stati definiti casi d'uso anche per i requisiti opzionali; serve un ordine di priorità per stabilire a quali dare precedenza e quali scartare (ad esempio l'invio di email, difficile da testare);
-    \item \textbf{Descrizioni generate}: se le descrizioni generate tramite LLM vadano prodotte automaticamente a ogni scansione o solo su richiesta esplicita, considerando i limiti di token;
-    \item \textbf{Chiave API}: se utilizzare una sola chiave API per l'intero sistema (a carico di chi ospita Sonar) o una per tenant (a carico dell'organizzazione);
-    \item \textbf{Tenant e organizzazione}: quale sia la differenza formale tra tenant e organizzazione, a chi appartenga lo store e se uno stesso store Shopify possa essere collegato a più tenant;
-    \item \textbf{Strategia di test}: come conciliare una copertura elevata con un'applicazione che dipende da servizi esterni, e fino a che punto sia accettabile l'uso di mock.
+    \item \textbf{Descrizioni generate}: se le descrizioni generate tramite IA vengano prodotte automaticamente o su richiesta dell'utente, tenendo conto dei limiti di token;
+    \item \textbf{Chiave API}: se utilizzare una sola chiave API per l'intero sistema (a carico di Sonar) oppure una per ciascun tenant (a carico dell'organizzazione);
+    \item \textbf{Requisiti opzionali}: sono stati redatti casi d'uso anche per i requisiti opzionali; serve un ordine di priorità per stabilire a quali dare precedenza e quali eventualmente scartare.
 \end{enumerate}
 Le domande verranno riscritte in forma ordinata e inviate via mail a Halue da G. Gambarro, insieme alla conferma dell'incontro del 02/12/2026.
 
@@ -40,20 +37,18 @@ Le domande verranno riscritte in forma ordinata e inviate via mail a Halue da G.
     \item \textbf{Gestione degli errori}: in caso di risposta 401 la richiesta viene ripetuta una sola volta, mentre per gli altri errori non è previsto alcun nuovo tentativo;
     \item \textbf{Limite attuale}: la cache presuppone un solo tenant e andrà adattata al contesto multi-tenant; con la predisposizione multi-tenant la cache del client potrà probabilmente essere rimossa.
 \end{itemize}
-Nel corso della settimana verranno implementati il collegamento tramite OAuth di Shopify e la predisposizione multi-tenant. Il video della dimostrazione è stato registrato e verrà caricato su YouTube, che gestisce la compressione meglio dei file prodotti localmente.
+Nel corso della settimana verranno implementati il collegamento tramite OAuth di Shopify e la predisposizione multi-tenant. Il video della dimostrazione è stato registrato e verrà caricato sul canale YouTube del gruppo, per uso esclusivamente interno, così da condividere il lavoro svolto e mitigare il rischio che le conoscenze si concentrino su un solo membro del gruppo.
 
 \newpage
-\subsection{Piano di Qualifica, strategia di test e ruoli}
+\subsection{Piano di Qualifica e strategia di test}
 La stesura del Piano di Qualifica è affidata ai Progettisti, che definiscono la struttura del codice e quindi le metriche con cui validarlo. Una prima bozza verrà prodotta entro la settimana.
 
-È stata inoltre discussa la strategia di test. Sonar non è un'applicazione tradizionale e dipende da servizi esterni, per cui è difficile definire test stabili. I rischi principali sono l'esecuzione dei test su un database reale e il consumo dei crediti Vercel. Il tema verrà discusso con il proponente, con l'obiettivo di mantenere una copertura elevata ricorrendo ai mock entro limiti concordati.
-
-Sui ruoli il gruppo ha deciso di non apportare modifiche immediate: chi ha avviato il POC prosegue, così da mantenere la coerenza del codice. Per evitare che le conoscenze tecniche si concentrino su poche persone, il lavoro svolto verrà condiviso durante le riunioni e la documentazione verrà mantenuta aggiornata. F. Lissandrin passerà dal ruolo di Progettista a quello di Programmatore alla prossima rotazione ufficiale, per implementare i primi casi d'uso definiti.
+È stata inoltre discussa la strategia di test. Sonar non è un'applicazione tradizionale e dipende da servizi esterni, per cui è difficile definire test stabili. I rischi principali sono l'esecuzione dei test su un database reale e il consumo dei crediti Vercel. Il tema verrà approfondito più avanti, con l'obiettivo di mantenere una copertura elevata ricorrendo ai mock dove necessario.
 
 \subsection{Norme di Progetto, Piano di Progetto e Glossario}
 \begin{itemize}
     \item \textbf{Norme di Progetto}: verranno aggiunti lo space Jira dedicato a Sonar, la struttura del repository del POC e le modalità di gestione del periodo festivo;
-    \item \textbf{Piano di Progetto}: lo Sprint 2 è stato inserito nel documento. La struttura dello Sprint 1 è completa, mentre restano da inserire le ore;
+    \item \textbf{Piano di Progetto}: lo Sprint 1 è completo, comprese le ore preventivate e consuntivate; lo Sprint 2 è stato impostato e restano da definire le ore;
     \item \textbf{Glossario}: il branch è ancora aperto e la relativa Pull Request deve essere creata entro la giornata.
 \end{itemize}
 
@@ -68,7 +63,7 @@ Il gruppo ha raccolto le date degli appelli d'esame dei membri: 18/12/2026, 20/0
 \section{Programmazione prossimo incontro}
 L'incontro esterno con l'azienda proponente Halue è previsto per \textbf{mercoledì 02/12/2026}, previa conferma via mail. Qualora l'incontro si tenga, il Verbale Esterno verrà redatto da T. Caon.
 
-La prossima riunione interna è anticipata a \textbf{lunedì 07/12/2026 alle ore 16:30} su Discord, con una durata prevista di circa trenta minuti, poiché martedì 08/12/2026 un membro del gruppo sarà assente.
+La prossima riunione interna è anticipata a \textbf{lunedì 07/12/2026 alle ore 16:30} su Discord, poiché martedì 08/12/2026 un membro del gruppo sarà assente.
 
 \section{Tabella decisioni prese}
 \renewcommand{\arraystretch}{1.3}
@@ -79,20 +74,18 @@ La prossima riunione interna è anticipata a \textbf{lunedì 07/12/2026 alle ore
     \hline
     VI\_2026-12-01\_D01 & Rimozione dei casi d'uso UC4, UC5 e UC6 (gestione dei membri dell'organizzazione), distinzione tra attori primari e secondari e correzione della numerazione (UC2, UC2.1 e UC2.3 sotto UC1). \\
     \hline
-    VI\_2026-12-01\_D02 & Stesura della sezione dei requisiti a partire dai requisiti del capitolato Sonar, scartando la raccolta preliminare di 138 voci e integrando nuovi requisiti man mano che emergono dall'analisi. \\
+    VI\_2026-12-01\_D02 & Stesura della sezione dei requisiti a partire dai requisiti del capitolato Sonar, integrando nuovi requisiti man mano che emergono dall'analisi dei casi d'uso. \\
     \hline
     VI\_2026-12-01\_D03 & Invio via mail a Halue delle domande emerse dall'analisi, insieme alla conferma dell'incontro del 02/12/2026; redazione del relativo Verbale Esterno affidata a T. Caon. \\
     \hline
-    VI\_2026-12-01\_D04 & Implementazione nel POC del collegamento tramite OAuth di Shopify e della predisposizione multi-tenant; caricamento su YouTube del video dimostrativo. \\
+    VI\_2026-12-01\_D04 & Implementazione nel POC del collegamento tramite OAuth di Shopify e della predisposizione multi-tenant; caricamento del video dimostrativo su YouTube per uso interno, per condividere le conoscenze all'interno del gruppo. \\
     \hline
-    VI\_2026-12-01\_D05 & Avvio della stesura del Piano di Qualifica a cura dei Progettisti e discussione con il proponente della strategia di test e dell'uso dei mock. \\
+    VI\_2026-12-01\_D05 & Avvio della stesura del Piano di Qualifica a cura dei Progettisti; strategia di test da approfondire più avanti. \\
     \hline
-    VI\_2026-12-01\_D06 & Mantenimento degli attuali ruoli fino alla prossima rotazione, in cui F. Lissandrin passerà a Programmatore; condivisione delle conoscenze durante le riunioni e tramite la documentazione. \\
+    VI\_2026-12-01\_D06 & Aggiornamento delle Norme di Progetto (space Jira di Sonar, struttura del repository del POC, gestione del periodo festivo) e del Piano di Progetto (Sprint 2); apertura della Pull Request del Glossario. \\
     \hline
-    VI\_2026-12-01\_D07 & Aggiornamento delle Norme di Progetto (space Jira di Sonar, struttura del repository del POC, gestione del periodo festivo) e del Piano di Progetto (Sprint 2); apertura della Pull Request del Glossario. \\
+    VI\_2026-12-01\_D07 & Obiettivo di sostenere la RTB entro il 15/01/2027, con alternativa nella settimana dal 22/01/2027 al 28/01/2027; sospensione delle attività il 24, 25, 26 e 31 dicembre e il 1 gennaio, con carico ridotto nel periodo festivo. \\
     \hline
-    VI\_2026-12-01\_D08 & Obiettivo di sostenere la RTB entro il 15/01/2027, con alternativa nella settimana dal 22/01/2027 al 28/01/2027; sospensione delle attività il 24, 25, 26 e 31 dicembre e il 1 gennaio, con carico ridotto nel periodo festivo. \\
-    \hline
-    VI\_2026-12-01\_D09 & Anticipo della prossima riunione interna a lunedì 07/12/2026 alle ore 16:30. \\
+    VI\_2026-12-01\_D08 & Anticipo della prossima riunione interna a lunedì 07/12/2026 alle ore 16:30. \\
     \hline
 \end{tabularx}
