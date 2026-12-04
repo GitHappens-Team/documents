@@ -133,7 +133,7 @@ I messaggi devono esplicitare chiaramente la natura dell'operazione attraverso p
 \subsubsection{Procedure di redazione}
 Il ciclo di vita di un documento o di un'attività all'interno del gruppo segue un iter rigoroso e tracciato, incentrato sull'uso di Atlassian Jira come unica fonte di verità per lo stato del progetto e sull'integrazione con GitHub:
 \begin{enumerate}
-    \item \textbf{Pianificazione (Jira)}: le attività vengono censite e gestite all'interno dello spazio Jira del team (identificato dalla chiave \texttt{SWE} per la documentazione o dallo spazio specifico del capitolato).
+    \item \textbf{Pianificazione (Jira)}: le attività vengono censite e gestite all'interno dello spazio Jira del team (identificato dalla chiave \texttt{SWE} per la documentazione o dalla chiave \texttt{C8} per lo spazio Sonar).
     \item \textbf{Apertura del branch}: a partire dal branch principale (\texttt{main}), lo sviluppatore crea un nuovo ramo di lavoro denominato secondo lo standard \texttt{KEY-NUMBER-DESC} (sfruttando eventualmente l'estensione Atlassian per VS Code per automatizzare l'operazione e il passaggio dello stato del ticket a \emph{In corso}).
     \item \textbf{Redazione e Commit}: si procede allo sviluppo o alla stesura del documento (strutturando i file in LaTeX tramite il file radice \texttt{main.tex} e inserendo i capitoli nella cartella dedicata), applicando la regola dei commit semantici.
     \item \textbf{Revisione e Pull Request}: completata la stesura, il ticket viene spostato in \emph{In revisione} su Jira, e viene aperta una \emph{Pull Request} (PR) su GitHub richiedendo la revisione dei verificatori assegnati.

@@ -10,7 +10,27 @@ L'adozione di processi organizzativi strutturati garantisce l'efficienza operati
 Le attività di progetto sono organizzate in modo iterativo e incrementale mediante l'utilizzo di sprint della durata bisettimanale. \\
 Ciascuno sprint si apre con una pianificazione condivisa in cui vengono assegnati i task sulla base delle priorità e delle scadenze stabilite, e si conclude con una retrospettiva volta a valutare i risultati conseguiti e a ridefinire le azioni correttive necessarie. \\
 \\
-La gestione temporale e il tracciamento dei task si appoggiano interamente sull'utilizzo di Atlassian Jira, organizzato in spazi di lavoro dedicati (come lo spazio \texttt{SWE} per l'amministrazione e la documentazione) strutturati secondo una modalità Kanban che funge da unica fonte di verità sullo stato d'avanzamento del progetto.
+La gestione temporale e il tracciamento dei task si appoggiano interamente sull'utilizzo di Atlassian Jira, che funge da unica fonte di verità sullo stato d'avanzamento del progetto. Jira è organizzato in due spazi di lavoro dedicati:
+\begin{itemize}
+    \item \textbf{SWE}: spazio per l'amministrazione e la documentazione del team, strutturato secondo una modalità Kanban;
+    \item \textbf{Sonar}: spazio per le attività del prodotto, identificate dalla chiave \texttt{C8} e organizzate in sprint bisettimanali, descritto nella sezione seguente.
+\end{itemize}
+
+\subsubsection{Spazio Jira Sonar}
+Per la gestione delle attività relative al prodotto, il gruppo ha creato su Jira lo spazio di lavoro \textbf{Sonar}, che affianca lo spazio \texttt{SWE} e raccoglie tutte le attività inerenti alla struttura e al codice del sistema, tra cui analisi dei requisiti, progettazione, sviluppo, verifica e test. \\
+\\
+Ogni attività è identificata da un codice nel formato:
+\begin{center}
+    \texttt{C8-[Numero attività]-[Descrizione]} \quad (ad esempio \texttt{C8-14-collegamento-shopify})
+\end{center}
+dove \texttt{C8} è la chiave dello spazio e il numero è progressivo. Il codice corrisponde alla componente \texttt{KEY-NUMBER-DESC} del nome del branch di lavoro, in modo da garantire la tracciabilità tra attività pianificata, branch e Pull Request. \\
+\\
+Il lavoro nello spazio Sonar è organizzato in \textbf{sprint bisettimanali}. Ciascuno sprint:
+\begin{itemize}
+    \item si apre con la pianificazione, in cui i ticket vengono selezionati dal backlog, stimati e assegnati ai componenti del gruppo;
+    \item prosegue con l'esecuzione delle attività, che avanzano negli stati del flusso di lavoro fino a \emph{Completato}, nel rispetto della \emph{Definition of Done};
+    \item si conclude con la retrospettiva, i cui esiti alimentano la pianificazione dello sprint successivo secondo il ciclo di miglioramento descritto nella sezione~\ref{sec:miglioramento}.
+\end{itemize}
 
 \subsubsection{Definition of Done}
 La \emph{Definition of Done} (DoD) stabilisce l'insieme minimo e oggettivo di criteri che un'attività deve soddisfare prima di poter essere dichiarata conclusa, fusa nel ramo principale \texttt{main} e portata nello stato \emph{Completato} su Jira. \\
@@ -69,12 +89,13 @@ I flussi operativi beneficiano di automazioni avanzate tramite GitHub Actions, c
 
 
 \subsection{Miglioramento}
+\label{sec:miglioramento}
 Il processo di miglioramento continuo del team si ispira al ciclo iterativo PDCA (\emph{Plan, Do, Check, Act}), volto a monitorare e ottimizzare costantemente i processi di lavoro e la qualità dei prodotti realizzati.
 
 \subsubsection{Modello PDCA}
 Il gruppo \textbf{Git Happens} applica il ciclo di Deming (PDCA) su base iterativa e incrementale in corrispondenza degli sprint bisettimanali, articolandolo nelle seguenti quattro fasi operative:
 \begin{itemize}
-    \item \textbf{Plan (Pianificazione)}: all'avvio di ciascuno sprint il team definisce gli obiettivi e le scadenze del periodo, formalizza la rotazione bisettimanale dei ruoli e scompone le attività in ticket e sottotask all'interno dei rispettivi spazi su Jira (\texttt{SWE} per amministrazione e documentazione, \texttt{C8} per lo sviluppo del prodotto Sonar). Le decisioni assunte e le azioni assegnate vengono contestualmente tracciate nei verbali interni mediante le codifiche \texttt{VI\_AAAA-MM-GG\_Dxx} e \texttt{ACT-GG.n}, aggiornando le stime di impegno nel \textit{Piano di Progetto}.
+    \item \textbf{Plan (Pianificazione)}: all'avvio di ciascuno sprint il team definisce gli obiettivi e le scadenze del periodo, formalizza la rotazione bisettimanale dei ruoli e scompone le attività in ticket e sottotask all'interno dei rispettivi spazi su Jira (\texttt{SWE} per amministrazione e documentazione, \texttt{Sonar} con chiave \texttt{C8} per lo sviluppo del prodotto). Le decisioni assunte e le azioni assegnate vengono contestualmente tracciate nei verbali interni mediante le codifiche \texttt{VI\_AAAA-MM-GG\_Dxx} e \texttt{ACT-GG.n}, aggiornando le stime di impegno nel \textit{Piano di Progetto}.
     \item \textbf{Do (Esecuzione)}: i componenti prendono in carico i ticket assegnati operando su branch dedicati secondo la convenzione \texttt{KEY-NUMBER-DESC} prevista dal modello \emph{GitHub flow}. Durante questa fase vengono applicate le convenzioni tipografiche in \LaTeX{} per la documentazione o le norme di codifica per il software, tracciando ogni avanzamento con messaggi di commit in lingua inglese.
     \item \textbf{Check (Verifica e controllo)}: completata la redazione o lo sviluppo, l'autore sposta il ticket in \emph{In revisione} e apre una Pull Request su GitHub. Il contributo è sottoposto sia alle verifiche automatiche della pipeline di Continuous Integration, sia alla revisione paritaria da parte del verificatore designato. Al termine dello sprint si svolge inoltre la retrospettiva di gruppo per analizzare gli scostamenti rispetto alla pianificazione iniziale e rilevare eventuali criticità.
     \item \textbf{Act (Azione correttiva e consolidamento)}: ottenute le approvazioni richieste e superati i controlli automatici, la Pull Request viene fusa in \texttt{main} e il ticket Jira chiuso come \emph{Completato}. Le criticità e gli spunti emersi durante la retrospettiva o negli incontri bisettimanali di SAL con il proponente \textit{Halue S.r.l.} vengono formalizzati come nuove decisioni e azioni correttive nei verbali e su Jira, portando, ove necessario, all'aggiornamento incrementale delle presenti \textit{Norme di Progetto} per gli sprint successivi.
