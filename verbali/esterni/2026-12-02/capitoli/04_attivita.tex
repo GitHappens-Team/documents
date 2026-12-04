@@ -1,0 +1,78 @@
+\newpage
+\vspace{0.8cm}
+
+\section{Ordine del giorno}
+
+\subsection{Stato di avanzamento dell'Analisi dei Requisiti}
+Durante l'incontro, il team ha illustrato al referente aziendale Valentino Baraldo lo stato di avanzamento dell'Analisi dei Requisiti:
+\begin{itemize}
+\item \textbf{Casi d'uso}: sono stati individuati circa 30 casi d'uso granulari, suddivisi in 5 aree funzionali: accesso all'organizzazione (autenticazione, gestione degli errori di accesso e disconnessione), gestione dello store (registrazione dello store, configurazione delle credenziali e rimozione), scansione (avvio manuale, esecuzione, pianificazione periodica, monitoraggio dell'avanzamento e notifiche in piattaforma), consultazione della documentazione (esplorazione delle entità rilevate, generazione o visualizzazione delle descrizioni tramite LLM, annotazioni utente e analisi delle dipendenze) e snapshot (confronto storico tra scansioni ed esportazione documentale in HTML, JSON e grafo);
+\item \textbf{Copertura dei requisiti}: i requisiti obbligatori risultano coperti nella bozza corrente, mentre i requisiti desiderabili e opzionali sono in fase di consolidamento. Il referente aziendale ha confermato che l'Analisi dei Requisiti può evolvere in corso d'opera: eventuali modifiche emerse durante lo sviluppo potranno essere recepite aggiornando il documento e tracciandone opportunamente la variazione.
+\end{itemize}
+
+\subsection{Chiarimenti su architettura multi-tenant, autenticazione e permessi}
+In merito ai quesiti posti dal team sulla modellazione dei dati, sulla sicurezza e sulle operazioni di gestione degli store, sono state fornite le seguenti indicazioni:
+\begin{itemize}
+\item \textbf{Rapporto tra tenant e organizzazione}: i due concetti vengono fatti coincidere con un rapporto 1:1. All'interno di una singola organizzazione possono operare più utenti ed essere collegati più store Shopify, tutti visibili ai membri dell'organizzazione stessa. Viene garantito l'isolamento logico completo tra organizzazioni diverse, evitando per la fase attuale la complessità di sub-account o accessi cross-tenant;
+\item \textbf{Collegamento allo store Shopify}: per la fase attuale e per il POC viene confermato l'inserimento manuale del token di accesso in sola lettura. L'adozione del flusso OAuth di Shopify viene indicata come evoluzione preferibile per sviluppi futuri, in particolare nell'ottica di una distribuzione SaaS pubblica;
+\item \textbf{Modello dei permessi (RBAC)}: si consiglia un controllo degli accessi basato su tre ruoli distinti: \textit{Admin} (accesso completo a tutte le funzionalità e impostazioni dell'organizzazione), \textit{Tecnico} (gestione degli store e configurazione dei riferimenti e delle credenziali Shopify) e \textit{Utente base} (avvio delle scansioni e consultazione della documentazione generata);
+\item \textbf{Cancellazione dello store}: la rimozione di uno store dalla piattaforma deve avvenire tramite cancellazione fisica diretta (\textit{hard delete}), senza introdurre logiche di \textit{soft delete} o cestino nella release corrente.
+\end{itemize}
+
+\subsection{Prioritizzazione dei requisiti desiderabili e opzionali}
+Durante la discussione sulla pianificazione evolutiva delle funzionalità, il referente aziendale ha fornito indicazioni sulle priorità relative ai requisiti desiderabili e opzionali:
+\begin{itemize}
+\item \textbf{Requisiti da escludere o a bassa priorità}:
+\begin{itemize}
+\item \textbf{RFD01} (\textit{Import workflow di automazione}): da valutare con cautela per possibili limiti tecnici legati alle API di Shopify;
+\item \textbf{RFD05} (\textit{Analisi comparativa tra temi}): bassa priorità;
+\item \textbf{RFD06} (\textit{Notifiche via e-mail}): da escludere o posticipare;
+\item \textbf{RFAOP01} (\textit{App embedded in Shopify Admin con Polaris}): bassa priorità;
+\item \textbf{RFAOP02} (\textit{Interfaccia a riga di comando -- CLI}): bassa priorità;
+\item \textbf{RFAOP03} (\textit{Cruscotto storico ed evoluzione temporale}): considerato sostanzialmente fuori perimetro per questa fase.
+\end{itemize}
+\item \textbf{Requisiti desiderabili da mantenere}:
+\begin{itemize}
+\item \textbf{RFD02} (\textit{Descrizioni in linguaggio naturale tramite LLM}): confermato; il requisito \textbf{RFD07} (\textit{Esportazione del grafo in formato JSON}) costituisce una precondizione tecnica rilevante, poiché fornire l'intero grafo come contesto migliora sensibilmente la qualità delle descrizioni. A livello di interfaccia si suggerisce l'introduzione di un pulsante dedicato (\textit{Explain field}) con finestra modale e salvataggio della risposta generata;
+\item \textbf{RFD03} (\textit{Annotazioni umane sui campi}): confermato come funzionalità semplice da integrare, pur mantenendo priorità contenuta;
+\item \textbf{RFD04} (\textit{Stima dell'impatto di rimozione}): confermato limitatamente all'interrogazione delle dipendenze sul grafo, escludendo la componente di valutazione qualitativa del rischio.
+\end{itemize}
+\end{itemize}
+
+\subsection{Ruolo della dashboard e integrazione LLM}
+Il referente ha chiarito che la dashboard non costituisce il cuore applicativo di Sonar e deve mantenersi minimale, privilegiando la concretezza delle informazioni rispetto a elementi superflui di interfaccia e dando priorità all'esito dell'ultima scansione e agli eventuali alert attivi. L'analisi dell'evoluzione storica degli snapshot viene rimandata a fasi successive, in linea con le tendenze attuali di esplorazione dinamica dei dati tramite MCP e modelli linguistici rispetto a cruscotti statici.
+
+Per l'erogazione delle funzionalità basate su LLM si concorda l'adozione di \textbf{Vercel AI Gateway} con una chiave API centralizzata a livello di sistema, gestita da chi ospita l'istanza, garantendo così un'architettura agnostica rispetto al singolo modello linguistico utilizzato.
+
+\subsection{Pianificazione dei prossimi incontri e scadenze RTB}
+Tenuto conto degli impegni accademici e della pausa natalizia, il calendario degli incontri di allineamento con la proponente viene rimodulato come segue:
+\begin{itemize}
+\item \textbf{Incontri ricorrenti}: spostati dal mercoledì alle ore 14:00 alla fascia oraria \textbf{16:00--17:00 del mercoledì};
+\item \textbf{Mercoledì 09/12/2026 alle ore 16:00}: prossimo incontro nel nuovo orario standard;
+\item \textbf{Martedì 15/12/2026 alle ore 17:00}: incontro anticipato per indisponibilità nello slot ordinario della settimana;
+\item \textbf{Giovedì 07/01/2027 alle ore 16:00}: primo incontro di ripresa delle attività dopo la pausa festiva;
+\item \textbf{Settimana 11/01/2027 -- 15/01/2027}: finestra prevista per i colloqui di revisione con i docenti in vista della RTB.
+\end{itemize}
+
+\section{Tabella decisioni prese}
+\renewcommand{\arraystretch}{1.3}
+\noindent
+\begin{tabularx}{\textwidth}{|l|X|}
+\hline
+\textbf{Codice} & \textbf{Decisione} \\
+\hline
+VE\_2026-12-02\_D01 & Conferma dell'impostazione dell'Analisi dei Requisiti (circa 30 casi d'uso granulari su 5 aree funzionali e requisiti obbligatori coperti) e possibilità di aggiornare il documento in corso d'opera tracciandone le variazioni. \\
+\hline
+VE\_2026-12-02\_D02 & Coincidenza tra i concetti di tenant e organizzazione con rapporto 1:1, isolamento logico completo tra organizzazioni diverse e visibilità condivisa degli store all'interno della stessa organizzazione, evitando sub-account o accessi cross-tenant nella release attuale. \\
+\hline
+VE\_2026-12-02\_D03 & Conferma dell'inserimento manuale del token di accesso Shopify in sola lettura per la fase attuale e il POC, rimandando l'adozione del flusso OAuth agli sviluppi futuri. \\
+\hline
+VE\_2026-12-02\_D04 & Adozione di un modello dei permessi basato su tre ruoli (\textit{Admin}, \textit{Tecnico} e \textit{Utente base}) e gestione della rimozione degli store tramite cancellazione fisica diretta (\textit{hard delete}), senza logica di \textit{soft delete}. \\
+\hline
+VE\_2026-12-02\_D05 & Definizione delle priorità sui requisiti desiderabili e opzionali: mantenimento di RFD02 (con RFD07 come precondizione e pulsante \textit{Explain field}), RFD03 (bassa priorità) e RFD04 (limitato all'interrogazione delle dipendenze sul grafo); esclusione o posticipo di RFD01 (da verificare), RFD05, RFD06, RFAOP01, RFAOP02 e RFAOP03. \\
+\hline
+VE\_2026-12-02\_D06 & Impostazione minimale della dashboard (priorità all'ultima scansione e agli alert attivi) e adozione di Vercel AI Gateway con chiave API centralizzata a livello di sistema per le funzionalità basate su LLM. \\
+\hline
+VE\_2026-12-02\_D07 & Spostamento degli incontri settimanali ricorrenti al mercoledì nella fascia 16:00--17:00, con definizione del calendario fino al rientro dalla pausa festiva (09/12/2026 ore 16:00, 15/12/2026 ore 17:00, 07/01/2027 ore 16:00) e finestra RTB nella settimana 11/01/2027 -- 15/01/2027. \\
+\hline
+\end{tabularx}
