@@ -56,7 +56,6 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \item \textbf{T} (test): test automatico (di unità, di integrazione o \textit{end-to-end});
     \item \textbf{I} (ispezione): esame della documentazione, del codice o della configurazione;
     \item \textbf{D} (dimostrazione): esecuzione del prodotto davanti al proponente o documentata passo per passo;
-    \item \textbf{A} (annullato): il requisito non sarà verificato perché non verrà implementato (vedi \textbf{VE 02-12}). % inserire riferimento VE 02-12
 \end{itemize}
 
 \subsection{Requisiti funzionali}
@@ -105,12 +104,12 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-32}{L'analisi del tema deve individuare i riferimenti agli \textit{asset}.}{RFO-06; Cap. \S4.3; UC7.1}{T}
     \requisito{RF-O-33}{L'analisi del tema deve individuare i blocchi app (\textit{app block} e \textit{app embed}) dichiarati e il loro stato di abilitazione.}{RFO-06; Cap. \S4.3; UC7.1}{T}
     % DA VALIDARE: nessun caso d'uso cita gli script di terze parti inseriti nel tema (Cap. 4.3); integrare UC7.1
-    \requisito{RF-O-34}{L'analisi del tema deve individuare gli script di terze parti inseriti direttamente nel codice del tema verso domini esterni.}{Cap. \S4.3}{A}
+    \requisito{RF-O-34}{L'analisi del tema deve individuare gli script di terze parti inseriti direttamente nel codice del tema verso domini esterni.}{Cap. \S4.3}{T}
     \requisito{RF-O-35}{Per ogni file del tema il sistema deve indicare se rientra nel perimetro di analisi o ne è escluso, e segnalare con la relativa motivazione i file che non è riuscito ad analizzare.}{Cap. \S4.3; VE 11/11 \S1.7; UC7.1}{T}
     \requisito{RF-O-36}{Il sistema deve consolidare i dati acquisiti e analizzati in un grafo unico, in cui i nodi sono le entità dello store e gli archi le dipendenze tra di esse.}{RFO-08; Cap. \S4.2; UC7.1}{T}
     \requisito{RF-O-37}{Ogni dipendenza del grafo deve riportare l'origine dell'evidenza e un livello di confidenza (accertato, probabile o ipotizzato).}{RFO-08; Cap. \S4.2; UC7.1}{T}
     \requisito{RF-O-38}{Il sistema deve applicare al grafo le regole di rilevamento e registrare le segnalazioni (entità orfane, codice morto, dipendenze fragili), ciascuna con identificativo della regola, severità, motivazione testuale comprensibile all'utente e riferimento alle evidenze.}{RFO-10; Cap. \S4.4; UC7.1}{T}
-    \requisito{RF-O-39}{Devono essere disponibili almeno otto regole di rilevamento distinte, che coprano complessivamente le famiglie campi personalizzati, \textit{webhook}, app, tema e script.}{RFO-11; Cap. \S4.4}{A}
+    \requisito{RF-O-39}{Devono essere disponibili almeno otto regole di rilevamento distinte, che coprano complessivamente le famiglie campi personalizzati, \textit{webhook}, app, tema e script.}{RFO-11; Cap. \S4.4}{T}
     \requisito{RF-O-40}{Ogni scansione completata deve produrre uno \textit{snapshot} datato e immutabile, senza modificare né sovrascrivere quelli precedenti.}{RFO-09; Cap. \S5; UC7.1}{T}
     \requisito{RF-O-41}{Il sistema deve adattare il ritmo delle richieste a Shopify al credito residuo; al raggiungimento del limite deve sospendere l'acquisizione e riprenderla automaticamente, senza errori di limitazione della frequenza non gestiti.}{RFO-04; VE 11/11 \S1.6; UC7.1}{T}
     \requisito{RF-O-42}{Dopo un'interruzione (errore transitorio, limitazione prolungata della frequenza, nuovo rilascio dell'applicazione) la scansione deve riprendere dall'ultimo passo completato, senza ripetere le parti già acquisite.}{RFO-03; VE 11/11 \S1.6; UC7.1}{T}
@@ -119,7 +118,7 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-45}{Se una famiglia di risorse non può essere acquisita, la scansione deve proseguire, registrare la lacuna con la relativa motivazione e completare lo \textit{snapshot} indicandone la copertura parziale.}{RFO-20; UC7.1}{T}
     \requisito{RF-O-46}{Se un errore impedisce di proseguire, il sistema deve segnare la scansione come fallita con la relativa motivazione, senza presentare come completo alcuno \textit{snapshot} parziale.}{RFO-20; UC7.1}{T}
     % DA VALIDARE: nessun caso d'uso mostra le metriche di consumo della scansione (Cap. 12); integrare UC10
-    \requisito{RF-O-47}{Ogni scansione deve registrare il numero di chiamate all'\textit{Admin API}, di passi del processo di scansione e di richieste al servizio di generazione del linguaggio che ha comportato.}{RFO-02; Cap. \S12}{A}
+    \requisito{RF-O-47}{Ogni scansione deve registrare il numero di chiamate all'\textit{Admin API}, di passi del processo di scansione e di richieste al servizio di generazione del linguaggio che ha comportato.}{RFO-02; Cap. \S12}{T}
     \requisito{RF-O-48}{L'utente autenticato deve poter consultare lo stato di una scansione (in corso, sospesa per limite di richieste, completata, completata con copertura parziale, fallita) e la data di avvio.}{RFO-02; UC10}{T}
     \requisito{RF-O-49}{Per una scansione in corso il sistema deve mostrare in tempo reale la fase corrente, la percentuale di avanzamento per famiglia di risorse e i contatori parziali delle entità acquisite.}{RFO-02; UC10}{T}
     \requisito{RF-O-50}{Il sistema deve mostrare, durante e al termine della scansione, le parti non acquisite o non analizzate con la relativa motivazione; per una scansione conclusa deve mostrare anche la durata e il numero di entità acquisite, per una scansione fallita la motivazione del fallimento.}{RFO-02; RFO-20; UC10}{T}
@@ -132,7 +131,7 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-56}{L'utente deve poter cercare le entità del catalogo per nome, identificativo oppure \textit{namespace} e chiave.}{RFO-12; UC13}{T}
     \requisito{RF-O-57}{L'utente deve poter filtrare le entità del catalogo per tipologia, stato e severità delle segnalazioni associate.}{RFO-12; UC13}{T}
     % DA VALIDARE: UC13 non prevede l'ordinamento richiesto da RFO-12; integrare UC13
-    \requisito{RF-O-58}{L'utente deve poter ordinare le entità del catalogo.}{RFO-12}{A}
+    \requisito{RF-O-58}{L'utente deve poter ordinare le entità del catalogo.}{RFO-12}{T}
     \requisito{RF-O-59}{Per uno \textit{snapshot} con copertura parziale, il catalogo e l'elenco delle segnalazioni devono indicare le famiglie di risorse non acquisite, distinguendo questa situazione dall'assenza di entità.}{RFO-20; UC13; UC18}{T}
     \requisito{RF-O-60}{Il sistema deve indicare esplicitamente l'assenza di risultati di una ricerca o di un filtro e, in assenza di \textit{snapshot}, proporre di avviare una scansione.}{Interno; UC13; UC20; UC22}{T}
     \requisito{RF-O-61}{L'utente deve poter consultare il dettaglio di un'entità: attributi letti dallo store, dipendenze in entrata e in uscita con origine dell'evidenza e livello di confidenza, segnalazioni che la riguardano; da esso deve poter raggiungere le entità collegate.}{RFO-13; UC14}{T}
@@ -159,14 +158,12 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
 
 \begin{tabellarequisiti}
     % DA VALIDARE con Halue: quali automazioni e in quale formato vengono fornite
-    \requisito{RF-D-01}{L'utente autenticato deve poter importare uno o più file di esportazione dei flussi di automazione dello store, associandoli allo store.}{RFD-01; Cap. \S4.1; UC12}{T}
+   
     \requisito{RF-D-02}{Il sistema deve riconoscere nei flussi importati gli eventi che li attivano, le condizioni, le azioni e le entità utilizzate, e integrarli nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente.}{RFD-01; UC12; UC7.1}{T}
     \requisito{RF-D-03}{Il sistema deve scartare indicandone il motivo i file in formato non riconosciuto, sostituire un flusso già importato con lo stesso identificativo e registrare come ipotizzate le dipendenze verso entità non presenti nello store.}{RFD-01; UC12}{T}
     % DA VALIDARE con Halue: descrizioni generate su richiesta o durante la scansione
     \requisito{RF-D-04}{L'utente deve poter richiedere per un'entità una descrizione in linguaggio naturale generata a partire dalle informazioni acquisite, mostrata nel dettaglio dell'entità come generata e con la data di generazione; una nuova richiesta sostituisce la descrizione precedente.}{RFD-02; VE 11/11 \S1.7; UC14; UC15}{T}
-    \requisito{RF-D-05}{Se il servizio di generazione del linguaggio non è disponibile o è stato raggiunto il limite di utilizzo previsto, il sistema deve informare l'utente senza effetti sulle altre informazioni dell'entità.}{RFD-02; Cap. \S12; UC15}{T}
-    % DA VALIDARE con Halue: annotazioni (RFD-03) nel perimetro dell'MVP?
-    \requisito{RF-D-06}{L'utente deve poter aggiungere, modificare e rimuovere annotazioni testuali su un'entità, visibili ai membri della propria organizzazione e riportanti autore e data, distinte dalle informazioni lette e dedotte.}{RFD-03; UC14; UC16}{T}
+    
     \requisito{RF-D-07}{Le annotazioni devono essere conservate negli \textit{snapshot} successivi e, se l'entità non è più rilevata, mostrate come riferite a un'entità non più presente.}{RFD-03; UC16}{T}
     % DA VALIDARE: UC16 non prevede la marcatura "intenzionale, non rimuovere" richiesta da RFD-03; integrare UC16
     \requisito{RF-D-08}{L'utente deve poter marcare manualmente un'entità come intenzionale da non rimuovere; la marcatura deve essere conservata negli \textit{snapshot} successivi.}{RFD-03}{T}
@@ -182,9 +179,17 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
 \end{tabellarequisiti}
 
 \subsubsection{Requisiti funzionali opzionali}
-I requisiti opzionali del capitolato non sono stati approfonditi con casi d'uso; verranno dettagliati qualora il gruppo e il proponente decidano di includerli nel prodotto.
+I requisiti opzionali del capitolato non sono stati approfonditi con casi d'uso; verranno dettagliati qualora il gruppo e il proponente decidano di includerli nel prodotto. \\
+In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, RF-D-04, RF-D-05 e RF-D-06 sono stati deprioritizzati a "opzionale" in quanto non strettamente necessari per il rilascio iniziale del prodotto, ma potranno essere implementati in seguito.\\
+Inoltre i requisiti opzionali preesistenti RF-Op-01, RF-Op-02 e RF-Op-03 sono stati confermati come opzionali, in quanto non strettamente necessari per il rilascio iniziale del prodotto, confermando la loro bassa priorità.
 
+%aggiungere rifertimento al VE-2026-12-02
 \begin{tabellarequisiti}
+
+    \requisito{RF-D-01}{L'utente autenticato deve poter importare uno o più file di esportazione dei flussi di automazione dello store, associandoli allo store.}{RFD-01; Cap. \S4.1; UC12}{T}
+    \requisito{RF-D-05}{Se il servizio di generazione del linguaggio non è disponibile o è stato raggiunto il limite di utilizzo previsto, il sistema deve informare l'utente senza effetti sulle altre informazioni dell'entità.}{RFD-02; Cap. \S12; UC15}{T}
+    \requisito{RF-D-06}{L'utente deve poter aggiungere, modificare e rimuovere annotazioni testuali su un'entità, visibili ai membri della propria organizzazione e riportanti autore e data, distinte dalle informazioni lette e dedotte.}{RFD-03; UC14; UC16}{T}
+
     \requisito{RF-Op-01}{Il sistema deve poter essere utilizzato come applicazione incorporata nell'amministrazione dello store Shopify.}{RFOp-01}{D}
     \requisito{RF-Op-02}{Il sistema deve offrire una linea di comando che consenta di avviare una scansione e produrre l'esportazione della documentazione in ambienti di integrazione continua.}{RFOp-02}{T}
     \requisito{RF-Op-03}{L'utente deve poter consultare l'andamento nel tempo del numero di entità, delle segnalazioni aperte e di un indice sintetico di igiene dello store.}{RFOp-03}{T}
@@ -266,7 +271,7 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     \hline
     \endhead
     RFO-01 & RF-O-09, RF-O-10, RF-O-11 \\ \hline
-    RFO-02 & RF-O-21, \textcolor{red}{RF-O-47}, RF-O-48, RF-O-49, RF-O-50 \\ \hline
+    RFO-02 & RF-O-21, RF-O-47, RF-O-48, RF-O-49, RF-O-50 \\ \hline
     RFO-03 & RF-O-42, RP-O-01 \\ \hline
     RFO-04 & RF-O-41 \\ \hline
     RFO-05 & RF-O-25, RF-O-26, RF-O-27, RF-O-28 \\ \hline
@@ -275,8 +280,8 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     RFO-08 & RF-O-36, RF-O-37, RF-O-70 \\ \hline
     RFO-09 & RF-O-40, RF-O-71 \\ \hline
     RFO-10 & RF-O-38, RF-O-64, RF-O-65 \\ \hline
-    RFO-11 &  \textcolor{red}{RF-O-39} \\ \hline
-    RFO-12 & RF-O-55, RF-O-56, RF-O-57, \textcolor{red}{RF-O-58} \\ \hline
+    RFO-11 &  RF-O-39 \\ \hline
+    RFO-12 & RF-O-55, RF-O-56, RF-O-57, RF-O-58 \\ \hline
     RFO-13 & RF-O-61, RF-O-62 \\ \hline
     RFO-14 & RF-O-67, RF-O-68, RF-O-69 \\ \hline
     RFO-15 & RF-O-72, RF-O-73, RF-O-74 \\ \hline
@@ -311,15 +316,15 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     RNF-07 & RV-O-13 \\ \hline
     Cap. \S4.1 & RF-O-25, RF-O-26, RF-O-27, RF-O-29, RF-D-01, RQ-O-06, RQ-O-08, RP-O-02 \\ \hline
     Cap. \S4.2 & RF-O-36, RF-O-37 \\ \hline
-    Cap. \S4.3 & RF-O-30, RF-O-31, RF-O-32, RF-O-33, \textcolor{red}{RF-O-34}, RF-O-35, RQ-O-05, RP-O-03 \\ \hline
-    Cap. \S4.4 & RF-O-38,  \textcolor{red}{RF-O-39} \\ \hline
+    Cap. \S4.3 & RF-O-30, RF-O-31, RF-O-32, RF-O-33, RF-O-34, RF-O-35, RQ-O-05, RP-O-03 \\ \hline
+    Cap. \S4.4 & RF-O-38,  RF-O-39 \\ \hline
     Cap. \S4.5 & RF-O-64, RF-O-72, RF-O-75 \\ \hline
     Cap. \S5 & RF-O-40, RF-O-65, RQ-O-07, RQ-O-08, RQ-O-10, RQ-O-11, RP-O-01 \\ \hline
     Cap. \S6 & RV-O-01, RV-O-02, RV-O-03, RV-O-04, RV-O-05, RV-O-06, RV-O-07, RV-O-08, RV-O-12 \\ \hline
     Cap. \S8 & RF-O-19, RF-O-66, RV-O-10, RV-O-11, RV-O-12 \\ \hline
     Cap. \S10 & RQ-O-03, RQ-O-13, RQ-O-16, RQ-O-18, RQ-O-19, RQ-O-20 \\ \hline
     Cap. \S11 & RQ-O-09, RQ-O-10, RQ-O-12, RQ-O-13, RQ-O-14, RQ-O-16, RQ-O-17, RV-O-09, RP-O-04 \\ \hline
-    Cap. \S12 & \textcolor{red}{RF-O-47}, RF-D-05, RQ-O-21, RV-O-15 \\ \hline
+    Cap. \S12 & RF-O-47, RF-D-05, RQ-O-21, RV-O-15 \\ \hline
     VE 11/11 \S1.2 & RV-O-15 \\ \hline
     VE 11/11 \S1.3 & RF-O-09, RF-O-24, RQ-O-01 \\ \hline
     VE 11/11 \S1.4 & RF-O-02, RF-O-07, RV-O-14 \\ \hline
