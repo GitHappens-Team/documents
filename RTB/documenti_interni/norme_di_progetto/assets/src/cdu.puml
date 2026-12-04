@@ -1,0 +1,4 @@
+@startuml caso-uso
+skinparam shadowing false
+usecase "UCx - Titolo caso d'uso" as UC
+@enduml
