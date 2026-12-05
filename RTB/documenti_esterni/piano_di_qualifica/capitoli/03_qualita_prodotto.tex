@@ -4,25 +4,22 @@
 
 La qualità di prodotto misura le caratteristiche intrinseche del software \textbf{Sonar} realizzato dal gruppo \textbf{Git Happens} e la sua rispondenza ai requisiti definiti nell'\textit{Analisi dei Requisiti}. In conformità con la famiglia di standard \textbf{ISO/IEC 25000 (SQuaRE)} e con il modello \textbf{ISO/IEC 25010}, la qualità del software è articolata nelle tre dimensioni della \textbf{qualità interna} (attributi strutturali e statici del codice), della \textbf{qualità esterna} (comportamento del sistema durante l'esecuzione) e della \textbf{qualità in uso} (efficacia, efficienza e soddisfazione degli utenti nel contesto operativo).
 
-Le metriche di prodotto (identificate dal prefisso \texttt{MPD}) coprono tutte le otto caratteristiche del modello \textbf{ISO/IEC 25010}: adeguatezza funzionale, affidabilità, usabilità, efficienza prestazionale, compatibilità, sicurezza, manutenibilità e portabilità. Le soglie qui fissate definiscono gli obiettivi quantitativi del prodotto, la cui misurazione sistematica avverrà progressivamente durante lo sviluppo del \textit{Proof of Concept} e nella fase di realizzazione (\term{PB}).
+Le metriche di prodotto (identificate dal prefisso \texttt{MPD}) coprono tutte le otto caratteristiche del modello \textbf{ISO/IEC 25010}: adeguatezza funzionale, affidabilità, usabilità, efficienza prestazionale, compatibilità, sicurezza, manutenibilità e portabilità. Le soglie qui fissate definiscono gli obiettivi quantitativi del prodotto, la cui misurazione sistematica avverrà progressivamente durante lo sviluppo del \textit{Proof of Concept} e nella fase di realizzazione (PB).
 
 \subsection{Adeguatezza funzionale}
-Le metriche di adeguatezza funzionale valutano sia la \textbf{completezza} con cui il prodotto soddisfa i requisiti individuati nell'\textit{Analisi dei Requisiti} -- classificati secondo la codifica \texttt{R[Tipo]\allowbreak-[Importanza]\allowbreak-[Numero]} (con importanza obbligatoria \texttt{O}, desiderabile \texttt{D} od opzionale \texttt{Op}, tracciati rispetto alle fonti \texttt{RFO}, \texttt{RFD}, \texttt{RFOp}, \texttt{RQS} e \texttt{RNF} del capitolato \textbf{C8}) -- sia la \textbf{correttezza funzionale} delle rilevazioni di \textbf{Sonar}.
+Le metriche di adeguatezza funzionale valutano sia la \textbf{completezza} con cui il prodotto soddisfa i requisiti individuati nell'\textit{Analisi dei Requisiti} -- che, in attesa della stesura della sezione dei requisiti dell'\textit{Analisi dei Requisiti}, sono identificati dai codici del capitolato \textbf{C8} (\texttt{RFO} funzionali obbligatori, \texttt{RFD} desiderabili, \texttt{RFOp} opzionali, \texttt{RQS} di qualità e sicurezza, \texttt{RNF} non funzionali) e dai casi d'uso \texttt{UC} dell'\textit{Analisi dei Requisiti} -- sia la \textbf{correttezza funzionale} delle rilevazioni di \textbf{Sonar}.
 
 \begin{itemize}
     \item \textbf{MPD-RO (\textit{Requisiti obbligatori soddisfatti})}: percentuale di requisiti obbligatori implementati e verificati rispetto al totale dei requisiti obbligatori:
     \[
         \text{RO} = \frac{R_{\text{obb, soddisfatti}}}{R_{\text{obb, totali}}} \times 100
     \]
-    \item \textbf{MPD-RD (\textit{Requisiti desiderabili soddisfatti})}: percentuale di requisiti desiderabili implementati e verificati rispetto al perimetro dei requisiti desiderabili concordati e prioritizzati con il proponente (secondo le decisioni formalizzate nei verbali esterni, es. \texttt{VE\_2026-12-02\_D05}):
+    \item \textbf{MPD-RD (\textit{Requisiti desiderabili soddisfatti})}: percentuale di requisiti desiderabili implementati e verificati rispetto a quelli concordati con il proponente. Secondo la decisione \texttt{VE\_2026-12-02\_D05} il perimetro concordato comprende \texttt{RFD-02}, \texttt{RFD-03}, \texttt{RFD-04} (limitato all'interrogazione delle dipendenze sul grafo) e \texttt{RFD-07}; \texttt{RFD-01} vi rientra solo se la verifica di fattibilità in corso ha esito positivo:
     \[
         \text{RD} = \frac{R_{\text{des, soddisfatti}}}{R_{\text{des, concordati}}} \times 100
     \]
-    \item \textbf{MPD-ROp (\textit{Requisiti opzionali soddisfatti})}: percentuale di requisiti opzionali implementati e verificati rispetto al totale dei requisiti opzionali censiti, subordinatamente alle priorità concordate con il proponente:
-    \[
-        \text{ROp} = \frac{R_{\text{opz, soddisfatti}}}{R_{\text{opz, totali}}} \times 100
-    \]
-    \item \textbf{MPD-FP (\textit{Tasso di falsi positivi ad alta severità})}: percentuale di segnalazioni ad alta severità risultate falsi positivi rispetto al totale delle segnalazioni ad alta severità emesse sull'insieme di controllo derivato dallo store di sviluppo stratificato (quinto criterio di accettazione del capitolato \textbf{C8}, requisito \texttt{RQ-O-09} e rischio \texttt{RT-04} del \textit{Piano di Progetto}):
+    Nella stessa decisione il proponente ha escluso o posticipato tutti i requisiti opzionali (\texttt{RFOp-01}--\texttt{03}): non è quindi definita una metrica sui requisiti opzionali, che verrà introdotta solo se uno di essi entrerà nel perimetro concordato.
+    \item \textbf{MPD-FP (\textit{Tasso di falsi positivi ad alta severità})}: percentuale di segnalazioni ad alta severità risultate falsi positivi rispetto al totale delle segnalazioni ad alta severità emesse sull'insieme di controllo derivato dallo store di sviluppo stratificato (quinto criterio di accettazione del capitolato \textbf{C8}, Sezione~11, e rischio \texttt{RT-04} del \textit{Piano di Progetto}):
     \[
         \text{FP} = \frac{S_{\text{falsi positivi, alta}}}{S_{\text{totali, alta}}} \times 100
     \]
@@ -38,9 +35,7 @@ Le metriche di adeguatezza funzionale valutano sia la \textbf{completezza} con c
     \hline
     MPD-RO & Requisiti obbligatori soddisfatti & $100\%$ & $100\%$ \\
     \hline
-    MPD-RD & Requisiti desiderabili soddisfatti & $\ge 0\%$ (quota concordata) & $100\%$ \\
-    \hline
-    MPD-ROp & Requisiti opzionali soddisfatti & $\ge 0\%$ & $\ge 50\%$ \\
+    MPD-RD & Requisiti desiderabili soddisfatti & $100\%$ dei concordati & $100\%$ \\
     \hline
     MPD-FP & Tasso di falsi positivi ad alta severità & $\le 10\%$ & $\le 5\%$ \\
     \hline
@@ -54,14 +49,11 @@ Le metriche di adeguatezza funzionale valutano sia la \textbf{completezza} con c
 Le metriche di affidabilità valutano la capacità del sistema di operare senza malfunzionamenti nelle condizioni d'uso previste e di tollerare guasti parziali durante l'acquisizione dallo store Shopify.
 
 \begin{itemize}
-    \item \textbf{MPD-DF (\textit{Densità di fallimenti})}: rapporto percentuale tra il numero di casi di test falliti ($T_{\text{falliti}}$) e il totale dei casi di test eseguiti ($T_{\text{eseguiti}}$), in coerenza complementare con \texttt{MPC-TS} ($\ge 95\%$ e $0$ fallimenti su requisiti obbligatori):
-    \[
-        \text{DF} = \frac{T_{\text{falliti}}}{T_{\text{eseguiti}}} \times 100
-    \]
-    \item \textbf{MPD-RS (\textit{Resilienza ai fallimenti parziali di scansione})}: percentuale di scansioni di prova che portano a termine la produzione dello \textit{snapshot} senza invalidare l'intera acquisizione anche in presenza di errori su singole risorse o limitazioni temporanee di frequenza (\textit{rate limiting} API, requisiti \texttt{RQS-07}/\texttt{RQ-O-06} e \texttt{RP-O-01}):
+    \item \textbf{MPD-RS (\textit{Resilienza ai fallimenti parziali di scansione})}: percentuale di scansioni di prova che portano a termine la produzione dello \textit{snapshot} senza invalidare l'intera acquisizione anche in presenza di errori su singole risorse o limitazioni temporanee di frequenza (\textit{rate limiting} API, requisiti \texttt{RQS-07}, \texttt{RFO-03} e \texttt{RFO-20}):
     \[
         \text{RS} = \frac{S_{\text{completate con errori isolati}}}{S_{\text{eseguite con guasti simulati}}} \times 100
     \]
+    La misura si effettua su $10$ scansioni di prova in ambiente di test, con le risposte di Shopify simulate tramite \textit{MSW}. In ciascuna scansione si inietta almeno un guasto tra: errore del server su una famiglia di risorse, serie di risposte di \textit{rate limiting} (\texttt{HTTP 429} o credito di richieste esaurito) e \textit{timeout}. Una scansione conta come completata se produce lo \textit{snapshot} e registra la lacuna come copertura parziale.
 \end{itemize}
 
 \begin{table}[H]
@@ -70,8 +62,6 @@ Le metriche di affidabilità valutano la capacità del sistema di operare senza 
 \begin{tabularx}{\textwidth}{|l|X|c|c|}
     \hline
     \textbf{Codice} & \textbf{Nome metrica} & \textbf{Valore accettabile} & \textbf{Valore ottimale} \\
-    \hline
-    MPD-DF & Densità di fallimenti & $\le 5\%$ (0 su obb.) & $0\%$ \\
     \hline
     MPD-RS & Resilienza ai fallimenti parziali & $100\%$ & $100\%$ \\
     \hline
@@ -85,7 +75,7 @@ Le metriche di usabilità valutano la semplicità e la rapidità con cui gli ute
 
 \begin{itemize}
     \item \textbf{MPD-PMN (\textit{Profondità massima di navigazione})}: numero massimo di interazioni (\textit{click}) necessarie all'utente, a partire dalla dashboard principale, per raggiungere ed eseguire una funzionalità primaria sull'interfaccia web.
-    \item \textbf{MPD-TT (\textit{Time on Task})}: tempo medio impiegato da un utente tecnico per completare una funzionalità primaria a partire dalla dashboard principale, rilevato durante prove di usabilità interne e di collaudo.
+    \item \textbf{MPD-TT (\textit{Time on Task})}: tempo medio impiegato da un utente tecnico per completare una funzionalità primaria a partire dalla dashboard principale. È rilevato una sola volta, durante la preparazione della dimostrazione del prodotto finale (PB), da almeno due componenti del gruppo che non hanno realizzato l'interfaccia: ciascuno cronometra l'esecuzione di ogni funzionalità primaria e il valore riportato è la media per funzionalità.
 \end{itemize}
 
 \begin{table}[H]
@@ -106,11 +96,11 @@ Le metriche di usabilità valutano la semplicità e la rapidità con cui gli ute
 
 \newpage
 \subsection{Efficienza prestazionale}
-Le metriche di efficienza prestazionale monitorano sia la reattività dell'applicazione web nelle operazioni interattive sia il rispetto delle quote dei piani gratuiti dell'infrastruttura cloud (capitolato \textbf{C8}, Sezione~12 \textit{Il presidio dei consumi}, requisito \texttt{RV-O-15} e rischio \texttt{RT-02}).
+Le metriche di efficienza prestazionale monitorano sia la reattività dell'applicazione web nelle operazioni interattive sia il rispetto delle quote dei piani gratuiti dell'infrastruttura cloud (capitolato \textbf{C8}, Sezione~12 \textit{Il presidio dei consumi}, e rischio \texttt{RT-02}).
 
 \begin{itemize}
-    \item \textbf{MPD-TR (\textit{Tempo medio di risposta})}: tempo medio intercorrente tra l'invio di una richiesta sincrona dell'utente alle viste o alle API interne di \term{Next.js} e la restituzione della risposta, misurato tramite \textit{Playwright} al netto delle scansioni asincrone orchestrate mediante \term{Vercel Workflows} e di eventuali \textit{cold start} iniziali del piano \textit{Vercel Hobby}. Poiché il capitolato non fissa soglie numeriche per l'interfaccia, i valori in tabella rappresentano un obiettivo interno di qualità.
-    \item \textbf{MPD-RC (\textit{Utilizzo delle quote cloud gratuite})}: percentuale massima di consumo mensile rilevata sui limiti dei servizi gratuiti adottati (spazio e richieste database \term{Supabase} \textit{Free}, esecuzioni e step \term{Vercel Workflows} su piano \textit{Hobby}, chiamate \textit{Vercel AI Gateway} e \textit{cost budget} delle \textit{Shopify Admin GraphQL API}):
+    \item \textbf{MPD-TR (\textit{Tempo medio di risposta})}: tempo medio intercorrente tra l'invio di una richiesta sincrona dell'utente alle viste o alle API interne di Next.js e la restituzione della risposta, misurato tramite \textit{Playwright} al netto delle scansioni asincrone orchestrate mediante Vercel Workflows e di eventuali \textit{cold start} iniziali del piano \textit{Vercel Hobby}. Poiché il capitolato non fissa soglie numeriche per l'interfaccia, i valori in tabella rappresentano un obiettivo interno di qualità.
+    \item \textbf{MPD-RC (\textit{Utilizzo delle quote cloud gratuite})}: percentuale massima di consumo mensile rilevata sui limiti dei servizi gratuiti adottati (spazio e richieste database Supabase \textit{Free}, esecuzioni e step Vercel Workflows su piano \textit{Hobby}, chiamate \textit{Vercel AI Gateway} e \textit{cost budget} delle \textit{Shopify Admin GraphQL API}):
     \[
         \text{RC} = \max_{k} \left(\frac{U_k}{L_k} \times 100\right)
     \]
@@ -134,7 +124,7 @@ Le metriche di efficienza prestazionale monitorano sia la reattività dell'appli
 \end{table}
 
 \subsection{Compatibilità}
-Le metriche di compatibilità valutano l'interoperabilità del sistema con i servizi e le API esterne su cui si fonda l'architettura di \textbf{Sonar}: esclusivamente \textit{Shopify Admin GraphQL API} (vincolo \texttt{RV-O-07}), \term{Supabase} (PostgreSQL e Auth), \term{Vercel Workflows} e \textit{Vercel AI Gateway}.
+Le metriche di compatibilità valutano l'interoperabilità del sistema con i servizi e le API esterne su cui si fonda l'architettura di \textbf{Sonar}: esclusivamente \textit{Shopify Admin GraphQL API} (capitolato \textbf{C8}, Sezione~6.1), Supabase (PostgreSQL e Auth), Vercel Workflows e \textit{Vercel AI Gateway}.
 
 \begin{itemize}
     \item \textbf{MPD-INT (\textit{Interoperabilità con API e servizi esterni})}: percentuale di test di integrazione verso le interfacce esterne superati correttamente rispetto al totale eseguito ($T_{\text{int, superati}}$ su $T_{\text{int, eseguiti}}$):
@@ -159,15 +149,15 @@ Le metriche di compatibilità valutano l'interoperabilità del sistema con i ser
 
 \newpage
 \subsection{Sicurezza}
-In coerenza con la caratteristica \textit{Sicurezza} dello standard \textbf{ISO/IEC 25010} e con i vincoli architetturali e di dominio di \textbf{Sonar} -- isolamento multi-tenant su \term{Supabase}, controllo degli accessi interno basato sui ruoli (\textbf{RBAC} a tre ruoli \textit{Admin}, \textit{Tecnico} e \textit{Utente base} concordato in \texttt{VE\_2026-12-02\_D04}), cifratura dei token Shopify e operatività in sola lettura -- il gruppo definisce le seguenti metriche di sicurezza.
+In coerenza con la caratteristica \textit{Sicurezza} dello standard \textbf{ISO/IEC 25010} e con i vincoli architetturali e di dominio di \textbf{Sonar} -- isolamento multi-tenant su Supabase, controllo degli accessi interno basato sui ruoli (\textbf{RBAC} a tre ruoli \textit{Admin}, \textit{Tecnico} e \textit{Utente base} concordato in \texttt{VE\_2026-12-02\_D04}), cifratura dei token Shopify e operatività in sola lettura -- il gruppo definisce le seguenti metriche di sicurezza.
 
 \begin{itemize}
-    \item \textbf{MPD-VC (\textit{Vulnerabilità critiche o alte})}: numero di vulnerabilità di severità critica o alta rilevate nelle dipendenze software del progetto tramite controllo automatico (\texttt{pnpm audit}) nella pipeline di \term{CI} (requisito \texttt{RNF-06} / \texttt{RQ-O-15}).
-    \item \textbf{MPD-RLS (\textit{Copertura delle policy RLS})}: percentuale di tabelle multi-tenant presenti nel database \term{Supabase} (PostgreSQL) protette da policy di \term{Row Level Security} attive e verificate da test automatici cross-tenant, in accordo con il requisito \texttt{RQS-02}/\texttt{RQ-O-02} e le misure di mitigazione del rischio \texttt{RT-06}:
+    \item \textbf{MPD-VC (\textit{Vulnerabilità critiche o alte})}: numero di vulnerabilità di severità critica o alta rilevate nelle dipendenze software del progetto tramite controllo automatico (\texttt{pnpm audit}) nella pipeline di CI (requisito \texttt{RNF-06}).
+    \item \textbf{MPD-RLS (\textit{Copertura delle policy RLS})}: percentuale di tabelle multi-tenant presenti nel database Supabase (PostgreSQL) protette da policy di Row Level Security attive e verificate da test automatici cross-tenant, in accordo con i requisiti \texttt{RQS-02} e \texttt{RFO-18} e le misure di mitigazione del rischio \texttt{RT-06}:
     \[
         \text{RLS} = \frac{T_{\text{protette}}}{T_{\text{multi-tenant}}} \times 100
     \]
-    \item \textbf{MPD-SL (\textit{Conformità alla sola lettura verso Shopify})}: verifica congiunta che (i) la configurazione documentata della \textit{custom app} richieda esclusivamente permessi (\textit{access scope}) di tipo \texttt{read\_*} secondo il principio di minimo privilegio (\texttt{RQS-04} / \texttt{RQ-O-03}) e (ii) il $100\%$ delle richieste inviate dal client verso le \textit{Shopify Admin GraphQL API} sia costituito da operazioni \texttt{query} in sola lettura, con totale assenza di operazioni \texttt{mutation} (\texttt{RV-O-10}).
+    \item \textbf{MPD-SL (\textit{Conformità alla sola lettura verso Shopify})}: verifica congiunta che (i) la configurazione documentata della \textit{custom app} richieda esclusivamente permessi (\textit{access scope}) di tipo \texttt{read\_*} secondo il principio di minimo privilegio (\texttt{RQS-04}) e (ii) il $100\%$ delle richieste inviate dal client verso le \textit{Shopify Admin GraphQL API} sia costituito da operazioni \texttt{query} in sola lettura, con totale assenza di operazioni \texttt{mutation} (capitolato \textbf{C8}, Sezione~8).
 \end{itemize}
 
 \begin{table}[H]
@@ -190,14 +180,21 @@ In coerenza con la caratteristica \textit{Sicurezza} dello standard \textbf{ISO/
 
 \newpage
 \subsection{Manutenibilità}
-Le metriche di manutenibilità misurano la leggibilità, la modularità e la facilità di evoluzione del codice sorgente \term{TypeScript}, in linea con i principi di \textit{Clean Code}, con il requisito di analisi statica priva di errori (\texttt{RNF-06} / \texttt{RQ-O-15}) e con la dimostrabilità dell'estensibilità architetturale a modulo singolo (\texttt{RNF-03} / \texttt{RQ-O-10}, verificata per dimostrazione \texttt{D} in fase di collaudo).
+Le metriche di manutenibilità misurano la leggibilità, la modularità e la facilità di evoluzione del codice sorgente TypeScript, in linea con i principi di \textit{Clean Code}, con il requisito di analisi statica priva di errori (\texttt{RNF-06}) e con la dimostrabilità dell'estensibilità architetturale a modulo singolo (\texttt{RNF-03}, verificata per dimostrazione \texttt{D} in fase di collaudo).
 
 \begin{itemize}
     \item \textbf{MPD-CC (\textit{Complessità ciclomatica})}: misura il numero di cammini linearmente indipendenti nel grafo di controllo di flusso di ogni singola funzione o metodo ($V(G) = E - N + 2P$, dove $E$ è il numero di archi, $N$ il numero di nodi e $P$ il numero di componenti connesse), verificata automaticamente tramite la regola \texttt{complexity} di \textit{ESLint}.
-    \item \textbf{MPD-CS (\textit{Densità di code smells e avvisi di linting})}: fermo restando il vincolo bloccante in \term{CI} di \textbf{zero errori} di \textit{type-check} (\term{TypeScript} in \textit{strict mode}, \texttt{pnpm typecheck}) e di \textit{linting} (\texttt{pnpm lint}), la metrica conta il numero medio di \textbf{avvisi non bloccanti} (\textit{warning}) di \textit{ESLint} per mille righe di codice (\textit{KLOC}):
+    \item \textbf{MPD-CS (\textit{Densità di code smells e avvisi di linting})}: fermo restando il vincolo bloccante in CI di \textbf{zero errori} di \textit{type-check} (TypeScript in \textit{strict mode}, \texttt{pnpm typecheck}) e di \textit{linting} (\texttt{pnpm lint}), la metrica conta il numero medio di \textbf{avvisi non bloccanti} (\textit{warning}) di \textit{ESLint} per mille righe di codice (\textit{KLOC}):
     \[
         \text{CS} = \frac{N_{\text{warning}}}{\text{KLOC}}
     \]
+\end{itemize}
+
+La separazione tra gli strati di acquisizione, normalizzazione, analisi, rilevamento e presentazione è la proprietà architetturale a cui il proponente attribuisce più peso, ed è la condizione perché l'aggiunta di una regola non tocchi gli altri strati (\texttt{RNF-03}). Le seguenti metriche di progettazione misurano quindi l'accoppiamento tra moduli, rilevato automaticamente con \textit{dependency-cruiser} sul grafo delle importazioni del codice sorgente:
+\begin{itemize}
+    \item \textbf{MPD-VS (\textit{Violazioni tra strati})}: numero di importazioni che violano le regole di dipendenza tra strati dichiarate nella configurazione dello strumento (uno strato può dipendere solo dagli strati che lo precedono nella catena di elaborazione e dai moduli condivisi);
+    \item \textbf{MPD-DC (\textit{Dipendenze circolari})}: numero di cicli nel grafo delle importazioni tra moduli;
+    \item \textbf{MPD-FO (\textit{Fan-out})}: numero massimo di moduli interni distinti importati da un singolo modulo (accoppiamento efferente). Un \textit{fan-out} elevato indica un modulo che dipende da troppe parti del sistema ed è quindi più difficile da verificare e da modificare in isolamento.
 \end{itemize}
 
 \begin{table}[H]
@@ -211,13 +208,19 @@ Le metriche di manutenibilità misurano la leggibilità, la modularità e la fac
     \hline
     MPD-CS & Densità di code smells (warning ESLint) & $\le 5 / \text{KLOC}$ & $0 / \text{KLOC}$ \\
     \hline
+    MPD-VS & Violazioni tra strati & $0$ & $0$ \\
+    \hline
+    MPD-DC & Dipendenze circolari & $0$ & $0$ \\
+    \hline
+    MPD-FO & Fan-out & $\le 7$ & $\le 5$ \\
+    \hline
 \end{tabularx}
 \caption{Metriche di qualità di prodotto per la manutenibilità.}
 \label{tab:mpd_manutenibilita}
 \end{table}
 
 \subsection{Portabilità}
-Le metriche di portabilità accertano il corretto funzionamento dell'applicazione web sui principali motori di rendering desktop supportati. Nella pipeline di \term{CI} (ambiente Linux \texttt{ubuntu-latest}), \textit{Playwright} esegue la suite end-to-end sui tre motori di riferimento: \textbf{Chromium} (rappresentativo di Google Chrome e Microsoft Edge), \textbf{Firefox} e \textbf{WebKit} (motore di rendering di Safari).
+Le metriche di portabilità accertano il corretto funzionamento dell'applicazione web sui principali motori di rendering desktop supportati. Nella pipeline di CI (ambiente Linux \texttt{ubuntu-latest}), \textit{Playwright} esegue la suite end-to-end sui tre motori di riferimento: \textbf{Chromium} (rappresentativo di Google Chrome e Microsoft Edge), \textbf{Firefox} e \textbf{WebKit} (motore di rendering di Safari).
 
 \begin{itemize}
     \item \textbf{MPD-CB (\textit{Compatibilità tra motori browser})}: percentuale di test end-to-end superati senza anomalie funzionali o di visualizzazione sull'insieme dei tre motori target (\textit{Chromium}, \textit{Firefox}, \textit{WebKit}), garantendo l'assenza di blocchi sui flussi critici su ciascun motore:
