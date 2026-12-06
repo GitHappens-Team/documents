@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC14 - Visualizzazione dettaglio entità" as UC14
+
+    usecase "UC14.1 - Snapshot con copertura parziale" as UC14_1
+
+    UC14_1 ..> UC14 : <<extend>>
+    note on link
+      quando lo snapshot non ha copertura completa
+    end note
+
+    usecase "UC13 - Consulta catalogo entità" as UC13
+
+    usecase "UC19 - Visualizzazione dettaglio segnalazione" as UC19
+
+    usecase "UC20 - Visualizzazione grafo dipendenze" as UC20
+
+    UC14 ..> UC13 : <<include>>
+
+    UC14 ..> UC19 : <<extend>>
+    note on link
+      se l'entità viene aperta dalla segnalazione 
+    end note
+
+    UC14 ..> UC20 : <<extend>>
+    note on link
+      se l'entità viene aperta dal grafo delle dipendenze 
+    end note
+
+}
+
+AuthUser -- UC14
+@enduml

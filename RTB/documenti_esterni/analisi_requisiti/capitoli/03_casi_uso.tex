@@ -186,7 +186,7 @@ I casi d'uso di quest'area riguardano il collegamento dello store Shopify alla p
 
 \subsubsection{UC3 - Registrazione store Shopify}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{assets/uc3_registrazione.png}
     \caption{UC3 - Registrazione store Shopify: dettaglio}
@@ -283,7 +283,14 @@ I casi d'uso di quest'area riguardano il collegamento dello store Shopify alla p
 \end{itemize}
 
 \subsubsection{UC4 - Visualizzazione store dell'organizzazione}
-% DA VALIDARE con Halue: informazioni minime attese nella dashboard
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/uc4.png}
+    \caption{UC4 - Visualizzazione store dell'organizzazione: dettaglio}
+    \label{fig:uc4}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente consulta nella dashboard l'elenco degli store registrati dalla propria organizzazione (nella fase attuale al più uno) e, per ciascuno, lo stato: dati identificativi, stato delle credenziali e dei permessi, esito dell'ultima scansione, copertura ottenuta e segnalazioni rilevate;
@@ -305,6 +312,13 @@ I casi d'uso di quest'area riguardano il collegamento dello store Shopify alla p
 \end{itemize}
 
 \subsubsection{UC5 - Aggiornamento credenziali store}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/uc5.png}
+    \caption{UC5 - Aggiornamento credenziali store: dettaglio}
+    \label{fig:uc5}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Attore secondario:} Shopify;
@@ -326,6 +340,13 @@ I casi d'uso di quest'area riguardano il collegamento dello store Shopify alla p
 \end{itemize}
 
 \subsubsection{UC6 - Rimozione store}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{assets/uc6.png}
+    \caption{UC6 - Rimozione store: dettaglio}
+    \label{fig:uc6}
+\end{figure}
 % DA VALIDARE con Halue: cancellazione definitiva dei dati dello store o conservazione marcandoli come obsoleti
 % DA VALIDARE con Halue: chi puo' rimuovere lo store (oggi tutti i membri hanno gli stessi privilegi, VE 18/11; un ruolo di amministratore richiederebbe un nuovo attore)
 \begin{itemize}
@@ -344,7 +365,7 @@ I casi d'uso di quest'area riguardano il collegamento dello store Shopify alla p
     \item \textbf{Estensioni:}
     \begin{itemize}
         \item L'utente annulla la conferma: nessun dato viene eliminato;
-        \item È in corso una scansione: il sistema impedisce la rimozione e invita a ripetere l'operazione al termine della scansione.
+        \item È in corso una scansione: il sistema impedisce la rimozione e invita a ripetere l'operazione al termine della scansione (\textbf{UC6.1}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio rimuovere lo store da Sonar quando non mi serve più analizzarlo.
 \end{itemize}
@@ -481,6 +502,12 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
 \end{itemize}
 
 \subsubsection{UC9 - Configurazione scansione pianificata}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc9.png}
+    \caption{UC9 - Configurazione scansione pianificata: dettaglio}
+    \label{fig:uc9}
+\end{figure}
 % Frequenze: con il piano Vercel Pro messo a disposizione da Halue non vale il limite di un'esecuzione al giorno (VE 11/11, VE 18/11)
 % DA VALIDARE con Halue: priorita' delle notifiche via e-mail (RFD-06); se non prioritarie si scartano
 \begin{itemize}
@@ -504,6 +531,13 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
 \end{itemize}
 
 \subsubsection{UC10 - Monitoraggio della scansione}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc10.png}
+    \caption{UC10 - Monitoraggio della scansione: dettaglio}
+    \label{fig:uc10}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente segue lo stato di una scansione in corso oppure consulta l'esito di una scansione conclusa;
@@ -518,13 +552,20 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Durante la scansione alcune risorse non possono essere acquisite o analizzate: il sistema mostra un avviso con le parti saltate e la motivazione, senza interrompere la scansione;
+        \item Durante la scansione alcune risorse non possono essere acquisite o analizzate: il sistema mostra un avviso con le parti saltate e la motivazione, senza interrompere la scansione (\textbf{UC10.1});
         \item Scansione fallita: il sistema mostra la motivazione del fallimento e consente di avviare una nuova scansione (\textbf{UC7}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio seguire l'avanzamento della scansione e conoscerne l'esito per sapere quando la documentazione è pronta e quanto è completa.
 \end{itemize}
 
 \subsubsection{UC11 - Consultazione notifiche}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc11.png}
+    \caption{UC11 - Consultazione notifiche: dettaglio}
+    \label{fig:uc11}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente consulta le notifiche generate dal sistema, relative all'esito delle scansioni pianificate e ai problemi delle credenziali;
@@ -544,40 +585,46 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \item \textbf{User story associata:} Come utente autenticato voglio consultare le notifiche delle scansioni pianificate per sapere cosa è cambiato nello store.
 \end{itemize}
 
-\subsubsection{UC12 - Importazione dei flussi di automazione}
+% \subsubsection{UC12 - Importazione dei flussi di automazione}
 % DA VALIDARE con Halue: fattibilita', automazioni interessate e formato; se troppo impegnativa si scarta (RFD-01 e' desiderabile)
-\begin{itemize}
-    \item \textbf{Attore principale:} Utente autenticato;
-    \item \textbf{Descrizione:} L'utente importa in \textbf{Sonar} le esportazioni dei flussi di automazione dello store (ad esempio quelli di \textit{Shopify Flow}) che il sistema non acquisisce direttamente durante la scansione, affinché siano documentati insieme alle altre entità. Caso d'uso relativo al requisito desiderabile RFD-01;
-    \item \textbf{Precondizioni:} L'utente è autenticato e la sua organizzazione ha registrato lo store;
-    \item \textbf{Postcondizioni:} I flussi importati sono associati allo store e verranno inclusi nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente e non letti dallo store;
-    \item \textbf{Scenario principale:}
-    \begin{enumerate}
-        \item L'utente seleziona il comando di importazione dei flussi di automazione dal riepilogo dello store;
-        \item L'utente carica uno o più file di esportazione dei flussi;
-        \item Il sistema riconosce i flussi contenuti nei file, con gli eventi che li attivano e le entità che utilizzano;
-        \item Il sistema mostra l'elenco dei flussi riconosciuti e ne conferma l'importazione.
-    \end{enumerate}
-    \item \textbf{Estensioni:}
-    \begin{itemize}
-        \item Un file non è in un formato riconosciuto: il sistema lo scarta indicandone il motivo e prosegue con gli altri;
-        \item Un flusso fa riferimento a entità non presenti nello store: il sistema registra la dipendenza con livello di confidenza ipotizzato e lo segnala all'utente;
-        \item Un flusso con lo stesso identificativo è già stato importato: il sistema sostituisce la versione precedente.
-    \end{itemize}
-    \item \textbf{User story associata:} Come utente autenticato voglio importare i flussi di automazione dello store per sapere quali eventi e quali campi personalizzati utilizzano.
-\end{itemize}
-
-\subsection{Consultazione della documentazione}
-I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodotta da una scansione: catalogo delle entità, dettaglio, segnalazioni e grafo delle dipendenze. In ogni consultazione il sistema distingue ciò che è stato letto dallo store da ciò che è stato dedotto o generato.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=0.9\textwidth]{assets/uc_area_consultazione.png}
-    \caption{Consultazione della documentazione - diagramma generale}
-    \label{fig:uc_area_consultazione}
-\end{figure}
-
+%\begin{itemize}
+%    \item \textbf{Attore principale:} Utente autenticato;
+%    \item \textbf{Descrizione:} L'utente importa in \textbf{Sonar} le esportazioni dei flussi di automazione dello store (ad esempio quelli di \textit{Shopify Flow}) che il sistema non acquisisce direttamente durante la scansione, affinché siano documentati insieme alle altre entità. Caso d'uso relativo al requisito desiderabile RFD-01;
+%    \item \textbf{Precondizioni:} L'utente è autenticato e la sua organizzazione ha registrato lo store;
+%    \item \textbf{Postcondizioni:} I flussi importati sono associati allo store e verranno inclusi nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente e non letti dallo store;
+%    \item \textbf{Scenario principale:}
+%    \begin{enumerate}
+%        \item L'utente seleziona il comando di importazione dei flussi di automazione dal riepilogo dello store;
+%        \item L'utente carica uno o più file di esportazione dei flussi;
+%        \item Il sistema riconosce i flussi contenuti nei file, con gli eventi che li attivano e le entità che utilizzano;
+%        \item Il sistema mostra l'elenco dei flussi riconosciuti e ne conferma l'importazione.
+%    \end{enumerate}
+%    \item \textbf{Estensioni:}
+%    \begin{itemize}
+%        \item Un file non è in un formato riconosciuto: il sistema lo scarta indicandone il motivo e prosegue con gli altri;
+%        \item Un flusso fa riferimento a entità non presenti nello store: il sistema registra la dipendenza con livello di confidenza ipotizzato e lo segnala all'utente;
+%        \item Un flusso con lo stesso identificativo è già stato importato: il sistema sostituisce la versione precedente.
+%    \end{itemize}
+%    \item \textbf{User story associata:} Come utente autenticato voglio importare i flussi di automazione dello store per sapere quali eventi e quali campi personalizzati utilizzano.
+%\end{itemize}
+%
+%\subsection{Consultazione della documentazione}
+%I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodotta da una scansione: catalogo delle entità, dettaglio, segnalazioni e grafo delle dipendenze. In ogni consultazione il sistema distingue ciò che è stato letto dallo store da ciò che è stato dedotto o generato.
+%
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=0.9\textwidth]{assets/uc_area_consultazione.png}
+%    \caption{Consultazione della documentazione - diagramma generale}
+%    \label{fig:uc_area_consultazione}
+%\end{figure}
+%
 \subsubsection{UC13 - Consultazione catalogo entità}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc13.png}
+    \caption{UC13 - Consultazione catalogo entità: dettaglio}
+    \label{fig:uc13}
+\end{figure}
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
@@ -596,13 +643,20 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \begin{itemize}
         \item Nessuno \textit{snapshot} disponibile: il sistema indica che è necessaria una scansione e propone di avviarla (\textbf{UC7});
         \item Nessuna entità soddisfa i criteri di ricerca o di filtro: il sistema lo indica esplicitamente;
-        \item \textit{Snapshot} con copertura parziale: il sistema indica quali famiglie di risorse non sono state acquisite, distinguendo questa situazione dall'assenza di entità;
+        \item \textit{Snapshot} con copertura parziale: il sistema indica quali famiglie di risorse non sono state acquisite, distinguendo questa situazione dall'assenza di entità (\textbf{UC13.1});
         \item L'utente ha selezionato uno \textit{snapshot} precedente (\textbf{UC22}): il sistema mostra le entità di quello \textit{snapshot}, indicandone la data.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio consultare e filtrare l'elenco di tutto ciò che è presente nello store per trovare rapidamente ciò che mi interessa.
 \end{itemize}
 
 \subsubsection{UC14 - Visualizzazione dettaglio entità}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc14.png}
+    \caption{UC14 - Visualizzazione dettaglio entità}
+    \label{fig:uc14}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente consulta le informazioni di una singola entità: gli attributi letti dallo store, le dipendenze con le altre entità, le eventuali segnalazioni, annotazioni e descrizioni generate;
@@ -618,12 +672,18 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Alcune informazioni dell'entità non sono state acquisite o analizzate: il sistema lo indica esplicitamente con la relativa motivazione, senza presentarle come assenti.
+        \item Alcune informazioni dell'entità non sono state acquisite o analizzate: il sistema lo indica esplicitamente con la relativa motivazione, senza presentarle come assenti (\textbf{UC14.1}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere da cosa dipende un'entità e chi la utilizza, distinguendo ciò che è stato letto da ciò che è stato dedotto, per decidere se posso modificarla o rimuoverla.
 \end{itemize}
 
 \subsubsection{UC15 - Generazione descrizione in linguaggio naturale}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc15.png}
+    \caption{UC15 - Generazione descrizione in linguaggio naturale}
+    \label{fig:uc15}
+\end{figure}
 % DA VALIDARE con Halue: descrizioni generate su richiesta (ipotesi attuale, per i limiti di utilizzo del piano gratuito) o durante la scansione
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
@@ -640,13 +700,19 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item L'entità dispone già di una descrizione generata: il sistema la mostra e consente all'utente di richiederne una nuova, che sostituisce la precedente;
-        \item Il servizio non è disponibile oppure è stato raggiunto il limite di utilizzo previsto: il sistema informa l'utente e non genera alcuna descrizione, senza effetti sulle altre informazioni dell'entità.
+        \item L'entità dispone già di una descrizione generata: il sistema la mostra e consente all'utente di richiederne una nuova, che sostituisce la precedente (\textbf{UC15.1});
+        \item Il servizio non è disponibile oppure è stato raggiunto il limite di utilizzo previsto: il sistema informa l'utente e non genera alcuna descrizione, senza effetti sulle altre informazioni dell'entità(\textbf{UC15.2}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio leggere una descrizione comprensibile di un'entità per capire rapidamente a cosa serve, sapendo che si tratta di un testo generato.
 \end{itemize}
 
 \subsubsection{UC16 - Gestione annotazioni su un'entità}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc16.png}
+    \caption{UC16 - Gestione annotazioni su un'entità}
+    \label{fig:uc16}
+\end{figure}
 % DA VALIDARE con Halue: annotazioni (RFD-03) nel perimetro dell'MVP?
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
@@ -669,6 +735,13 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \end{itemize}
 
 \subsubsection{UC17 - Stima dell'impatto della rimozione di un'entità}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc17.png}
+    \caption{UC17 - Stima dell'impatto della rimozione di un'entità}
+    \label{fig:uc17}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente valuta quali parti dello store sarebbero coinvolte se un'entità venisse rimossa, prima di intervenire manualmente sullo store. \textbf{Sonar} non rimuove nulla: si limita a stimare l'impatto. Caso d'uso relativo al requisito desiderabile RFD-04;
@@ -683,13 +756,20 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Nessuna entità dipende da quella selezionata: il sistema lo indica, precisando che la stima vale solo per le parti dello store acquisite e analizzate;
-        \item Alcune parti dello store non sono state acquisite o analizzate: il sistema indica che la stima è incompleta e quali parti non ha potuto considerare.
+        \item Nessuna entità dipende da quella selezionata: il sistema lo indica, precisando che la stima vale solo per le parti dello store acquisite e analizzate (\textbf{UC17.1});
+        \item Alcune parti dello store non sono state acquisite o analizzate: il sistema indica che la stima è incompleta e quali parti non ha potuto considerare (\textbf{UC17.2}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere cosa smetterebbe di funzionare se rimuovessi un'entità, per pianificare la pulizia dello store senza rischi.
 \end{itemize}
 
 \subsubsection{UC18 - Consultazione segnalazioni}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc18.png}
+    \caption{UC18 - Consultazione segnalazioni}
+    \label{fig:uc18}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente consulta i problemi rilevati dalle regole di rilevamento in uno \textit{snapshot}: entità orfane, codice non più utilizzato e dipendenze fragili;
@@ -710,6 +790,12 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \end{itemize}
 
 \subsubsection{UC19 - Visualizzazione dettaglio segnalazione}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc19.png}
+    \caption{UC19 - Visualizzazione dettaglio segnalazione}
+    \label{fig:uc19}
+\end{figure}
 % DA VALIDARE con Halue: livello di dettaglio atteso delle indicazioni per l'intervento manuale
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
@@ -726,12 +812,19 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Le evidenze sono incomplete perché alcune parti dello store non sono state acquisite o analizzate: il sistema lo indica, insieme all'effetto sull'affidabilità della segnalazione.
+        \item Le evidenze sono incomplete perché alcune parti dello store non sono state acquisite o analizzate: il sistema lo indica, insieme all'effetto sull'affidabilità della segnalazione (\textbf{UC19.1}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere le evidenze di una segnalazione per verificare che sia corretta prima di intervenire sullo store.
 \end{itemize}
 
 \subsubsection{UC20 - Visualizzazione grafo delle dipendenze}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc20.png}
+    \caption{UC20 - Visualizzazione grafo delle dipendenze}
+    \label{fig:uc20}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente esplora graficamente le entità dello store e le dipendenze tra di esse, a partire da un'entità di interesse;
@@ -754,6 +847,13 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \end{itemize}
 
 \subsubsection{UC21 - Ispezione evidenza di una dipendenza}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc21.png}
+    \caption{UC21 - Ispezione evidenza di una dipendenza}
+    \label{fig:uc21}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente consulta su quali evidenze si basa una dipendenza tra due entità e perché le è stato attribuito un determinato livello di confidenza;
@@ -771,7 +871,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \subsection{Snapshot ed esportazione}
 I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il confronto nel tempo e l'esportazione della documentazione al di fuori di \textbf{Sonar}.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{assets/uc_area_snapshot.png}
     \caption{Snapshot ed esportazione - diagramma generale}
@@ -779,6 +879,12 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
 \end{figure}
 
 \subsubsection{UC22 - Consultazione elenco snapshot}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc22.png}
+    \caption{UC22 - Consultazione elenco snapshot}
+    \label{fig:uc22}
+\end{figure}
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
@@ -799,6 +905,13 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
 \end{itemize}
 
 \subsubsection{UC23 - Confronto tra snapshot}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc23.png}
+    \caption{UC23 - Confronto tra snapshot}
+    \label{fig:uc23}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente confronta due \textit{snapshot} dello store per individuare cosa è cambiato tra di essi;
@@ -819,28 +932,34 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \item \textbf{User story associata:} Come utente autenticato voglio confrontare due \textit{snapshot} per sapere cosa è stato aggiunto, rimosso o modificato nello store.
 \end{itemize}
 
-\subsubsection{UC24 - Confronto tra temi}
+%\subsubsection{UC24 - Confronto tra temi}
 % DA VALIDARE con Halue: quali temi confrontare (pubblicato e non pubblicati dello stesso snapshot, oppure lo stesso tema in snapshot diversi)
-\begin{itemize}
-    \item \textbf{Attore principale:} Utente autenticato;
-    \item \textbf{Descrizione:} L'utente confronta due temi dello store, ad esempio il tema pubblicato e un tema in preparazione, per capire in cosa differiscono e quali entità utilizzano. Caso d'uso relativo al requisito desiderabile RFD-05;
-    \item \textbf{Precondizioni:} L'utente è autenticato ed è disponibile almeno uno \textit{snapshot} in cui sono stati acquisiti e analizzati almeno due temi;
-    \item \textbf{Postcondizioni:} L'utente visualizza le differenze tra i due temi selezionati;
-    \item \textbf{Scenario principale:}
-    \begin{enumerate}
-        \item L'utente seleziona i due temi da confrontare;
-        \item Il sistema mostra i file del tema aggiunti, rimossi e modificati;
-        \item Il sistema mostra i riferimenti a \textit{metafield}, \textit{metaobject} e \textit{app block} presenti in un solo dei due temi;
-        \item L'utente seleziona una differenza per consultare l'entità coinvolta (\textbf{UC14}).
-    \end{enumerate}
-    \item \textbf{Estensioni:}
-    \begin{itemize}
-        \item Uno dei due temi non è stato analizzato o è stato analizzato solo in parte: il sistema lo indica e limita il confronto alle parti analizzate.
-    \end{itemize}
-    \item \textbf{User story associata:} Come utente autenticato voglio confrontare due temi per sapere cosa cambierebbe pubblicando quello nuovo.
-\end{itemize}
+%\begin{itemize}
+%    \item \textbf{Attore principale:} Utente autenticato;
+%    \item \textbf{Descrizione:} L'utente confronta due temi dello store, ad esempio il tema pubblicato e un tema in preparazione, per capire in cosa differiscono e quali entità utilizzano. Caso d'uso relativo al requisito desiderabile RFD-05;
+%    \item \textbf{Precondizioni:} L'utente è autenticato ed è disponibile almeno uno \textit{snapshot} in cui sono stati acquisiti e analizzati almeno due temi;
+%    \item \textbf{Postcondizioni:} L'utente visualizza le differenze tra i due temi selezionati;
+%    \item \textbf{Scenario principale:}
+%    \begin{enumerate}
+%        \item L'utente seleziona i due temi da confrontare;
+%        \item Il sistema mostra i file del tema aggiunti, rimossi e modificati;
+%        \item Il sistema mostra i riferimenti a \textit{metafield}, \textit{metaobject} e \textit{app block} presenti in un solo dei due temi;
+%        \item L'utente seleziona una differenza per consultare l'entità coinvolta (\textbf{UC14}).
+%    \end{enumerate}
+%    \item \textbf{Estensioni:}
+%    \begin{itemize}
+%        \item Uno dei due temi non è stato analizzato o è stato analizzato solo in parte: il sistema lo indica e limita il confronto alle parti analizzate.
+%    \end{itemize}
+%    \item \textbf{User story associata:} Come utente autenticato voglio confrontare due temi per sapere cosa cambierebbe pubblicando quello nuovo.
+%\end{itemize}
 
 \subsubsection{UC25 - Esportazione della documentazione}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc25.png}
+    \caption{UC25 - Esportazione della documentazione}
+    \label{fig:uc25}
+\end{figure}
 % DA VALIDARE con Halue: formati aggiuntivi (PDF, CSV/XLSX) e scelta delle sezioni del pacchetto
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
@@ -862,6 +981,13 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
 \end{itemize}
 
 \subsubsection{UC26 - Esportazione del grafo}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{assets/uc26.png}
+    \caption{UC26 - Esportazione del grafo}
+    \label{fig:uc26}
+\end{figure}
+
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
     \item \textbf{Descrizione:} L'utente esporta il grafo delle entità e delle dipendenze di uno \textit{snapshot} in un formato strutturato, elaborabile da altri strumenti. Caso d'uso relativo al requisito desiderabile RFD-07;

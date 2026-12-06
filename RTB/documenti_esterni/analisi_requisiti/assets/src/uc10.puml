@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+rectangle "Sonar" {
+
+    usecase "UC10 - Monitoraggio della scansione" as UC10
+
+    usecase "UC10.1 - Avviso risorse non acquisite" as UC10_1
+
+    usecase "UC7 - Avvio\nscansione manuale" as UC7
+
+    UC10_1 ..> UC10 : <<extend>>
+    note on link   
+      quando fallisce di estrarre risorse, senza interrompere la scansione
+    end note
+
+    UC7 ..> UC10 : <<extend>>
+    note on link
+      quando fallisce una scansione, il sistema consente di avviare una nuova scansione
+    end note
+}
+
+AuthUser -- UC10
+@enduml

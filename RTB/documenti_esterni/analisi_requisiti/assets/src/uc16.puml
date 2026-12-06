@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+actor "Database" as db <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC16 - Gestione annotazioni su un'entità" as UC16
+
+    usecase "UC16.1 - Conferma eliminazione" as UC16_1
+
+    usecase "UC16.2 - Annotazioni su entità non rilevate" as UC16_2
+
+    usecase "UC14 - Visualizzazione dettaglio entità" as UC14
+
+    UC16 ..> UC14 : <<include>>
+
+    UC16_1 ..> UC16 : <<extend>>
+    note on link
+      l'utente conferma l'eliminazione delle annotazioni
+    end note
+
+    UC16_2 ..> UC16 : <<extend>>
+    note on link
+      il sistema conserva l'annotazione
+      e mostra come riferita a un’entità non più rilevata
+    end note
+
+    usecase "UC16.3 - Salvataggio annotazioni" as UC16_3
+
+    UC16 ..> UC16_3 : <<include>>
+}
+
+AuthUser -- UC16
+db -- UC16_3
+@enduml

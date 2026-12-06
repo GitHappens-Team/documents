@@ -1,0 +1,38 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+actor "Database" as db <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC15 - Generazione descrizione in linguaggio naturale" as UC15
+
+    usecase "UC15.1 - Aggiornamento descrizione" as UC15_1
+
+    usecase "UC15.2 - Esaurimento token LLM" as UC15_2
+
+    UC15_1 ..> UC15 : <<extend>>
+    note on link
+      sovrascrive la descrizione precedente con una nuova
+    end note
+
+    UC15_2 ..> UC15 : <<extend>>
+    note on link
+      quando il sistema non ha più token disponibili per generare la descrizione
+    end note
+
+    usecase "UC14 - Visualizzazione dettaglio entità" as UC14
+
+    UC15 ..> UC14 : <<include>>
+
+    usecase "UC15.3 - Salvataggio descrizione" as UC15_3
+
+    UC15 ..> UC15_3 : <<include>>
+}
+
+AuthUser -- UC15
+db -- UC15_3
+@enduml

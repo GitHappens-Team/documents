@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC19 - Visualizzazione dettaglio segnalazione" as UC19
+
+    usecase "UC18 - Consultazione segnalazioni" as UC18
+
+    usecase "UC19.1 - Segnalazione su uno snapshot con copertura parziale" as UC19_1
+
+    UC19 ..> UC18 : <<include>>
+
+    UC19_1 ..> UC19 : <<extend>>
+    note on link
+      quando lo snapshot non ha copertura completa
+    end note
+
+}
+
+AuthUser -- UC19
+@enduml
