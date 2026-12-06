@@ -2,36 +2,177 @@
 \newpage
 \section{Cruscotto di valutazione}
 
+Il cruscotto di valutazione raccoglie le misurazioni periodiche delle metriche di qualità di processo e di prodotto rilevate al termine di ciascuno sprint, confrontandole con le soglie di accettabilità e di ottimalità definite nelle Sezioni~2 e~3. L'analisi dei dati non si limita alla rendicontazione numerica, ma guida la valutazione critica delle tendenze e la definizione di iniziative di miglioramento verificabili secondo il ciclo PDCA.
+
 \subsection{Andamento delle metriche di processo}
 
+\subsubsection{Rilevazioni Sprint 1 (10/11/2026 -- 24/11/2026)}
+I dati dello Sprint~1 sono ricavati dal consuntivo consolidato nel \textit{Piano di Progetto} (\texteuro{}~12.845,00 di \textbf{BAC}, 34 ore preventivate pari a $\text{PV}_1 = \text{\texteuro{} }805{,}00$, 31 ore effettivamente rendicontate pari a $\text{AC}_1 = \text{\texteuro{} }742{,}50$). Su 23 attività pianificate, 22 sono state portate a termine mentre una sola attività (collegamento allo store Shopify, preventivata per 1 ora da Progettista pari a \texteuro{}~25,00) è stata rimandata allo Sprint~2; il valore del lavoro effettivamente completato risulta pertanto $\text{EV}_1 = \text{PV}_1 - \text{\texteuro{} }25{,}00 = \text{\texteuro{} }780{,}00$.
+
+In coerenza con la Sezione~2.1.1, la Tabella~\ref{tab:cruscotto_s1_evm_base} riporta le grandezze EVM di base e di supporto (prive di soglie proprie), mentre la Tabella~\ref{tab:cruscotto_s1_processo} riporta le metriche di processo soggette a valutazione. Poiché la stesura del \textit{Piano di Qualifica} è stata avviata nello Sprint~2 (\texttt{VI\_2026-11-24\_D05}), le metriche ricavabili dai dati storici del \textit{Piano di Progetto} e dei verbali sono state consuntivate a posteriori sullo Sprint~1. Risultano invece non ancora disponibili (\texttt{N/D}) le metriche di sviluppo (\texttt{MPC-RSI}) e di verifica sul codice (\texttt{MPC-TS}, \texttt{MPC-SC}, \texttt{MPC-BC}), poiché la sezione dei requisiti e la suite di test automatizzati sono in costruzione dallo Sprint~2, così come l'Indice di Gulpease (\texttt{MPC-IG}), per il quale lo script di calcolo automatico sul testo narrativo (Sezione~2.2.1) verrà definito nello Sprint~2 ed eventualmente eseguito a ritroso sui sorgenti di chiusura dello Sprint~1.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|}
+    \hline
+    \textbf{Grandezza} & \textbf{Descrizione} & \textbf{Valore Sprint 1} \\
+    \hline
+    \texttt{BAC} & Budget at Completion (preventivo complessivo) & \texteuro{}~12.845,00 \\
+    \hline
+    \texttt{PV} & Planned Value (34 ore preventivate) & \texteuro{}~805,00 \\
+    \hline
+    \texttt{EV} & Earned Value (22/23 attività completate) & \texteuro{}~780,00 \\
+    \hline
+    \texttt{AC} & Actual Cost (31 ore rendicontate) & \texteuro{}~742,50 \\
+    \hline
+    \texttt{CV} & Cost Variance ($\text{EV} - \text{AC}$) & +\texteuro{}~37,50 \\
+    \hline
+    \texttt{SV} & Schedule Variance ($\text{EV} - \text{PV}$) & $-$\texteuro{}~25,00 \\
+    \hline
+    \texttt{ETC} & Estimate to Complete ($\text{EAC} - \text{AC}$) & \texteuro{}~11.484,95 \\
+    \hline
+\end{tabularx}
+\caption{Grandezze EVM di base e di supporto rilevate nello Sprint~1.}
+\label{tab:cruscotto_s1_evm_base}
+\end{table}
+
+\newpage
+\begin{table}[H]
+\centering
+{\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|c|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Metrica} & \textbf{Valore Sprint 1} & \textbf{Soglia acc. / ott.} & \textbf{Esito} \\
+    \hline
+    \texttt{MPC-CPI} & Cost Performance Index ($\text{EV}/\text{AC}$) & 1,05 & $\ge 0{,}95$ / $\ge 1{,}00$ & Ottimale \\
+    \hline
+    \texttt{MPC-SPI} & Schedule Performance Index ($\text{EV}/\text{PV}$) & 0,97 & $\ge 0{,}90$ / $\ge 1{,}00$ & Accettabile \\
+    \hline
+    \texttt{MPC-EAC} & Estimate at Completion ($\text{BAC}/\text{CPI}$) & \texteuro{}~12.227,45 & $\le 13.487{,}25$ / $\le 12.845{,}00$ & Ottimale \\
+    \hline
+    \texttt{MPC-IG} & Indice di Gulpease & \texttt{N/D} & $\ge 40$ / $\ge 60$ & \texttt{N/D} \\
+    \hline
+    \texttt{MPC-EO} & Errori ortografici (documenti verificati) & 0 & $0$ / $0$ & Ottimale \\
+    \hline
+    \texttt{MPC-CI} & Completeness Issue ($22/23$) & 95,65\% & $\ge 80\%$ / $100\%$ & Accettabile \\
+    \hline
+    \texttt{MPC-RI} & Rischi imprevisti & 0 & $\le 2$ / $0$ & Ottimale \\
+    \hline
+    \texttt{MPC-MS} & Percentuale di metriche soddisfatte ($6/6$) & 100\% & $\ge 80\%$ e bloccanti / $100\%$ & Ottimale \\
+    \hline
+\end{tabularx}}
+\caption{Rilevazione delle metriche di qualità di processo con soglia -- Sprint~1.}
+\label{tab:cruscotto_s1_processo}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[baseline]
+\begin{axis}[
+    ybar,
+    bar width=20pt,
+    width=0.47\textwidth,
+    height=5.6cm,
+    ymin=0, ymax=950,
+    enlarge x limits=0.25,
+    xtick pos=bottom, ytick pos=left,
+    symbolic x coords={PV, EV, AC},
+    xtick=data,
+    ylabel={Valore (\texteuro{})},
+    title={Valori EVM -- Sprint 1},
+    title style={font=\small\bfseries},
+    ylabel style={font=\footnotesize},
+    x tick label style={font=\footnotesize},
+    y tick label style={font=\footnotesize},
+    ymajorgrids, grid style={gray!25},
+    nodes near coords,
+    nodes near coords style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/use comma},
+    /pgf/number format/use comma,
+]
+\addplot[fill=primaryDark, draw=primaryDark] coordinates {(PV,805.0) (EV,780.0) (AC,742.5)};
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[baseline]
+\begin{axis}[
+    ybar,
+    bar width=22pt,
+    width=0.47\textwidth,
+    height=5.6cm,
+    ymin=0.75, ymax=1.20,
+    enlarge x limits=0.35,
+    xtick pos=bottom, ytick pos=left,
+    symbolic x coords={CPI, SPI},
+    xtick=data,
+    ylabel={Indice},
+    title={Indici di performance -- Sprint 1},
+    title style={font=\small\bfseries},
+    ylabel style={font=\footnotesize},
+    x tick label style={font=\footnotesize},
+    y tick label style={font=\footnotesize},
+    ymajorgrids, grid style={gray!25},
+    legend style={font=\scriptsize, at={(0.5,-0.16)}, anchor=north, legend columns=2, draw=none, column sep=6pt},
+    nodes near coords,
+    nodes near coords style={font=\scriptsize, fill=white, fill opacity=0.85, text opacity=1, inner sep=1pt, yshift=1pt, /pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/use comma},
+    /pgf/number format/use comma,
+]
+\addplot[fill=primaryDark!75, draw=primaryDark, forget plot] coordinates {(CPI,1.05) (SPI,0.97)};
+\draw[dashed, green!50!black, thick] ({rel axis cs:0,0}|-{axis cs:CPI,1.00}) -- ({rel axis cs:1,0}|-{axis cs:CPI,1.00});
+\draw[dotted, orange!85!black, thick] ({rel axis cs:0,0}|-{axis cs:CPI,0.95}) -- ({rel axis cs:0.5,0}|-{axis cs:CPI,0.95});
+\draw[dotted, orange!85!black, thick] ({rel axis cs:0.5,0}|-{axis cs:CPI,0.90}) -- ({rel axis cs:1,0}|-{axis cs:CPI,0.90});
+\addlegendimage{dashed, green!50!black, thick}
+\addlegendentry{Ottimo ($1{,}00$)}
+\addlegendimage{dotted, orange!85!black, thick}
+\addlegendentry{Accett. ($0{,}95$ / $0{,}90$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Confronto tra PV, EV e AC (a sinistra) e indici CPI e SPI (a destra, con soglia ottimale $1{,}00$ tratteggiata e soglie accettabili $0{,}95$ per CPI e $0{,}90$ per SPI punteggiate) nello Sprint~1.}
+\label{fig:evm_sprint1}
+\end{figure}
+
 \subsection{Andamento delle metriche di prodotto}
+Nel corso dello Sprint~1 le attività tecniche sul repository del \textit{Proof of Concept} hanno riguardato l'impostazione dell'infrastruttura cloud, della pipeline CI e uno \textit{spike} esplorativo sullo stack tecnologico. Di conseguenza, le metriche quantitative di qualità del prodotto (\texttt{MPD-RO}, \texttt{MPD-RD}, \texttt{MPD-FP}, \texttt{MPD-RS}, \texttt{MPD-TR}, \texttt{MPD-CB}, ecc.) non sono ancora applicabili (\texttt{N/D}) e verranno popolate progressivamente a partire dal consolidamento del \textit{Proof of Concept} e dall'avvio della fase PB.
+
+Si registra tuttavia come primo riscontro oggettivo che i controlli statici già attivati nella pipeline \texttt{CI} del \textit{Proof of Concept} (\texttt{pnpm lint}, \texttt{pnpm typecheck} in \textit{strict mode} e \texttt{pnpm build}) si mantengono privi di errori bloccanti (\textbf{0 errori}) su tutte le modifiche integrate nel ramo principale.
 
 \subsection{Valutazione periodica e azioni correttive}
 
-Durante la retrospettiva di fine sprint ogni metrica che non raggiunge il valore accettabile, e ogni problema di processo emerso, genera un'iniziativa di miglioramento. Le iniziative sono raccolte in una lista, con responsabile, scadenza e obiettivo misurabile, e vengono chiuse solo quando l'obiettivo è verificato nel cruscotto dello sprint successivo. La lista verrà popolata a partire dalla prima retrospettiva.
+Durante la retrospettiva di fine sprint ogni metrica che non raggiunge il valore accettabile, e ogni problema di processo emerso, genera un'iniziativa di miglioramento. Le iniziative sono raccolte nella lista seguente, con responsabile, scadenza e obiettivo misurabile, e vengono chiuse solo quando l'obiettivo è verificato nel cruscotto dello sprint successivo.
 
-% ESEMPIO: righe fittizie per mostrare il formato. Da sostituire con le iniziative reali dalla prima retrospettiva.
-% {\footnotesize
-% \renewcommand{\arraystretch}{1.3}
-% \setlength{\tabcolsep}{3pt}
-% \begin{xltabular}{\textwidth}{|c|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{1.9cm}|c|>{\raggedright\arraybackslash}p{2.2cm}|c|}
-%     \hline
-%     \textbf{Codice} & \textbf{Origine} & \textbf{Problema rilevato} & \textbf{Azione} & \textbf{Responsabile} & \textbf{Scadenza} & \textbf{Obiettivo} & \textbf{Stato} \\
-%     \hline
-%     \endfirsthead
-%     \hline
-%     \textbf{Codice} & \textbf{Origine} & \textbf{Problema rilevato} & \textbf{Azione} & \textbf{Responsabile} & \textbf{Scadenza} & \textbf{Obiettivo} & \textbf{Stato} \\
-%     \hline
-%     \endhead
-%     \hline
-%     \endfoot
-%     \caption{Lista delle iniziative di miglioramento (\textbf{esempio}, righe fittizie).}
-%     \label{tab:todo_miglioramento}
-%     \endlastfoot
-%     \texttt{AM-01} & Retrospettiva sprint~2 & \texttt{MPC-SPI} $= 0,82$: le attività di verifica sono state pianificate a fine sprint e non sono state completate. & Pianificare la verifica di ogni documento entro metà sprint e assegnare il verificatore all'apertura del ticket. & Responsabile & 18/12/2026 & \texttt{MPC-SPI} $\ge 0,90$ nello sprint~3 & Aperta \\
-%     \hline
-%     \texttt{AM-02} & Retrospettiva sprint~2 & \texttt{MPC-IG} $= 37$ sul \textit{Piano di Progetto}: frasi troppo lunghe nelle sezioni di pianificazione. & Revisione mirata delle sezioni con frasi oltre 40 parole; aggiunta del controllo alla \textit{checklist} di ispezione. & Redattori del PdP & 18/12/2026 & \texttt{MPC-IG} $\ge 40$ su tutti i documenti & Aperta \\
-%     \hline
-%     \texttt{AM-03} & Retrospettiva sprint~1 & \textit{Pull Request} rimaste in attesa di revisione per più di 3 giorni. & Notifica automatica ai verificatori assegnati e limite di 2 giorni concordato nelle \textit{Norme di Progetto}. & Amministratore & 04/12/2026 & Nessuna PR in attesa oltre 2 giorni & Chiusa \\
-%     \hline
-% \end{xltabular}}
+\subsubsection{Analisi dello Sprint 1 (10/11/2026 -- 24/11/2026)}
+La retrospettiva dello Sprint~1 si è svolta il 24/11/2026, prima della stesura formale del \textit{Piano di Qualifica} (\texttt{VI\_2026-11-24\_D05}); gli indicatori dello Sprint~1 sono stati quindi ricostruiti a posteriori sui dati consolidati del \textit{Piano di Progetto}, mentre le iniziative \texttt{AM-01}--\texttt{AM-03} riflettono esclusivamente le criticità e le migliorie effettivamente emerse in quella sede (\textit{Piano di Progetto}, Sprint~1, e decisione \texttt{VI\_2026-11-24\_D01}). Il primo periodo si chiude con il \textbf{100\% delle metriche misurate entro le soglie di accettabilità} (\texttt{MPC-MS} $= 100\%$ su $6/6$ metriche; nessuna metrica bloccante applicabile violata):
+\begin{itemize}
+    \item \textbf{Andamento economico e temporale}: il costo effettivo (\texteuro{}~742,50) è inferiore sia al pianificato sia al valore completato ($\text{CV}_1 = +\text{\texteuro{} }37{,}50$, $\text{CPI}_1 = 1{,}05$, $\text{EAC}_1 = \text{\texteuro{} }12.227{,}45 < \text{BAC}$), grazie al minore impiego orario dell'Amministratore ($-2$ ore). Sul fronte temporale si registra un lieve scostamento controllato ($\text{SV}_1 = -\text{\texteuro{} }25{,}00$, $\text{SPI}_1 = 0{,}97$, $\text{CI}_1 = 95{,}65\%$), dovuto al rinvio dell'attività di collegamento allo store Shopify;
+    \item \textbf{Gestione dei rischi}: i quattro rischi manifestatisi (\texttt{RT-01}, \texttt{RT-06}, \texttt{RO-02} e \texttt{RC-01}) erano tutti già censiti nel registro del \textit{Piano di Progetto} (\texttt{MPC-RI} $= 0$), confermando la buona copertura dell'analisi preventiva;
+    \item \textbf{Leggibilità documentale}: la rilevazione automatica dell'Indice di Gulpease (\texttt{MPC-IG}) è impostata come \texttt{N/D} nello Sprint~1 in attesa della definizione e assegnazione dello script di calcolo nello Sprint~2.
+\end{itemize}
+
+\newpage
+{\footnotesize
+\setlength{\LTcapwidth}{\textwidth}
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{|c|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.1cm}|c|>{\raggedright\arraybackslash}p{2.3cm}|c|}
+    \hline
+    \textbf{Codice} & \textbf{Origine} & \textbf{Problema rilevato} & \textbf{Azione} & \textbf{Responsabile} & \textbf{Scadenza} & \textbf{Obiettivo} & \textbf{Stato} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Codice} & \textbf{Origine} & \textbf{Problema rilevato} & \textbf{Azione} & \textbf{Responsabile} & \textbf{Scadenza} & \textbf{Obiettivo} & \textbf{Stato} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \caption{Lista delle iniziative di miglioramento avviate dalle retrospettive.}
+    \label{tab:todo_miglioramento}
+    \endlastfoot
+    \texttt{AM-01} & Retrospettiva sprint~1 & \texttt{MPC-SPI} $= 0,97$ e \texttt{MPC-CI} $= 95,65\%$ per rinvio collegamento Shopify; concentrazione competenze tecniche (\texttt{RO-02}) e difficoltà su Vercel (\texttt{RT-01}). & Affiancamento di due Progettisti sul \textit{boilerplate} Shopify e sessione interna di condivisione sulla configurazione Vercel/GitHub. & Progettisti & 08/12/2026 & \texttt{MPC-SPI} $\ge 0,95$ e \texttt{MPC-CI} $= 100\%$ nello sprint~2 & Aperta \\
+    \hline
+    \texttt{AM-02} & Retrospettiva sprint~1 & Dubbi aperti sui requisiti (\texttt{RC-01}) e necessità di sincronizzazione frequente tra gli Analisti. & Introduzione di brevi riunioni settimanali dedicate agli Analisti e invio ordinato dei quesiti al proponente prima dell'incontro esterno. & Analisti & 08/12/2026 & Consolidamento sezione requisiti AdR e abilitazione \texttt{MPC-RSI} & Aperta \\
+    \hline
+    \texttt{AM-03} & Retrospettiva sprint~1 & Rischio di omissione delle policy RLS alla creazione delle prime tabelle su Supabase (\texttt{RT-06}). & Definizione contestuale delle policy RLS nello script di creazione di ciascuna tabella e verifica obbligatoria in \textit{Pull Request}. & Progettisti & 08/12/2026 & \texttt{MPD-RLS} $= 100\%$ su tutte le tabelle multi-tenant & Aperta \\
+    \hline
+\end{xltabular}}
