@@ -157,42 +157,38 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
 \subsubsection{Requisiti funzionali desiderabili}
 
 \begin{tabellarequisiti}
-    % DA VALIDARE con Halue: quali automazioni e in quale formato vengono fornite
-   
-    \requisito{RF-D-02}{Il sistema deve riconoscere nei flussi importati gli eventi che li attivano, le condizioni, le azioni e le entità utilizzate, e integrarli nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente.}{RFD-01; UC12; UC7.1}{T}
-    \requisito{RF-D-03}{Il sistema deve scartare indicandone il motivo i file in formato non riconosciuto, sostituire un flusso già importato con lo stesso identificativo e registrare come ipotizzate le dipendenze verso entità non presenti nello store.}{RFD-01; UC12}{T}
     % DA VALIDARE con Halue: descrizioni generate su richiesta o durante la scansione
     \requisito{RF-D-04}{L'utente deve poter richiedere per un'entità una descrizione in linguaggio naturale generata a partire dalle informazioni acquisite, mostrata nel dettaglio dell'entità come generata e con la data di generazione; una nuova richiesta sostituisce la descrizione precedente.}{RFD-02; VE 11/11 \S1.7; UC14; UC15}{T}
-    
+    \requisito{RF-D-05}{Se il servizio di generazione del linguaggio non è disponibile o è stato raggiunto il limite di utilizzo previsto, il sistema deve informare l'utente senza effetti sulle altre informazioni dell'entità.}{RFD-02; Cap. \S12; UC15}{T}
+    \requisito{RF-D-06}{L'utente deve poter aggiungere, modificare e rimuovere annotazioni testuali su un'entità, visibili ai membri della propria organizzazione e riportanti autore e data, distinte dalle informazioni lette e dedotte.}{RFD-03; UC14; UC16}{T}
     \requisito{RF-D-07}{Le annotazioni devono essere conservate negli \textit{snapshot} successivi e, se l'entità non è più rilevata, mostrate come riferite a un'entità non più presente.}{RFD-03; UC16}{T}
     % DA VALIDARE: UC16 non prevede la marcatura "intenzionale, non rimuovere" richiesta da RFD-03; integrare UC16
     \requisito{RF-D-08}{L'utente deve poter marcare manualmente un'entità come intenzionale da non rimuovere; la marcatura deve essere conservata negli \textit{snapshot} successivi.}{RFD-03}{T}
     \requisito{RF-D-09}{L'utente deve poter stimare l'impatto della rimozione di un'entità, ottenendo l'elenco delle entità che ne dipendono direttamente e indirettamente, con il percorso di dipendenza, il livello di confidenza più basso lungo il percorso e l'indicazione delle parti dello store non considerate.}{RFD-04; UC14; UC17}{T}
-    % DA VALIDARE con Halue: quali temi confrontare (pubblicato e non pubblicati dello stesso snapshot, oppure lo stesso tema in snapshot diversi)
-    \requisito{RF-D-10}{La scansione deve acquisire e analizzare, oltre al tema pubblicato, anche i temi non pubblicati dello store.}{RFD-05; UC24}{T}
-    \requisito{RF-D-11}{L'utente deve poter confrontare due temi, visualizzando i file aggiunti, rimossi e modificati e i riferimenti a \textit{metafield}, \textit{metaobject} e \textit{app block} presenti in uno solo dei due, con l'indicazione delle parti non analizzate.}{RFD-05; UC24}{T}
-    \requisito{RF-D-12}{L'utente deve poter scegliere di ricevere via e-mail, oltre che nell'interfaccia, le notifiche delle scansioni pianificate, che il sistema invia ai membri dell'organizzazione.}{RFD-06; VE 11/11 \S1.7; UC9; UC8}{T}
-    % DA VALIDARE: UC8 notifica le nuove segnalazioni ma non prevede un invio dedicato a quelle ad alta severita' (RFD-06)
-    \requisito{RF-D-13}{Il sistema deve inviare una notifica via e-mail alla comparsa di nuove segnalazioni ad alta severità.}{RFD-06}{T}
     % VE 11/11 parla di JSON/XML; il capitolato di JSON e JSON-LD
     \requisito{RF-D-14}{L'utente deve poter esportare il grafo completo di uno \textit{snapshot} in formato JSON o JSON-LD, con entità, dipendenze, origine delle evidenze e livelli di confidenza.}{RFD-07; VE 11/11 \S1.7; UC26}{T}
 \end{tabellarequisiti}
 
-\subsubsection{Requisiti funzionali opzionali}
-I requisiti opzionali del capitolato non sono stati approfonditi con casi d'uso; verranno dettagliati qualora il gruppo e il proponente decidano di includerli nel prodotto. \\
-In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, RF-D-04, RF-D-05 e RF-D-06 sono stati deprioritizzati a "opzionale" in quanto non strettamente necessari per il rilascio iniziale del prodotto, ma potranno essere implementati in seguito.\\
-Inoltre i requisiti opzionali preesistenti RF-Op-01, RF-Op-02 e RF-Op-03 sono stati confermati come opzionali, in quanto non strettamente necessari per il rilascio iniziale del prodotto, confermando la loro bassa priorità.
+%\subsubsection{Requisiti funzionali opzionali}
+%\begin{tabellarequisiti}
+%\end{tabellarequisiti}
 
 %aggiungere rifertimento al VE-2026-12-02
+\subsubsection{Requisiti funzionali esclusi/non implementati}
+In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, RF-D-10, RF-D-11, RF-D-12, RFOp-01, RFOp-02, RFOp-03 sono stati esclusi in quanto non strettamente necessari per il rilascio iniziale del prodotto, di conseguenza non saranno implementati nel rilascio.
 \begin{tabellarequisiti}
-
-    \requisito{RF-D-01}{L'utente autenticato deve poter importare uno o più file di esportazione dei flussi di automazione dello store, associandoli allo store.}{RFD-01; Cap. \S4.1; UC12}{T}
-    \requisito{RF-D-05}{Se il servizio di generazione del linguaggio non è disponibile o è stato raggiunto il limite di utilizzo previsto, il sistema deve informare l'utente senza effetti sulle altre informazioni dell'entità.}{RFD-02; Cap. \S12; UC15}{T}
-    \requisito{RF-D-06}{L'utente deve poter aggiungere, modificare e rimuovere annotazioni testuali su un'entità, visibili ai membri della propria organizzazione e riportanti autore e data, distinte dalle informazioni lette e dedotte.}{RFD-03; UC14; UC16}{T}
-
-    \requisito{RF-Op-01}{Il sistema deve poter essere utilizzato come applicazione incorporata nell'amministrazione dello store Shopify.}{RFOp-01}{D}
-    \requisito{RF-Op-02}{Il sistema deve offrire una linea di comando che consenta di avviare una scansione e produrre l'esportazione della documentazione in ambienti di integrazione continua.}{RFOp-02}{T}
-    \requisito{RF-Op-03}{L'utente deve poter consultare l'andamento nel tempo del numero di entità, delle segnalazioni aperte e di un indice sintetico di igiene dello store.}{RFOp-03}{T}
+    \requisito{RF-D-01}{L'utente autenticato deve poter importare uno o più file di esportazione dei flussi di automazione dello store, associandoli allo store.}{RFD-01; Cap. \S4.1; UC12}{Escluso}
+    \requisito{RF-D-02}{Il sistema deve riconoscere nei flussi importati gli eventi che li attivano, le condizioni, le azioni e le entità utilizzate, e integrarli nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente.}{RFD-01; UC12; UC7.1}{Escluso}
+    \requisito{RF-D-03}{Il sistema deve scartare indicandone il motivo i file in formato non riconosciuto, sostituire un flusso già importato con lo stesso identificativo e registrare come ipotizzate le dipendenze verso entità non presenti nello store.}{RFD-01; UC12}{Escluso}
+    % DA VALIDARE con Halue: quali temi confrontare (pubblicato e non pubblicati dello stesso snapshot, oppure lo stesso tema in snapshot diversi)
+    \requisito{RF-D-10}{La scansione deve acquisire e analizzare, oltre al tema pubblicato, anche i temi non pubblicati dello store.}{RFD-05; UC24}{Escluso}
+    \requisito{RF-D-11}{L'utente deve poter confrontare due temi, visualizzando i file aggiunti, rimossi e modificati e i riferimenti a \textit{metafield}, \textit{metaobject} e \textit{app block} presenti in uno solo dei due, con l'indicazione delle parti non analizzate.}{RFD-05; UC24}{Escluso}
+    \requisito{RF-D-12}{L'utente deve poter scegliere di ricevere via e-mail, oltre che nell'interfaccia, le notifiche delle scansioni pianificate, che il sistema invia ai membri dell'organizzazione.}{RFD-06; VE 11/11 \S1.7}{Escluso}
+    % DA VALIDARE: UC8 notifica le nuove segnalazioni ma non prevede un invio dedicato a quelle ad alta severita' (RFD-06)
+    \requisito{RF-D-13}{Il sistema deve inviare una notifica via e-mail alla comparsa di nuove segnalazioni ad alta severità.}{RFD-06}{Escluso}
+    \requisito{RF-Op-01}{Il sistema deve poter essere utilizzato come applicazione incorporata nell'amministrazione dello store Shopify.}{RFOp-01}{Escluso}
+    \requisito{RF-Op-02}{Il sistema deve offrire una linea di comando che consenta di avviare una scansione e produrre l'esportazione della documentazione in ambienti di integrazione continua.}{RFOp-02}{Escluso}
+    \requisito{RF-Op-03}{L'utente deve poter consultare l'andamento nel tempo del numero di entità, delle segnalazioni aperte e di un indice sintetico di igiene dello store.}{RFOp-03}{Escluso}
 \end{tabellarequisiti}
 
 \subsection{Requisiti qualitativi}
@@ -290,16 +286,16 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     RFO-18 & RF-O-02, RF-O-05, RF-O-07, RF-O-08, RQ-O-02, RV-O-04 \\ \hline
     RFO-19 & RF-O-51, RF-O-52, RF-O-53, RF-O-54 \\ \hline
     RFO-20 & RF-O-12, RF-O-16, RF-O-45, RF-O-46, RF-O-50, RF-O-59, RF-O-63, RF-O-74 \\ \hline
-    RFD-01 & RF-D-01, RF-D-02, RF-D-03 \\ \hline
+    %RFD-01 & RF-D-01, RF-D-02, RF-D-03 \\ \hline
     RFD-02 & RF-D-04, RF-D-05, RV-O-12 \\ \hline
     RFD-03 & RF-D-06, RF-D-07, RF-D-08 \\ \hline
     RFD-04 & RF-D-09 \\ \hline
-    RFD-05 & RF-D-10, RF-D-11 \\ \hline
-    RFD-06 & RF-D-12, RF-D-13 \\ \hline
+    %RFD-05 & RF-D-10, RF-D-11 \\ \hline
+    %RFD-06 & RF-D-12, RF-D-13 \\ \hline
     RFD-07 & RF-D-14 \\ \hline
-    RFOp-01 & RF-Op-01 \\ \hline
-    RFOp-02 & RF-Op-02 \\ \hline
-    RFOp-03 & RF-Op-03 \\ \hline
+    %RFOp-01 & RF-Op-01 \\ \hline
+    %RFOp-02 & RF-Op-02 \\ \hline
+    %RFOp-03 & RF-Op-03 \\ \hline
     RQS-01 & RF-O-11, RQ-O-01 \\ \hline
     RQS-02 & RQ-O-02, RV-O-04 \\ \hline
     RQS-03 & RV-O-09 \\ \hline
@@ -370,7 +366,7 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC9 & RF-O-51, RF-D-12 \\ \hline
     UC10 & RF-O-48, RF-O-49, RF-O-50 \\ \hline
     UC11 & RF-O-54 \\ \hline
-    UC12 & RF-D-01, RF-D-02, RF-D-03 \\ \hline
+    %UC12 & RF-D-01, RF-D-02, RF-D-03 \\ \hline
     UC13 & RF-O-55, RF-O-56, RF-O-57, RF-O-59, RF-O-60 \\ \hline
     UC14 & RF-O-61, RF-O-62, RF-O-63, RF-O-70, RF-D-04, RF-D-06, RF-D-09 \\ \hline
     UC15 & RF-D-04, RF-D-05 \\ \hline
@@ -382,7 +378,7 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC21 & RF-O-70 \\ \hline
     UC22 & RF-O-60, RF-O-71 \\ \hline
     UC23 & RF-O-72, RF-O-73, RF-O-74 \\ \hline
-    UC24 & RF-D-10, RF-D-11 \\ \hline
+    %UC24 & RF-D-10, RF-D-11 \\ \hline
     UC25 & RF-O-75 \\ \hline
     UC26 & RF-D-14 \\ \hline
 \end{longtable}
@@ -394,10 +390,10 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     \hline
     \textbf{Tipo} & \textbf{Obbligatori} & \textbf{Desiderabili} & \textbf{Opzionali} & \textbf{Totale} \\
     \hline
-    Funzionali & 75 & 14 & 3 & 92 \\ \hline
+    Funzionali & 75 & 7 & 0 & 82 \\ \hline
     Qualitativi & 21 & 0 & 0 & 21 \\ \hline
     Di vincolo & 15 & 0 & 0 & 15 \\ \hline
     Prestazionali & 4 & 0 & 0 & 4 \\ \hline
-    \textbf{Totale} & \textbf{115} & \textbf{14} & \textbf{3} & \textbf{132} \\ \hline
+    \textbf{Totale} & \textbf{115} & \textbf{7} & \textbf{0} & \textbf{122} \\ \hline
 \end{longtable}
 % RIEPILOGO-FINE
