@@ -1,8 +1,9 @@
 {
-	"title": "Verbale esterno del 2 dicembre 2026",
-	"description": "Riunione esterna con il referente aziendale di Halue S.r.l. Valentino Baraldo. Avanzamento dell'Analisi dei Requisiti, chiarimenti su architettura multi-tenant, autenticazione Shopify e RBAC, prioritizzazione dei requisiti desiderabili e opzionali, ruolo della dashboard, adozione di Vercel AI Gateway e ripianificazione degli incontri in vista della RTB",
+	"title": "Verbale esterno del 2 dicembre 2026 - Firmato dall'azienda",
+	"description": "Terzo incontro con Halue: Riunione esterna con il referente aziendale di Halue S.r.l. Valentino Baraldo. Avanzamento dell'Analisi dei Requisiti, chiarimenti su architettura multi-tenant, autenticazione Shopify e RBAC, prioritizzazione dei requisiti desiderabili e opzionali, ruolo della dashboard, adozione di Vercel AI Gateway e ripianificazione degli incontri in vista della RTB",
+	"createdAt": "2026-12-02T00:00:00Z",
 	"version": {
 		"version": "1.0.0",
-		"atTimestamp": "2026-12-04T00:00:00Z"
+		"atTimestamp": "2026-12-07T00:00:00Z"
 	}
 }
