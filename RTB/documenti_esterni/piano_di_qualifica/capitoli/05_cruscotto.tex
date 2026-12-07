@@ -51,7 +51,7 @@ In coerenza con la Sezione~2.1.1, la Tabella~\ref{tab:cruscotto_s1_evm_base} rip
     \hline
     \texttt{MPC-SPI} & Schedule Performance Index ($\text{EV}/\text{PV}$) & 0,97 & $\ge 0{,}90$ / $\ge 1{,}00$ & Accettabile \\
     \hline
-    \texttt{MPC-EAC} & Estimate at Completion ($\text{BAC}/\text{CPI}$) & \texteuro{}~12.227,45 & $\le 13.487{,}25$ / $\le 12.845{,}00$ & Ottimale \\
+    \texttt{MPC-EAC} & Estimate at Completion ($\text{BAC}/\text{CPI}$) & \texteuro{}~12.227,45 & $\le \text{\texteuro{} }13.487{,}25$ / $\le \text{\texteuro{} }12.845{,}00$ & Ottimale \\
     \hline
     \texttt{MPC-IG} & Indice di Gulpease & \texttt{N/D} & $\ge 40$ / $\ge 60$ & \texttt{N/D} \\
     \hline
@@ -145,7 +145,7 @@ Durante la retrospettiva di fine sprint ogni metrica che non raggiunge il valore
 \subsubsection{Analisi dello Sprint 1 (10/11/2026 -- 24/11/2026)}
 La retrospettiva dello Sprint~1 si è svolta il 24/11/2026, prima della stesura formale del \textit{Piano di Qualifica} (\texttt{VI\_2026-11-24\_D05}); gli indicatori dello Sprint~1 sono stati quindi ricostruiti a posteriori sui dati consolidati del \textit{Piano di Progetto}, mentre le iniziative \texttt{AM-01}--\texttt{AM-03} riflettono esclusivamente le criticità e le migliorie effettivamente emerse in quella sede (\textit{Piano di Progetto}, Sprint~1, e decisione \texttt{VI\_2026-11-24\_D01}). Il primo periodo si chiude con il \textbf{100\% delle metriche misurate entro le soglie di accettabilità} (\texttt{MPC-MS} $= 100\%$ su $6/6$ metriche; nessuna metrica bloccante applicabile violata):
 \begin{itemize}
-    \item \textbf{Andamento economico e temporale}: il costo effettivo (\texteuro{}~742,50) è inferiore sia al pianificato sia al valore completato ($\text{CV}_1 = +\text{\texteuro{} }37{,}50$, $\text{CPI}_1 = 1{,}05$, $\text{EAC}_1 = \text{\texteuro{} }12.227{,}45 < \text{BAC}$), grazie al minore impiego orario dell'Amministratore ($-2$ ore). Sul fronte temporale si registra un lieve scostamento controllato ($\text{SV}_1 = -\text{\texteuro{} }25{,}00$, $\text{SPI}_1 = 0{,}97$, $\text{CI}_1 = 95{,}65\%$), dovuto al rinvio dell'attività di collegamento allo store Shopify;
+    \item \textbf{Andamento economico e temporale}: il costo effettivo (\texteuro{}~742,50) è inferiore sia al pianificato sia al valore completato ($\text{CV}_1 = +\text{\texteuro{} }37{,}50$, $\text{CPI}_1 = 1{,}05$, $\text{EAC}_1 = \text{\texteuro{} }12.227{,}45 < \text{BAC}$), principalmente grazie al minore impiego orario dell'Amministratore ($-2$ ore). Sul fronte temporale si registra un lieve scostamento controllato ($\text{SV}_1 = -\text{\texteuro{} }25{,}00$, $\text{SPI}_1 = 0{,}97$, $\text{CI}_1 = 95{,}65\%$), dovuto al rinvio dell'attività di collegamento allo store Shopify;
     \item \textbf{Gestione dei rischi}: i quattro rischi manifestatisi (\texttt{RT-01}, \texttt{RT-06}, \texttt{RO-02} e \texttt{RC-01}) erano tutti già censiti nel registro del \textit{Piano di Progetto} (\texttt{MPC-RI} $= 0$), confermando la buona copertura dell'analisi preventiva;
     \item \textbf{Leggibilità documentale}: la rilevazione automatica dell'Indice di Gulpease (\texttt{MPC-IG}) è impostata come \texttt{N/D} nello Sprint~1 in attesa della definizione e assegnazione dello script di calcolo nello Sprint~2.
 \end{itemize}
@@ -169,10 +169,10 @@ La retrospettiva dello Sprint~1 si è svolta il 24/11/2026, prima della stesura 
     \caption{Lista delle iniziative di miglioramento avviate dalle retrospettive.}
     \label{tab:todo_miglioramento}
     \endlastfoot
-    \texttt{AM-01} & Retrospettiva sprint~1 & \texttt{MPC-SPI} $= 0,97$ e \texttt{MPC-CI} $= 95,65\%$ per rinvio collegamento Shopify; concentrazione competenze tecniche (\texttt{RO-02}) e difficoltà su Vercel (\texttt{RT-01}). & Affiancamento di due Progettisti sul \textit{boilerplate} Shopify e sessione interna di condivisione sulla configurazione Vercel/GitHub. & Progettisti & 08/12/2026 & \texttt{MPC-SPI} $\ge 0,95$ e \texttt{MPC-CI} $= 100\%$ nello sprint~2 & Aperta \\
+    \texttt{AM-01} & Retrospettiva Sprint~1 & \texttt{MPC-SPI} $= 0{,}97$ e \texttt{MPC-CI} $= 95{,}65\%$ per rinvio collegamento Shopify; concentrazione competenze tecniche (\texttt{RO-02}) e difficoltà su Vercel (\texttt{RT-01}). & Affiancamento di due Progettisti sul \textit{boilerplate} Shopify e sessione interna di condivisione sulla configurazione Vercel/GitHub. & Progettisti & 08/12/2026 & \textit{Boilerplate} Shopify completato in affiancamento, sessione Vercel/GitHub svolta e \texttt{MPC-SPI} $> 0{,}97$ nello Sprint~2 & Aperta \\
     \hline
-    \texttt{AM-02} & Retrospettiva sprint~1 & Dubbi aperti sui requisiti (\texttt{RC-01}) e necessità di sincronizzazione frequente tra gli Analisti. & Introduzione di brevi riunioni settimanali dedicate agli Analisti e invio ordinato dei quesiti al proponente prima dell'incontro esterno. & Analisti & 08/12/2026 & Consolidamento sezione requisiti AdR e abilitazione \texttt{MPC-RSI} & Aperta \\
+    \texttt{AM-02} & Retrospettiva Sprint~1 & Dubbi aperti sui requisiti (\texttt{RC-01}) e necessità di sincronizzazione frequente tra gli Analisti. & Introduzione di brevi riunioni settimanali dedicate agli Analisti e invio ordinato dei quesiti al proponente prima dell'incontro esterno. & Analisti & 08/12/2026 & Consolidamento sezione requisiti AdR e abilitazione \texttt{MPC-RSI} & Aperta \\
     \hline
-    \texttt{AM-03} & Retrospettiva sprint~1 & Rischio di omissione delle policy RLS alla creazione delle prime tabelle su Supabase (\texttt{RT-06}). & Definizione contestuale delle policy RLS nello script di creazione di ciascuna tabella e verifica obbligatoria in \textit{Pull Request}. & Progettisti & 08/12/2026 & \texttt{MPD-RLS} $= 100\%$ su tutte le tabelle multi-tenant & Aperta \\
+    \texttt{AM-03} & Retrospettiva Sprint~1 & Rischio di omissione delle policy RLS alla creazione delle prime tabelle su Supabase (\texttt{RT-06}). & Definizione contestuale delle policy RLS nello script di creazione di ciascuna tabella e verifica obbligatoria in \textit{Pull Request}. & Progettisti & 08/12/2026 & \texttt{MPD-RLS} $= 100\%$ su tutte le tabelle multi-tenant & Aperta \\
     \hline
 \end{xltabular}}
