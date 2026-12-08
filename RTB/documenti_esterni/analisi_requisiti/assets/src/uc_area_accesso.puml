@@ -1,0 +1,18 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente non autenticato" as Guest
+actor "Utente autenticato" as AuthUser
+actor "Google" as Google <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC1 - Autenticazione" as UC1
+    usecase "UC2 - Disconnessione\ndal sistema (Logout)" as UC2
+}
+
+Guest -- UC1
+UC1 -- Google
+AuthUser -- UC2
+@enduml

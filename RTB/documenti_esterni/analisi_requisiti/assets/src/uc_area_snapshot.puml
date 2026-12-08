@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC22 - Consultazione\nelenco snapshot" as UC22
+    usecase "UC23 - Confronto\ntra snapshot" as UC23
+    usecase "UC24 - Confronto\ntra temi" as UC24
+    usecase "UC25 - Esportazione\ndella documentazione" as UC25
+    usecase "UC26 - Esportazione\ndel grafo" as UC26
+}
+
+AuthUser -- UC22
+AuthUser -- UC23
+AuthUser -- UC24
+AuthUser -- UC25
+AuthUser -- UC26
+@enduml
