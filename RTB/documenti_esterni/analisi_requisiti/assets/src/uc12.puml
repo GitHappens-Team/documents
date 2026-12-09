@@ -17,7 +17,7 @@ rectangle "Sonar" {
       quando sono presenti famiglie di risorse non acquisite
     end note
 
-    usecase "UC21 - Consultazione elenco snapshot" as UC221
+    usecase "UC21 - Consultazione elenco snapshot" as UC21
     UC12 ..> UC21 : <<include>>
 
 }
