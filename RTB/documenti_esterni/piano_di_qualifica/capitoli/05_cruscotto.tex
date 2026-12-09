@@ -9,7 +9,7 @@ Il cruscotto di valutazione raccoglie le misurazioni periodiche delle metriche d
 \subsubsection{Rilevazioni Sprint 1 (10/11/2026 -- 24/11/2026)}
 I dati dello Sprint~1 sono ricavati dal consuntivo consolidato nel \textit{Piano di Progetto} (\texteuro{}~12.845,00 di \textbf{BAC}, 34 ore preventivate pari a $\text{PV}_1 = \text{\texteuro{} }805{,}00$, 31 ore effettivamente rendicontate pari a $\text{AC}_1 = \text{\texteuro{} }742{,}50$). Su 23 attività pianificate, 22 sono state portate a termine mentre una sola attività (collegamento allo store Shopify, preventivata per 1 ora da Progettista pari a \texteuro{}~25,00) è stata rimandata allo Sprint~2; il valore del lavoro effettivamente completato risulta pertanto $\text{EV}_1 = \text{PV}_1 - \text{\texteuro{} }25{,}00 = \text{\texteuro{} }780{,}00$.
 
-In coerenza con la Sezione~2.1.1, la Tabella~\ref{tab:cruscotto_s1_evm_base} riporta le grandezze EVM di base e di supporto (prive di soglie proprie), mentre la Tabella~\ref{tab:cruscotto_s1_processo} riporta le metriche di processo soggette a valutazione. Poiché la stesura del \textit{Piano di Qualifica} è stata avviata nello Sprint~2 (\texttt{VI\_2026-11-24\_D05}), le metriche ricavabili dai dati storici del \textit{Piano di Progetto} e dei verbali sono state consuntivate a posteriori sullo Sprint~1. Risultano invece non ancora disponibili (\texttt{N/D}) le metriche di sviluppo (\texttt{MPC-RSI}) e di verifica sul codice (\texttt{MPC-TS}, \texttt{MPC-SC}, \texttt{MPC-BC}), poiché la sezione dei requisiti e la suite di test automatizzati sono in costruzione dallo Sprint~2, così come l'Indice di Gulpease (\texttt{MPC-IG}), per il quale lo script di calcolo automatico sul testo narrativo (Sezione~2.2.1) verrà definito nello Sprint~2 ed eventualmente eseguito a ritroso sui sorgenti di chiusura dello Sprint~1.
+In coerenza con la Sezione~2.1.1, la Tabella~\ref{tab:cruscotto_s1_evm_base} riporta le grandezze EVM di base e di supporto (prive di soglie proprie), mentre la Tabella~\ref{tab:cruscotto_s1_processo} riporta le metriche di processo soggette a valutazione. Poiché la stesura del \textit{Piano di Qualifica} è stata avviata nello Sprint~2 (\texttt{VI\_2026-11-24\_D05}), le metriche ricavabili dai dati storici del \textit{Piano di Progetto} e dei verbali sono state consuntivate a posteriori sullo Sprint~1. Risultano invece non ancora disponibili (\texttt{N/D}) le metriche di sviluppo (\texttt{MPC-RSI}) e di verifica sul codice (\texttt{MPC-TS}, \texttt{MPC-SC}, \texttt{MPC-BC}), poiché la sezione dei requisiti e la suite di test automatizzati sono in costruzione dallo Sprint~2. L'Indice di Gulpease (\texttt{MPC-IG}) è stato invece rilevato a posteriori con lo script di calcolo automatico (Sezione~2.2.1), eseguito sui sorgenti di chiusura dello Sprint~1 (ultimo commit del ramo \texttt{main} al 24/11/2026, \texttt{0b4ecb7}), che comprendono \textit{Analisi dei Requisiti}, \textit{Piano di Progetto} e \textit{Norme di Progetto}.
 
 \begin{table}[H]
 \centering
@@ -53,7 +53,7 @@ In coerenza con la Sezione~2.1.1, la Tabella~\ref{tab:cruscotto_s1_evm_base} rip
     \hline
     \texttt{MPC-EAC} & Estimate at Completion ($\text{BAC}/\text{CPI}$) & \texteuro{}~12.227,45 & $\le \text{\texteuro{} }13.487{,}25$ / $\le \text{\texteuro{} }12.845{,}00$ & Ottimale \\
     \hline
-    \texttt{MPC-IG} & Indice di Gulpease & \texttt{N/D} & $\ge 40$ / $\ge 60$ & \texttt{N/D} \\
+    \texttt{MPC-IG} & Indice di Gulpease (aggregato RTB) & 42,8 & $\ge 40$ / $\ge 60$ & Accettabile \\
     \hline
     \texttt{MPC-EO} & Errori ortografici (documenti verificati) & 0 & $0$ / $0$ & Ottimale \\
     \hline
@@ -61,7 +61,7 @@ In coerenza con la Sezione~2.1.1, la Tabella~\ref{tab:cruscotto_s1_evm_base} rip
     \hline
     \texttt{MPC-RI} & Rischi imprevisti & 0 & $\le 2$ / $0$ & Ottimale \\
     \hline
-    \texttt{MPC-MS} & Percentuale di metriche soddisfatte ($6/6$) & 100\% & $\ge 80\%$ e bloccanti / $100\%$ & Ottimale \\
+    \texttt{MPC-MS} & Percentuale di metriche soddisfatte ($7/7$) & 100\% & $\ge 80\%$ e bloccanti / $100\%$ & Ottimale \\
     \hline
 \end{tabularx}}
 \caption{Rilevazione delle metriche di qualità di processo con soglia -- Sprint~1.}
@@ -143,11 +143,11 @@ Si registra tuttavia come primo riscontro oggettivo che i controlli statici già
 Durante la retrospettiva di fine sprint ogni metrica che non raggiunge il valore accettabile, e ogni problema di processo emerso, genera un'iniziativa di miglioramento. Le iniziative sono raccolte nella lista seguente, con responsabile, scadenza e obiettivo misurabile, e vengono chiuse solo quando l'obiettivo è verificato nel cruscotto dello sprint successivo.
 
 \subsubsection{Analisi dello Sprint 1 (10/11/2026 -- 24/11/2026)}
-La retrospettiva dello Sprint~1 si è svolta il 24/11/2026, prima della stesura formale del \textit{Piano di Qualifica} (\texttt{VI\_2026-11-24\_D05}); gli indicatori dello Sprint~1 sono stati quindi ricostruiti a posteriori sui dati consolidati del \textit{Piano di Progetto}, mentre le iniziative \texttt{AM-01}--\texttt{AM-03} riflettono esclusivamente le criticità e le migliorie effettivamente emerse in quella sede (\textit{Piano di Progetto}, Sprint~1, e decisione \texttt{VI\_2026-11-24\_D01}). Il primo periodo si chiude con il \textbf{100\% delle metriche misurate entro le soglie di accettabilità} (\texttt{MPC-MS} $= 100\%$ su $6/6$ metriche; nessuna metrica bloccante applicabile violata):
+La retrospettiva dello Sprint~1 si è svolta il 24/11/2026, prima della stesura formale del \textit{Piano di Qualifica} (\texttt{VI\_2026-11-24\_D05}); gli indicatori dello Sprint~1 sono stati quindi ricostruiti a posteriori sui dati consolidati del \textit{Piano di Progetto}, mentre le iniziative \texttt{AM-01}--\texttt{AM-03} riflettono esclusivamente le criticità e le migliorie effettivamente emerse in quella sede (\textit{Piano di Progetto}, Sprint~1, e decisione \texttt{VI\_2026-11-24\_D01}). Il primo periodo si chiude con il \textbf{100\% delle metriche misurate entro le soglie di accettabilità} (\texttt{MPC-MS} $= 100\%$ su $7/7$ metriche; nessuna metrica bloccante applicabile violata):
 \begin{itemize}
     \item \textbf{Andamento economico e temporale}: il costo effettivo (\texteuro{}~742,50) è inferiore sia al pianificato sia al valore completato ($\text{CV}_1 = +\text{\texteuro{} }37{,}50$, $\text{CPI}_1 = 1{,}05$, $\text{EAC}_1 = \text{\texteuro{} }12.227{,}45 < \text{BAC}$), principalmente grazie al minore impiego orario dell'Amministratore ($-2$ ore). Sul fronte temporale si registra un lieve scostamento controllato ($\text{SV}_1 = -\text{\texteuro{} }25{,}00$, $\text{SPI}_1 = 0{,}97$, $\text{CI}_1 = 95{,}65\%$), dovuto al rinvio dell'attività di collegamento allo store Shopify;
     \item \textbf{Gestione dei rischi}: i quattro rischi manifestatisi (\texttt{RT-01}, \texttt{RT-06}, \texttt{RO-02} e \texttt{RC-01}) erano tutti già censiti nel registro del \textit{Piano di Progetto} (\texttt{MPC-RI} $= 0$), confermando la buona copertura dell'analisi preventiva;
-    \item \textbf{Leggibilità documentale}: la rilevazione automatica dell'Indice di Gulpease (\texttt{MPC-IG}) è impostata come \texttt{N/D} nello Sprint~1 in attesa della definizione e assegnazione dello script di calcolo nello Sprint~2.
+    \item \textbf{Leggibilità documentale}: l'Indice di Gulpease aggregato (\texttt{MPC-IG}), rilevato a posteriori sui sorgenti di chiusura dello Sprint~1, vale $42{,}8$: il valore è accettabile ma lontano dalla soglia ottimale ($60$). I tre documenti misurati hanno valori omogenei (\textit{Norme di Progetto} $42{,}5$, \textit{Analisi dei Requisiti} $42{,}9$, \textit{Piano di Progetto} $43{,}2$). Il risultato dipende soprattutto dalla lunghezza delle frasi, in media $22{,}6$ parole, mentre la lunghezza media delle parole ($5{,}95$ lettere) è legata al lessico tecnico e difficilmente riducibile.
 \end{itemize}
 
 \newpage
