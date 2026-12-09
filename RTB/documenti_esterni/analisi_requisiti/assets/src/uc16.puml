@@ -11,10 +11,6 @@ rectangle "Sonar" {
     usecase "UC16.1 - Entità foglia" as UC16_1
 
     usecase "UC16.2 - Stima su snapshot con copertura parziale" as UC16_2
-
-    usecase "UC13 - Visualizzazione dettaglio entità" as UC13
-
-    UC16 ..> UC13 : <<extend>>
     
     UC16_1 ..> UC16 : <<extend>>
     note on link

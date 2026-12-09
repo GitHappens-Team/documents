@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -8,11 +8,7 @@ actor "Utente autenticato" as AuthUser
 rectangle "Sonar" {
 
     usecase "UC9 - Configurazione scansione pianificata" as UC9
-
-    usecase "UC8 - Esecuzione\nscansione pianificata" as UC8
-
-    UC9 ..> UC8 : <<include>>
-
+    
 }
 
 AuthUser -- UC9

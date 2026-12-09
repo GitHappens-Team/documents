@@ -11,6 +11,10 @@ rectangle "Sonar" {
     usecase "UC7.1 - Esecuzione\ndella scansione" as UC7_1
 
     UC8 ..> UC7_1 : <<include>>
+
+    usecase "UC9 - Configurazione scansione pianificata" as UC9
+
+    UC8 ..> UC9 : <<include>>
 }
 
 Scheduler -- UC8

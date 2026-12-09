@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -18,12 +18,13 @@ rectangle "Sonar" {
 
     UC22_1 ..> UC22 : <<extend>>
     note on link
-      quando non ci sono snapshot disponibili
+      nessun snapshot disponibile
     end note
 
     UC22_2 ..> UC22 : <<extend>>
     note on link
-      quando uno dei due snapshot non ha copertura completa
+      presenza di snapshot 
+      con copertura incompleta
     end note
 
 }

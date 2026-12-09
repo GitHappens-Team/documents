@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -21,7 +21,8 @@ rectangle "Sonar" {
 
     UC14_2 ..> UC14 : <<extend>>
     note on link
-      quando il sistema non ha più token disponibili per generare la descrizione
+      quando il sistema non ha 
+      più token disponibili per generare la descrizione
     end note
 
     usecase "UC13 - Visualizzazione dettaglio entità" as UC13

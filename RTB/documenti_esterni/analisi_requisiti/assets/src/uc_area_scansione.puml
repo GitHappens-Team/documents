@@ -13,14 +13,12 @@ rectangle "Sonar" {
     usecase "UC9 - Configurazione\nscansione pianificata" as UC9
     usecase "UC10 - Monitoraggio\ndella scansione" as UC10
     usecase "UC11 - Consultazione\nnotifiche" as UC11
-    usecase "UC12 - Importazione dei\nflussi di automazione" as UC12
 }
 
 AuthUser -- UC7
 AuthUser -- UC10
 AuthUser -- UC9
 AuthUser -- UC11
-AuthUser -- UC12
 Scheduler -- UC8
 UC7 -- Shopify
 UC8 -- Shopify

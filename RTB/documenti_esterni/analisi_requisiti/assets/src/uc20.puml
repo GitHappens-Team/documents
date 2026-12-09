@@ -14,5 +14,5 @@ rectangle "Sonar" {
 
 }
 
-AuthUser -- UC19
+AuthUser -- UC20
 @enduml

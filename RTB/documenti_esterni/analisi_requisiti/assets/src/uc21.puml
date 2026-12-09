@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -18,7 +18,7 @@ rectangle "Sonar" {
 
     UC7 ..> UC21 : <<extend>>
     note on link
-      quando non ci sono snapshot disponibili
+      nessun snapshot disponibile
     end note
 
 }

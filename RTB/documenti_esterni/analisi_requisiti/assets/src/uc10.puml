@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -15,13 +15,19 @@ rectangle "Sonar" {
 
     UC10_1 ..> UC10 : <<extend>>
     note on link   
-      quando fallisce di estrarre risorse, senza interrompere la scansione
+      quando fallisce di estrarre risorse,
+      senza interrompere la scansione
     end note
 
     UC7 ..> UC10 : <<extend>>
     note on link
-      quando fallisce una scansione, il sistema consente di avviare una nuova scansione
+      quando fallisce una scansione,
+      il sistema consente di avviare una nuova scansione
     end note
+
+    usecase "UC7.1 - Esecuzione\ndella scansione" as UC7_1
+
+    UC10 ..> UC7_1 : <<include>>
 }
 
 AuthUser -- UC10
