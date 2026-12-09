@@ -6,9 +6,9 @@ skinparam shadowing false
 actor "Utente autenticato" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC18 - Consultazione segnalazioni" as UC18
+    usecase "UC17 - Consultazione segnalazioni" as UC17
 
 }
 
-AuthUser -- UC18
+AuthUser -- UC17
 @enduml
