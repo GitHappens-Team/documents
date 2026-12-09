@@ -6,34 +6,34 @@ skinparam shadowing false
 actor "Utente autenticato" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC14 - Visualizzazione dettaglio entità" as UC14
+    usecase "UC13 - Visualizzazione dettaglio entità" as UC13
 
-    usecase "UC14.1 - Snapshot con copertura parziale" as UC14_1
+    usecase "UC13.1 - Snapshot con copertura parziale" as UC13_1
 
-    UC14_1 ..> UC14 : <<extend>>
+    UC13_1 ..> UC13 : <<extend>>
     note on link
       quando lo snapshot non ha copertura completa
     end note
 
     usecase "UC13 - Consulta catalogo entità" as UC13
 
-    usecase "UC19 - Visualizzazione dettaglio segnalazione" as UC19
+    usecase "UC18 - Visualizzazione dettaglio segnalazione" as UC18
 
-    usecase "UC20 - Visualizzazione grafo dipendenze" as UC20
+    usecase "UC19 - Visualizzazione grafo dipendenze" as UC19
 
-    UC14 ..> UC13 : <<include>>
+    UC13 ..> UC13 : <<include>>
 
-    UC14 ..> UC19 : <<extend>>
+    UC13 ..> UC18 : <<extend>>
     note on link
       se l'entità viene aperta dalla segnalazione 
     end note
 
-    UC14 ..> UC20 : <<extend>>
+    UC13 ..> UC19 : <<extend>>
     note on link
       se l'entità viene aperta dal grafo delle dipendenze 
     end note
 
 }
 
-AuthUser -- UC14
+AuthUser -- UC13
 @enduml
