@@ -38,7 +38,7 @@ Ciascun documento formale si articola nelle seguenti parti:
 Al fine di fornire fin da subito un quadro chiaro e inquadrare correttamente il contesto, ogni documento formale di progetto (ad eccezione dei verbali di riunione, che adottano una struttura propria) deve obbligatoriamente aprirsi con una sezione denominata \textbf{Introduzione}, strutturata nei seguenti paragrafi:
 \begin{itemize}
     \item \textbf{Finalità del documento}: chiarimento degli obiettivi primari del testo, identificazione dei destinatari (membri del gruppo, committente Halue S.r.l. SB, docenti di riferimento) e perimetro di applicazione;
-    \item \textbf{Glossario}: specifica della convenzione adottata per eliminare ogni potenziale ambiguità terminologica. Ogni termine tecnico, acronimo o vocabolo specialistico viene evidenziato con una lettera \textit{G} maiuscola a pedice mediante apposita macro. Tale notazione attesta che la definizione formale e condivisa del termine è consultabile all'interno del documento \textit{Glossario};
+    \item \textbf{Glossario}: specifica della convenzione adottata per eliminare ogni potenziale ambiguità terminologica. Ogni termine tecnico, acronimo o vocabolo specialistico censito nel \textit{Glossario} viene evidenziato con una lettera G maiuscola a pedice e collegato ipertestualmente alla relativa definizione tramite la pipeline di automazione descritta nella sottosezione dedicata;
     \item \textbf{Riferimenti}: raccolta ordinata delle fonti utilizzate nella stesura, suddivisa in:
     \begin{itemize}
         \item \textbf{Riferimenti normativi}: elenco puntuale dei vincoli e delle fonti a cui il documento deve rigidamente conformarsi (tra cui lo standard ISO/IEC 12207:1995, il Capitolato d'appalto C8 e le presenti \textit{Norme di Progetto});
@@ -70,13 +70,13 @@ I verbali delle riunioni adottano una struttura mirata a privilegiare la sintesi
 \end{itemize}
 
 \noindent Tale meccanismo garantisce la \textbf{tracciabilità operativa}: ogni delibera presa durante una riunione trova un corrispettivo operativo nei ticket di Jira, assicurando che gli impegni concordati dal gruppo vengano formalmente presi in carico, monitorati e portati a compimento entro le scadenze stabilite.
-\subsection{Utilizzo dello strumento Granola}
+\paragraph{Utilizzo dello strumento Granola}~\\[0.15cm]
 Per la generazione e la strutturazione preliminare dei verbali di riunione (sia interni che esterni con il proponente Halue S.r.l. SB), il team adotta lo strumento di supporto \textbf{Granola}. Tale applicativo consente di trascrivere e sintetizzare i contenuti degli incontri, agevolando la successiva stesura formale e la compilazione dei punti dell'ordine del giorno e delle tabelle delle decisioni, garantendo la totale coerenza con i dati registrati.
 
-\subsubsection{Convenzioni di nomenclatura}
+\subsubsection{Convenzioni di nomenclatura e struttura della repository}
 Al fine di garantire uniformità, tracciabilità e una corretta automazione dei flussi di lavoro all'interno delle repository del gruppo \textbf{Git Happens}, vengono applicate rigorose convenzioni di nomenclatura per la gestione dei branch e dei file di documentazione. 
 
-\subsubsection{Nominazione dei branch di lavoro (Git)}
+\paragraph{Nominazione dei branch di lavoro (Git)}~\\[0.15cm]
 Il gruppo adotta il modello di sviluppo \emph{GitHub flow}. Per qualsiasi attività o contribuzione all'interno delle repository, il nome del branch deve essere generato seguendo una struttura standard legata al sistema di tracciamento dei ticket. \\
 La convenzione di naming ufficiale è la seguente:
 \begin{center}
@@ -92,14 +92,15 @@ dove:
 \\
 L'utilizzo dell'estensione ufficiale di Atlassian per VS Code consente di automatizzare la creazione del branch e la corretta applicazione di questa convenzione direttamente dall'interfaccia di sviluppo.
 
-\subsection{Struttura della repository e convenzione delle cartelle}
+\paragraph{Struttura della repository e convenzione delle cartelle}~\\[0.15cm]
 La repository ufficiale della documentazione (\url{https://github.com/GitHappens-Team/documents}) adotta una struttura a directory rigidamente normata per separare i materiali di candidatura, i verbali, le norme di gruppo e i manufatti relativi alle milestone di progetto:
 \begin{itemize}
     \item \texttt{candidatura/}: raccoglie la documentazione prodotta nella fase iniziale di valutazione e presentazione dei capitolati;
     \item \texttt{verbali/}: suddivisa nelle sottocartelle \texttt{esterni} e \texttt{interni}, archivia i verbali ufficiali delle riunioni denominati secondo il formato standard \texttt{AAAA-MM-DD.tex};
     \item \texttt{RTB/}: cartella dedicata ai documenti formali della fase di \emph{Requirements and Technology Baseline} (Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario) sottoposti a verifica e valutazione per le milestone. I relativi contenuti evolvono e vengono integrati all'interno di branch di sviluppo dedicati prima del merge sul ramo principale.
 \end{itemize}
-\subsubsection{Nominazione dei file e struttura della documentazione}
+
+\paragraph{Nominazione dei file e struttura della documentazione}~\\[0.15cm]
 La stesura e la pubblicazione della documentazione seguono uno standard organizzativo basato su cartelle dedicate all'interno della repository di progetto (ad esempio, la suddivisione temporale o tipologica per i verbali in \texttt{verbali/esterni/yyyy-mm-dd} o \texttt{verbali/interni/yyyy-mm-dd}). \\
 \\
 Per quanto riguarda i file sorgente e gli asset correlati, valgono le seguenti regole:
@@ -138,15 +139,71 @@ Il ciclo di vita di un documento o di un'attività all'interno del gruppo segue 
     \item \textbf{Redazione e Commit}: si procede allo sviluppo o alla stesura del documento (strutturando i file in LaTeX tramite il file radice \texttt{main.tex} e inserendo i capitoli nella cartella dedicata), applicando la regola dei commit semantici.
     \item \textbf{Revisione e Pull Request}: completata la stesura, il ticket viene spostato in \emph{In revisione} su Jira, e viene aperta una \emph{Pull Request} (PR) su GitHub richiedendo la revisione dei verificatori assegnati.
     \item \textbf{Verifica e Build automatica}: i revisori esaminano la PR. Un flusso di Continuous Integration basato su GitHub Actions si attiva automaticamente per verificare la correttezza della build LaTeX.
-    \item \textbf{Merge e Pubblicazione}: a seguito dell'approvazione formale e del superamento dei controlli automatici, viene effettuato il merge della PR nel ramo principale (spostando il ticket Jira in \emph{Completato}). Un ulteriore workflow di automazione provvede alla pubblicazione finale del documento all'interno del sito web di documentazione del gruppo.
+    \item \textbf{Merge e Pubblicazione}: a seguito dell'approvazione formale e del superamento dei controlli automatici, viene effettuato il merge della PR nel ramo principale (spostando il ticket Jira in \emph{Completato}). Il job \texttt{publish} del workflow \texttt{Build documenti} provvede quindi alla pubblicazione finale del documento all'interno del sito web di documentazione del gruppo.
 \end{enumerate}
 
-\subsection{Verifica}
-Il processo di verifica garantisce che i prodotti sviluppati (documentazione e codice) siano conformi agli standard di qualità stabiliti. \\
-Esso si avvale di:
+\subsubsection{Automazione del Glossario}
+Per garantire la coerenza terminologica tra tutti i documenti, con l'obiettivo di eliminare possibili errori umani e alleggerire e automatizzare quanto più possibile il carico dei redattori, il repository \texttt{documents} integra una pipeline di automazione dedicata al \textit{Glossario}, composta dalla marcatura automatica in fase di compilazione e dal rilevamento automatico dei termini mancanti.
+
+\paragraph{Definizione delle voci e marcatura automatica}~\\[0.15cm]
+Ogni voce del \textit{Glossario} è definita mediante la macro \texttt{\textbackslash glossentry\{Titolo\}\{alias1, alias2, ...\}}, dichiarata nella classe \texttt{gh.cls}. Prima della compilazione \LaTeX{}, lo script \texttt{.github/\allowbreak scripts/\allowbreak glossary.py} viene eseguito automaticamente nel workflow di Continuous Integration \texttt{Build documenti} e in locale tramite \texttt{.latex/build.sh}, su una copia temporanea dei sorgenti, lasciando sempre invariati i file \texttt{.tex} versionati nel repository:
 \begin{itemize}
-    \item \textbf{Analisi statica}: controllo formale e strutturale eseguito mediante linters, type-check e l'ausilio di flussi automatici in CI per prevenire errori sintattici o violazioni delle norme di codifica.
-    \item \textbf{Analisi dinamica e Testing}: esecuzione di test automatici per validare il comportamento effettivo del software.
+    \item nel \textit{Glossario}, lo script genera un identificativo normalizzato (\texttt{id}) per ciascuna voce, compilando \texttt{\textbackslash glossentry[id]\{...\}} per creare il corrispondente ancoraggio ipertestuale nel PDF;
+    \item in tutti gli altri documenti, lo script analizza i file \texttt{.tex} nell'ordine di inclusione a partire dalla prima \texttt{\textbackslash section} (escludendo frontespizio, registro delle modifiche, titoli, URL, blocchi di codice e commenti) e sostituisce automaticamente la prima occorrenza per sezione (\texttt{--scope section}) di ogni termine o alias censito con \texttt{\textbackslash term[id]\{testo\}};
+    \item nel PDF compilato, la macro \texttt{\textbackslash term[id]\{testo\}} applica la lettera G grigia a pedice e collega il termine direttamente alla voce corrispondente del \texttt{glossario.pdf} pubblicato sul sito del gruppo, mantenendo il colore nero del testo per non comprometterne la leggibilità;
+    \item per gestire casi particolari, il redattore può escludere una singola occorrenza mediante la macro \texttt{\textbackslash noterm}; eventuali \texttt{\textbackslash term} inseriti manualmente vengono completati con il relativo collegamento se la voce esiste nel \textit{Glossario}, altrimenti generano un avviso in CI.
+\end{itemize}
+
+\paragraph{Suggerimento dei termini mancanti}~\\[0.15cm]
+Il controllo sulla copertura terminologica è affidato allo script \texttt{.github/\allowbreak scripts/\allowbreak glossary\_\allowbreak suggestions.py}, eseguito tramite due workflow GitHub Actions:
+\begin{itemize}
+    \item \textbf{Glossary PR}: si attiva all'apertura e a ogni aggiornamento di una Pull Request che modifica file \texttt{.tex}. Esamina le sole righe aggiunte combinando regole fisse (acronimi o nomi con maiuscole interne non censiti e \texttt{\textbackslash term\{\}} privi di voce) con l'analisi tramite modello linguistico (Gemini) per individuare termini tecnici, inglesismi o possibili alias di voci esistenti. L'esito viene pubblicato come commento sulla PR con il riferimento a file e riga di ogni candidato, minimizzando come obsoleti i commenti dei push precedenti;
+    \item \textbf{Glossary full check}: workflow avviabile manualmente che controlla l'intera documentazione del repository e riporta nel riepilogo del job i termini mancanti per documento, i \texttt{\textbackslash term\{\}} senza voce, le voci del \textit{Glossario} mai utilizzate e gli eventuali alias in conflitto tra più voci.
+\end{itemize}
+\noindent I termini che non devono essere proposti dal sistema (quali sigle societarie, chiavi Jira o intestazioni di tabella) sono registrati, uno per riga, nel file \texttt{RTB/\allowbreak documenti\_interni/\allowbreak glossario/\allowbreak gl-ignore.txt}. Spetta all'Amministratore (o al Responsabile negli sprint in cui tale ruolo non sia assegnato) valutare le segnalazioni prodotte, integrando nel \textit{Glossario} le voci o gli alias effettivamente mancanti e aggiungendo in \texttt{gl-ignore.txt} i falsi positivi ricorrenti.
+
+\subsubsection{Procedura di approvazione}
+L'approvazione è l'atto formale con cui il \textbf{Responsabile di Progetto} autorizza il rilascio di un documento, sancendo il raggiungimento di una \textbf{baseline}. Nel corso del progetto possono esistere molteplici milestone, corrispondenti alle chiusure di sprint, alle revisioni di avanzamento quali RTB e PB, oppure al rilascio ufficiale dei verbali. Ciascuna di esse può essere concretizzata da una baseline, ovvero una versione approvata del prodotto di lavoro.  \\
+\\
+L'approvazione va tenuta nettamente distinta sia dalla \textbf{verifica} sia dalla \textbf{validazione}: la verifica accerta la correttezza tecnica, formale e stilistica dell'artefatto ed è condotta da un Verificatore indipendente dagli autori con consolidamento della cifra \textit{Y}; la validazione accerta che il prodotto finale soddisfi le attese del committente e del proponente; l'approvazione, invece, è un atto gestionale di competenza esclusiva del Responsabile, successivo all'esito positivo della verifica, che porta la versione del documento a \texttt{X.0.0}.
+
+\paragraph{Iter operativo di approvazione}~\\[0.15cm]
+La procedura di approvazione di un documento nel repository \texttt{documents} si articola nei seguenti passi:
+\begin{enumerate}
+    \item \textbf{Superamento della verifica e della CI}: il documento deve aver superato la compilazione automatica del workflow GitHub Actions \texttt{Build documenti}, aver valutato le eventuali segnalazioni informative prodotte da \texttt{Glossary PR} e aver ottenuto l'esito positivo sulla Pull Request da parte del Verificatore designato;
+    \item \textbf{Controllo finale del Responsabile}: il Responsabile accerta la completezza del documento, la coerenza rispetto agli obiettivi del periodo o della milestone e l'allineamento tra frontespizio, registro delle modifiche e \texttt{metadata.json};
+    \item \textbf{Formalizzazione della versione di rilascio}: il Responsabile incrementa la cifra maggiore portando la versione a \texttt{X.0.0} in \texttt{\textbackslash versione\{\}} (ove previsto) e in \texttt{metadata.json} (aggiornando anche \texttt{atTimestamp} e, per i documenti diversi dai verbali, \texttt{\textbackslash datadoc\{\}}), riporta il proprio nominativo nel campo \texttt{\textbackslash responsabile\{N. Cognome\}} di \texttt{main.tex} e aggiunge nel \textit{Registro delle modifiche} la riga di approvazione con versione \texttt{X.0.0}, data, proprio nominativo, trattino nella colonna del verificatore e dettaglio dell'approvazione;
+    \item \textbf{Integrazione e pubblicazione}: il Responsabile esegue o autorizza il merge della Pull Request sul ramo \texttt{main}. Il workflow \texttt{Build documenti} compila il PDF finale, aggiorna tramite \texttt{metadata.py} i metadati derivati dalla Pull Request (data di creazione, revisori e riferimento alla PR) e pubblica il documento sul sito web del gruppo;
+    \item \textbf{Controfirma esterna per i Verbali Esterni}: a seguito dell'approvazione interna, il Responsabile trasmette il PDF del verbale al referente dell'azienda proponente \textit{Halue S.r.l. SB} per la firma; ricevuta la copia controfirmata, il PDF firmato (denominato \texttt{VE\_AAAAMMGG.pdf}) sostituisce i sorgenti \texttt{.tex} nella cartella \texttt{verbali/esterni/AAAA-MM-GG/} -- lasciando il solo PDF firmato e \texttt{metadata.json}, così che \texttt{Build documenti} pubblichi direttamente la copia firmata -- e viene integrato su \texttt{main}.
+\end{enumerate}
+\noindent Una volta consolidata una baseline \texttt{X.0.0}, qualsiasi modifica successiva non può avvenire direttamente su \texttt{main}, ma richiede l'apertura di un nuovo ticket su Jira, la creazione di un branch dedicato \texttt{KEY-NUMBER-DESC} e la riapertura del ciclo incrementale a partire dalla cifra minore -- ad esempio \texttt{X.0.1} in redazione, \texttt{X.1.0} a seguito di verifica positiva -- fino alla successiva approvazione formale.
+
+\subsection{Verifica}
+Il processo di verifica accerta che i prodotti intermedi realizzati dal gruppo, sia documentazione sia codice sorgente, siano coerenti, completi e privi di difetti rispetto alle specifiche e alle norme di qualità stabilite. \\
+Esso si avvale di due forme complementari:
+\begin{itemize}
+    \item \textbf{Analisi statica}: esamina documentazione e codice sorgente senza richiederne l'esecuzione, risultando applicabile fin dalle prime fasi del progetto mediante metodi di lettura umana e controlli automatici in CI;
+    \item \textbf{Analisi dinamica}: richiede l'esecuzione del software tramite prove automatizzate (\textit{testing}) per verificare il comportamento effettivo delle componenti sviluppate.
+\end{itemize}
+
+\subsubsection{Analisi statica}
+Per la revisione umana, il gruppo adotta due tecniche di lettura complementari fondate sul principio di \textbf{indipendenza del Verificatore}: chi esegue la verifica è sempre distinto dall'autore e non modifica direttamente l'oggetto in esame, limitandosi a segnalare i difetti, la cui correzione compete esclusivamente agli autori. Ogni passo lascia traccia documentata sulla Pull Request di GitHub e, per i documenti, si riflette nel Registro delle modifiche.
+\begin{itemize}
+    \item \textbf{Walkthrough}: lettura critica ad ampio spettro condotta senza assunzioni a priori sull'ubicazione dei difetti, utile soprattutto per esaminare scelte architetturali, codice complesso o nuovi impianti documentali. Si articola in quattro passi: pianificazione concordata tra autori e verificatori, lettura autonoma svolta dai soli verificatori, discussione congiunta tra autori e verificatori sulle anomalie riscontrate e correzione dei difetti affidata ai soli autori;
+    \item \textbf{Inspection}: lettura mirata guidata da una lista di controllo costruita sui difetti più ricorrenti a partire dai criteri della \textit{Definition of Done} e dai controlli elencati nella sottosezione successiva. Prevede pianificazione, aggiornamento progressivo della checklist, lettura con segnalazione tracciata dei difetti e successiva correzione da parte degli autori.
+\end{itemize}
+
+\noindent Alla revisione umana si affiancano i controlli automatici eseguiti in Continuous Integration tramite GitHub Actions:
+\begin{itemize}
+    \item nel repository \texttt{documents}, il workflow \texttt{Build documenti} verifica ad ogni push e Pull Request la compilazione \LaTeX{} di tutti i sorgenti tramite \texttt{latexmk} con blocco in caso di errore, mentre il workflow \texttt{Glossary PR} segnala sulle Pull Request che modificano file \texttt{.tex} eventuali termini mancanti;
+    \item nel repository \texttt{PoC}, il workflow \texttt{CI} esegue ad ogni push e Pull Request nel job \texttt{Verify} l'installazione deterministica delle dipendenze con \texttt{pnpm install {-}{-}frozen-lockfile}, il controllo di stile e regole di codifica con \texttt{pnpm lint}, il controllo statico dei tipi con \texttt{pnpm typecheck} e la verifica di compilazione con \texttt{pnpm build}.
+\end{itemize}
+
+\subsubsection{Procedure di verifica per documenti e codice}
+Sul piano operativo, il gruppo differenzia le modalità di verifica in base alla natura dell'artefatto esaminato:
+\begin{itemize}
+    \item \textbf{Verifica sui documenti}: viene svolta in modalità puntuale e asincrona dal Verificatore sulla Pull Request applicando la tecnica di \textit{Inspection}. Il Verificatore controlla il rispetto del template \texttt{gh.cls}, la correttezza ortografica e grammaticale, la coerenza dei contenuti, l'allineamento di frontespizio, registro delle modifiche e \texttt{metadata.json}, nonché l'esito delle segnalazioni di \texttt{Glossary PR}. Eventuali difetti vengono annotati come commenti sulla Pull Request e corretti dal Redattore tramite nuovi commit fino al conseguimento dell'esito positivo; in caso di modifiche rilevanti o nuovi impianti documentali, i contenuti vengono inoltre discussi durante le riunioni di gruppo con una breve revisione congiunta;
+    \item \textbf{Verifica sul codice}: viene condotta in modalità collaborativa tra il Verificatore e il Programmatore o Progettista, abbinando i controlli automatici della pipeline \texttt{CI} a momenti di \textit{Walkthrough} congiunto. Il confronto diretto permette di verificare la logica implementativa, l'aderenza ai requisiti e alle scelte architetturali e la chiarezza dei test, fermo restando che eventuali correzioni vengono sempre implementate dagli autori sul proprio branch e sottoposte a nuova verifica prima del merge.
 \end{itemize}
 
 \subsubsection{Testing}
@@ -158,7 +215,7 @@ L'obiettivo del testing è assicurare il corretto funzionamento delle componenti
 \end{itemize}
 
 \subsubsection{Strumenti a supporto}
-Il team adotta framework dedicati (come \textbf{Vitest} per i test di unità e integration, e \textbf{Playwright} per i test E2E), integrati all'interno della pipeline di Continuous Integration su GitHub Actions per l'esecuzione automatica ad ogni Pull Request.
+Il team adotta framework dedicati (come \textbf{Vitest} per i test di unità e integration, e \textbf{Playwright} per i test E2E), la cui integrazione nella pipeline di Continuous Integration su GitHub Actions viene introdotta progressivamente a supporto dell'esecuzione automatica dei test sulle Pull Request.
 \subsection{Validazione}
 La validazione consiste nella dimostrazione oggettiva che il prodotto finale risponda alle esigenze reali del committente e dell'azienda proponente Halue S.r.l. SB. \\
 Tale processo si realizza attraverso sessioni di riscontro periodico (come i SAL bisettimanali) e l'esecuzione di test di accettazione mirati a verificare il soddisfacimento dei requisiti funzionali e di qualità definiti nel Piano di Qualifica.
