@@ -8,20 +8,19 @@ actor "Utente autenticato" as AuthUser
 actor "Database" as db <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC13 - Consultazione catalogo entità" as UC13
+    usecase "UC12 - Consultazione catalogo entità" as UC12
 
-    usecase "UC13.1 - Snapshot con copertura parziale" as UC13_1
+    usecase "UC12.1 - Snapshot con copertura parziale" as UC12_1
 
-    UC13_1 ..> UC13 : <<extend>>
+    UC12_1 ..> UC12 : <<extend>>
     note on link
       quando sono presenti famiglie di risorse non acquisite
     end note
 
-    usecase "UC22 - Consultazione elenco snapshot" as UC22
-
-    UC13 ..> UC22 : <<include>>
+    usecase "UC21 - Consultazione elenco snapshot" as UC221
+    UC12 ..> UC21 : <<include>>
 
 }
 
-AuthUser -- UC13
+AuthUser -- UC12
 @enduml
