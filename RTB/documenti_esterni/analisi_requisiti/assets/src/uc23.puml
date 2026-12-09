@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC21 - Consultazione elenco snapshot" as UC21
+
+    usecase "UC23 - Esportazione della documentazione" as UC23
+
+    usecase "UC23.1 - Errore di esportazione" as UC23_1
+
+    usecase "UC23.2 - Scelta del formato d'esportazione" as UC23_2
+
+    UC23 ..> UC21 : <<include>>
+
+    UC23_1 ..> UC23 : <<extend>>
+    note on link
+      quando si verifica upn errore durante l'esportazione
+    end note
+
+    UC23 ..> UC23_2 : <<include>>
+
+}
+
+AuthUser -- UC23
+@enduml
