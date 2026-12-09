@@ -28,6 +28,10 @@ jobs:
         id: find
         run: |
           echo "dirs=$(find . -name main.tex -not -path './.latex/*' -printf '%h\n' | sort | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      # MPC-IG of the Piano di Qualifica: table in the job summary, warnings below 40, never fails.
+      # Before the glossary step, which edits the sources in the checkout.
+      - name: Indice di Gulpease
+        run: python3 .github/scripts/gulpease.py
       # only edits the CI checkout: the sources in the repo stay unchanged
       - name: Mark glossary terms
         run: python3 .github/scripts/glossary.py RTB/documenti_interni/glossario ${{ steps.find.outputs.dirs }}
