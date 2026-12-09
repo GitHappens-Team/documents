@@ -127,46 +127,46 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-53}{Al termine di una scansione pianificata, o se questa non può essere avviata, il sistema deve generare una notifica nell'interfaccia con l'esito e le principali differenze rispetto allo \textit{snapshot} precedente, in particolare le nuove segnalazioni.}{RFO-19; VE 11/11 \S1.7; UC8}{T}
     \requisito{RF-O-54}{Il sistema deve segnalare all'utente la presenza di notifiche non lette e consentirgli di consultarle in ordine cronologico, con data, esito e descrizione, accedendo dalla notifica alla scansione o al confronto relativo; le notifiche consultate risultano lette.}{RFO-19; VE 11/11 \S1.7; UC11}{T}
     % Consultazione della documentazione
-    \requisito{RF-O-55}{L'utente autenticato deve poter consultare il catalogo delle entità di uno \textit{snapshot}, per impostazione predefinita l'ultimo, con tipologia, nome, stato (in uso oppure orfana) e numero di segnalazioni di ciascuna entità.}{RFO-12; UC13}{T}
-    \requisito{RF-O-56}{L'utente deve poter cercare le entità del catalogo per nome, identificativo oppure \textit{namespace} e chiave.}{RFO-12; UC13}{T}
-    \requisito{RF-O-57}{L'utente deve poter filtrare le entità del catalogo per tipologia, stato e severità delle segnalazioni associate.}{RFO-12; UC13}{T}
-    % DA VALIDARE: UC13 non prevede l'ordinamento richiesto da RFO-12; integrare UC13
+    \requisito{RF-O-55}{L'utente autenticato deve poter consultare il catalogo delle entità di uno \textit{snapshot}, per impostazione predefinita l'ultimo, con tipologia, nome, stato (in uso oppure orfana) e numero di segnalazioni di ciascuna entità.}{RFO-12; UC12}{T}
+    \requisito{RF-O-56}{L'utente deve poter cercare le entità del catalogo per nome, identificativo oppure \textit{namespace} e chiave.}{RFO-12; UC12}{T}
+    \requisito{RF-O-57}{L'utente deve poter filtrare le entità del catalogo per tipologia, stato e severità delle segnalazioni associate.}{RFO-12; UC12}{T}
+    % DA VALIDARE: UC12 non prevede l'ordinamento richiesto da RFO-12; integrare UC12
     \requisito{RF-O-58}{L'utente deve poter ordinare le entità del catalogo.}{RFO-12}{T}
-    \requisito{RF-O-59}{Per uno \textit{snapshot} con copertura parziale, il catalogo e l'elenco delle segnalazioni devono indicare le famiglie di risorse non acquisite, distinguendo questa situazione dall'assenza di entità.}{RFO-20; UC13; UC18}{T}
-    \requisito{RF-O-60}{Il sistema deve indicare esplicitamente l'assenza di risultati di una ricerca o di un filtro e, in assenza di \textit{snapshot}, proporre di avviare una scansione.}{Interno; UC13; UC20; UC22}{T}
-    \requisito{RF-O-61}{L'utente deve poter consultare il dettaglio di un'entità: attributi letti dallo store, dipendenze in entrata e in uscita con origine dell'evidenza e livello di confidenza, segnalazioni che la riguardano; da esso deve poter raggiungere le entità collegate.}{RFO-13; UC14}{T}
-    \requisito{RF-O-62}{Il dettaglio di una definizione di \textit{metafield} deve mostrare l'utilizzo stimato, la dimensione del campione e l'incertezza della stima.}{RFO-07; RFO-13; UC14}{T}
-    \requisito{RF-O-63}{Il dettaglio di un'entità deve indicare con la relativa motivazione le informazioni non acquisite o non analizzate, senza presentarle come assenti.}{RFO-20; UC14}{T}
-    \requisito{RF-O-64}{L'utente deve poter consultare le segnalazioni di uno \textit{snapshot}, con identificativo della regola, severità, entità coinvolta e motivazione, filtrandole per severità, regola o livello di confidenza delle evidenze.}{RFO-10; Cap. \S4.5; UC18}{T}
-    \requisito{RF-O-65}{L'utente deve poter consultare il dettaglio di una segnalazione: regola che l'ha generata (identificativo, descrizione, severità), motivazione, evidenze distinguendo ciò che è stato letto da ciò che è stato dedotto ed effetto di eventuali lacune sulla sua affidabilità.}{RFO-10; Cap. \S5; UC19}{T}
+    \requisito{RF-O-59}{Per uno \textit{snapshot} con copertura parziale, il catalogo e l'elenco delle segnalazioni devono indicare le famiglie di risorse non acquisite, distinguendo questa situazione dall'assenza di entità.}{RFO-20; UC12; UC17}{T}
+    \requisito{RF-O-60}{Il sistema deve indicare esplicitamente l'assenza di risultati di una ricerca o di un filtro e, in assenza di \textit{snapshot}, proporre di avviare una scansione.}{Interno; UC12; UC19; UC21}{T}
+    \requisito{RF-O-61}{L'utente deve poter consultare il dettaglio di un'entità: attributi letti dallo store, dipendenze in entrata e in uscita con origine dell'evidenza e livello di confidenza, segnalazioni che la riguardano; da esso deve poter raggiungere le entità collegate.}{RFO-13; UC13}{T}
+    \requisito{RF-O-62}{Il dettaglio di una definizione di \textit{metafield} deve mostrare l'utilizzo stimato, la dimensione del campione e l'incertezza della stima.}{RFO-07; RFO-13; UC13}{T}
+    \requisito{RF-O-63}{Il dettaglio di un'entità deve indicare con la relativa motivazione le informazioni non acquisite o non analizzate, senza presentarle come assenti.}{RFO-20; UC13}{T}
+    \requisito{RF-O-64}{L'utente deve poter consultare le segnalazioni di uno \textit{snapshot}, con identificativo della regola, severità, entità coinvolta e motivazione, filtrandole per severità, regola o livello di confidenza delle evidenze.}{RFO-10; Cap. \S4.5; UC17}{T}
+    \requisito{RF-O-65}{L'utente deve poter consultare il dettaglio di una segnalazione: regola che l'ha generata (identificativo, descrizione, severità), motivazione, evidenze distinguendo ciò che è stato letto da ciò che è stato dedotto ed effetto di eventuali lacune sulla sua affidabilità.}{RFO-10; Cap. \S5; UC18}{T}
     % DA VALIDARE con Halue: livello di dettaglio atteso delle indicazioni per l'intervento manuale
-    \requisito{RF-O-66}{Il dettaglio di una segnalazione deve riportare le indicazioni per un eventuale intervento manuale sullo store, che il sistema non esegue.}{Cap. \S8; UC19}{T}
-    \requisito{RF-O-67}{L'utente deve poter visualizzare graficamente l'intorno di un'entità nel grafo fino a una profondità predefinita, con le entità come nodi e le dipendenze come archi, distinguendo visivamente i livelli di confidenza.}{RFO-14; UC20}{T}
-    \requisito{RF-O-68}{L'utente deve poter modificare la profondità di esplorazione del grafo, centrarlo su un'altra entità e selezionare un nodo per consultare il dettaglio dell'entità.}{RFO-14; UC20}{T}
-    \requisito{RF-O-69}{L'utente deve poter filtrare il grafo per tipologia di entità, tipologia di dipendenza e livello di confidenza.}{RFO-14; UC20}{T}
-    \requisito{RF-O-70}{L'utente deve poter ispezionare una dipendenza: entità collegate, tipo di dipendenza, origine dell'evidenza (ad esempio file e riga del tema o dato letto dallo store), livello di confidenza e relativa motivazione.}{RFO-08; UC14; UC20; UC21}{T}
+    \requisito{RF-O-66}{Il dettaglio di una segnalazione deve riportare le indicazioni per un eventuale intervento manuale sullo store, che il sistema non esegue.}{Cap. \S8; UC18}{T}
+    \requisito{RF-O-67}{L'utente deve poter visualizzare graficamente l'intorno di un'entità nel grafo fino a una profondità predefinita, con le entità come nodi e le dipendenze come archi, distinguendo visivamente i livelli di confidenza.}{RFO-14; UC19}{T}
+    \requisito{RF-O-68}{L'utente deve poter modificare la profondità di esplorazione del grafo, centrarlo su un'altra entità e selezionare un nodo per consultare il dettaglio dell'entità.}{RFO-14; UC19}{T}
+    \requisito{RF-O-69}{L'utente deve poter filtrare il grafo per tipologia di entità, tipologia di dipendenza e livello di confidenza.}{RFO-14; UC19}{T}
+    \requisito{RF-O-70}{L'utente deve poter ispezionare una dipendenza: entità collegate, tipo di dipendenza, origine dell'evidenza (ad esempio file e riga del tema o dato letto dallo store), livello di confidenza e relativa motivazione.}{RFO-08; UC13; UC19; UC20}{T}
     % Snapshot ed esportazione
-    \requisito{RF-O-71}{L'utente deve poter consultare gli \textit{snapshot} di uno store in ordine cronologico, con data, modalità di avvio, copertura, numero di entità e di segnalazioni, e selezionarne uno su cui effettuare le consultazioni.}{RFO-09; UC22}{T}
-    \requisito{RF-O-72}{L'utente deve poter confrontare due \textit{snapshot} dello stesso store, visualizzando le entità aggiunte, rimosse e modificate, le dipendenze cambiate e le segnalazioni nuove o non più presenti.}{RFO-15; Cap. \S4.5; UC23}{T}
-    \requisito{RF-O-73}{L'utente deve poter filtrare le differenze tra due \textit{snapshot} per tipo di variazione e per tipologia di entità; le modifiche significative devono essere evidenziate.}{RFO-15; UC23}{T}
-    \requisito{RF-O-74}{Se uno dei due \textit{snapshot} confrontati ha copertura parziale, il sistema deve indicare per quali famiglie di risorse il confronto non è attendibile e non deve presentare come rimosse le entità non acquisite.}{RFO-15; RFO-20; UC23}{T}
+    \requisito{RF-O-71}{L'utente deve poter consultare gli \textit{snapshot} di uno store in ordine cronologico, con data, modalità di avvio, copertura, numero di entità e di segnalazioni, e selezionarne uno su cui effettuare le consultazioni.}{RFO-09; UC21}{T}
+    \requisito{RF-O-72}{L'utente deve poter confrontare due \textit{snapshot} dello stesso store, visualizzando le entità aggiunte, rimosse e modificate, le dipendenze cambiate e le segnalazioni nuove o non più presenti.}{RFO-15; Cap. \S4.5; UC22}{T}
+    \requisito{RF-O-73}{L'utente deve poter filtrare le differenze tra due \textit{snapshot} per tipo di variazione e per tipologia di entità; le modifiche significative devono essere evidenziate.}{RFO-15; UC22}{T}
+    \requisito{RF-O-74}{Se uno dei due \textit{snapshot} confrontati ha copertura parziale, il sistema deve indicare per quali famiglie di risorse il confronto non è attendibile e non deve presentare come rimosse le entità non acquisite.}{RFO-15; RFO-20; UC22}{T}
     % DA VALIDARE con Halue: formati aggiuntivi (PDF, CSV/XLSX) e scelta delle sezioni del pacchetto
-    \requisito{RF-O-75}{L'utente deve poter esportare la documentazione di uno \textit{snapshot} come pacchetto autoconsistente in formato Markdown o HTML, comprendente catalogo, dettaglio delle entità, dipendenze corredate da diagrammi, segnalazioni e copertura; se la generazione non va a buon fine, il sistema deve consentire di ripeterla.}{RFO-16; Cap. \S4.5; UC25}{T}
+    \requisito{RF-O-75}{L'utente deve poter esportare la documentazione di uno \textit{snapshot} come pacchetto autoconsistente in formato Markdown o HTML, comprendente catalogo, dettaglio delle entità, dipendenze corredate da diagrammi, segnalazioni e copertura; se la generazione non va a buon fine, il sistema deve consentire di ripeterla.}{RFO-16; Cap. \S4.5; UC23}{T}
 \end{tabellarequisiti}
 
 \subsubsection{Requisiti funzionali desiderabili}
 
 \begin{tabellarequisiti}
     % DA VALIDARE con Halue: descrizioni generate su richiesta o durante la scansione
-    \requisito{RF-D-04}{L'utente deve poter richiedere per un'entità una descrizione in linguaggio naturale generata a partire dalle informazioni acquisite, mostrata nel dettaglio dell'entità come generata e con la data di generazione; una nuova richiesta sostituisce la descrizione precedente.}{RFD-02; VE 11/11 \S1.7; UC14; UC15}{T}
-    \requisito{RF-D-05}{Se il servizio di generazione del linguaggio non è disponibile o è stato raggiunto il limite di utilizzo previsto, il sistema deve informare l'utente senza effetti sulle altre informazioni dell'entità.}{RFD-02; Cap. \S12; UC15}{T}
-    \requisito{RF-D-06}{L'utente deve poter aggiungere, modificare e rimuovere annotazioni testuali su un'entità, visibili ai membri della propria organizzazione e riportanti autore e data, distinte dalle informazioni lette e dedotte.}{RFD-03; UC14; UC16}{T}
-    \requisito{RF-D-07}{Le annotazioni devono essere conservate negli \textit{snapshot} successivi e, se l'entità non è più rilevata, mostrate come riferite a un'entità non più presente.}{RFD-03; UC16}{T}
-    % DA VALIDARE: UC16 non prevede la marcatura "intenzionale, non rimuovere" richiesta da RFD-03; integrare UC16
+    \requisito{RF-D-04}{L'utente deve poter richiedere per un'entità una descrizione in linguaggio naturale generata a partire dalle informazioni acquisite, mostrata nel dettaglio dell'entità come generata e con la data di generazione; una nuova richiesta sostituisce la descrizione precedente.}{RFD-02; VE 11/11 \S1.7; UC13; UC14}{T}
+    \requisito{RF-D-05}{Se il servizio di generazione del linguaggio non è disponibile o è stato raggiunto il limite di utilizzo previsto, il sistema deve informare l'utente senza effetti sulle altre informazioni dell'entità.}{RFD-02; Cap. \S12; UC14}{T}
+    \requisito{RF-D-06}{L'utente deve poter aggiungere, modificare e rimuovere annotazioni testuali su un'entità, visibili ai membri della propria organizzazione e riportanti autore e data, distinte dalle informazioni lette e dedotte.}{RFD-03; UC13; UC15}{T}
+    \requisito{RF-D-07}{Le annotazioni devono essere conservate negli \textit{snapshot} successivi e, se l'entità non è più rilevata, mostrate come riferite a un'entità non più presente.}{RFD-03; UC15}{T}
+    % DA VALIDARE: UC15 non prevede la marcatura "intenzionale, non rimuovere" richiesta da RFD-03; integrare UC15
     \requisito{RF-D-08}{L'utente deve poter marcare manualmente un'entità come intenzionale da non rimuovere; la marcatura deve essere conservata negli \textit{snapshot} successivi.}{RFD-03}{T}
-    \requisito{RF-D-09}{L'utente deve poter stimare l'impatto della rimozione di un'entità, ottenendo l'elenco delle entità che ne dipendono direttamente e indirettamente, con il percorso di dipendenza, il livello di confidenza più basso lungo il percorso e l'indicazione delle parti dello store non considerate.}{RFD-04; UC14; UC17}{T}
+    \requisito{RF-D-09}{L'utente deve poter stimare l'impatto della rimozione di un'entità, ottenendo l'elenco delle entità che ne dipendono direttamente e indirettamente, con il percorso di dipendenza, il livello di confidenza più basso lungo il percorso e l'indicazione delle parti dello store non considerate.}{RFD-04; UC13; UC16}{T}
     % VE 11/11 parla di JSON/XML; il capitolato di JSON e JSON-LD
-    \requisito{RF-D-14}{L'utente deve poter esportare il grafo completo di uno \textit{snapshot} in formato JSON o JSON-LD, con entità, dipendenze, origine delle evidenze e livelli di confidenza.}{RFD-07; VE 11/11 \S1.7; UC26}{T}
+    \requisito{RF-D-14}{L'utente deve poter esportare il grafo completo di uno \textit{snapshot} in formato JSON o JSON-LD, con entità, dipendenze, origine delle evidenze e livelli di confidenza.}{RFD-07; VE 11/11 \S1.7; UC24}{T}
 \end{tabellarequisiti}
 
 %\subsubsection{Requisiti funzionali opzionali}
@@ -178,8 +178,8 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
 In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, RF-D-10, RF-D-11, RF-D-12, RFOp-01, RFOp-02, RFOp-03 sono stati esclusi in quanto non strettamente necessari per il rilascio iniziale del prodotto.
 \begin{tabellarequisiti}
     \requisito{RF-D-01}{L'utente autenticato deve poter importare uno o più file di esportazione dei flussi di automazione dello store, associandoli allo store.}{RFD-01; Cap. \S4.1; UC12}{Escluso}
-    \requisito{RF-D-02}{Il sistema deve riconoscere nei flussi importati gli eventi che li attivano, le condizioni, le azioni e le entità utilizzate, e integrarli nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente.}{RFD-01; UC12; UC7.1}{Escluso}
-    \requisito{RF-D-03}{Il sistema deve scartare indicandone il motivo i file in formato non riconosciuto, sostituire un flusso già importato con lo stesso identificativo e registrare come ipotizzate le dipendenze verso entità non presenti nello store.}{RFD-01; UC12}{Escluso}
+    \requisito{RF-D-02}{Il sistema deve riconoscere nei flussi importati gli eventi che li attivano, le condizioni, le azioni e le entità utilizzate, e integrarli nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente.}{RFD-01; UCXX; UC7.1}{Escluso}
+    \requisito{RF-D-03}{Il sistema deve scartare indicandone il motivo i file in formato non riconosciuto, sostituire un flusso già importato con lo stesso identificativo e registrare come ipotizzate le dipendenze verso entità non presenti nello store.}{RFD-01; UCXX}{Escluso}
     % DA VALIDARE con Halue: quali temi confrontare (pubblicato e non pubblicati dello stesso snapshot, oppure lo stesso tema in snapshot diversi)
     \requisito{RF-D-10}{La scansione deve acquisire e analizzare, oltre al tema pubblicato, anche i temi non pubblicati dello store.}{RFD-05; UC24}{Escluso}
     \requisito{RF-D-11}{L'utente deve poter confrontare due temi, visualizzando i file aggiunti, rimossi e modificati e i riferimenti a \textit{metafield}, \textit{metaobject} e \textit{app block} presenti in uno solo dei due, con l'indicazione delle parti non analizzate.}{RFD-05; UC24}{Escluso}
@@ -367,20 +367,20 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC10 & RF-O-48, RF-O-49, RF-O-50 \\ \hline
     UC11 & RF-O-54 \\ \hline
     %UC12 & RF-D-01, RF-D-02, RF-D-03 \\ \hline
-    UC13 & RF-O-55, RF-O-56, RF-O-57, RF-O-59, RF-O-60 \\ \hline
-    UC14 & RF-O-61, RF-O-62, RF-O-63, RF-O-70, RF-D-04, RF-D-06, RF-D-09 \\ \hline
-    UC15 & RF-D-04, RF-D-05 \\ \hline
-    UC16 & RF-D-06, RF-D-07 \\ \hline
-    UC17 & RF-D-09 \\ \hline
-    UC18 & RF-O-59, RF-O-64 \\ \hline
-    UC19 & RF-O-65, RF-O-66 \\ \hline
-    UC20 & RF-O-60, RF-O-67, RF-O-68, RF-O-69, RF-O-70 \\ \hline
-    UC21 & RF-O-70 \\ \hline
-    UC22 & RF-O-60, RF-O-71 \\ \hline
-    UC23 & RF-O-72, RF-O-73, RF-O-74 \\ \hline
+    UC12 & RF-O-55, RF-O-56, RF-O-57, RF-O-59, RF-O-60 \\ \hline
+    UC13 & RF-O-61, RF-O-62, RF-O-63, RF-O-70, RF-D-04, RF-D-06, RF-D-09 \\ \hline
+    UC14 & RF-D-04, RF-D-05 \\ \hline
+    UC15 & RF-D-06, RF-D-07 \\ \hline
+    UC16 & RF-D-09 \\ \hline
+    UC17 & RF-O-59, RF-O-64 \\ \hline
+    UC18 & RF-O-65, RF-O-66 \\ \hline
+    UC19 & RF-O-60, RF-O-67, RF-O-68, RF-O-69, RF-O-70 \\ \hline
+    UC20 & RF-O-70 \\ \hline
+    UC21 & RF-O-60, RF-O-71 \\ \hline
+    UC22 & RF-O-72, RF-O-73, RF-O-74 \\ \hline
     %UC24 & RF-D-10, RF-D-11 \\ \hline
-    UC25 & RF-O-75 \\ \hline
-    UC26 & RF-D-14 \\ \hline
+    UC23 & RF-O-75 \\ \hline
+    UC24 & RF-D-14 \\ \hline
 \end{longtable}
 % TRACCIAMENTO-FINE
 
