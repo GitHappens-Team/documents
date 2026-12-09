@@ -8,21 +8,21 @@ actor "Utente autenticato" as AuthUser
 actor "Database" as db <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC22 - Consultazione elenco snapshot" as UC22
+    usecase "UC21 - Consultazione elenco snapshot" as UC21
 
-    usecase "UC22.1 - Fetch snapshot dal database" as UC22_1
+    usecase "UC21.1 - Fetch snapshot dal database" as UC21_1
 
-    UC22 ..> UC22_1 : <<include>>
+    UC21 ..> UC21_1 : <<include>>
 
     usecase "UC7 - Avvio\nscansione manuale" as UC7
 
-    UC7 ..> UC22 : <<extend>>
+    UC7 ..> UC21 : <<extend>>
     note on link
       quando non ci sono snapshot disponibili
     end note
 
 }
 
-AuthUser -- UC22
-db -- UC22_1
+AuthUser -- UC21
+db -- UC21_1
 @enduml
