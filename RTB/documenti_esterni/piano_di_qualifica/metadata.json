@@ -3,7 +3,7 @@
 	"description": "Strategie di verifica, validazione, metriche di qualità e cruscotto di valutazione per il progetto Sonar",
 	"important": true,
 	"version": {
-		"version": "0.0.5",
-		"atTimestamp": "2026-12-06T10:20:00Z"
+		"version": "0.0.6",
+		"atTimestamp": "2026-12-09T00:00:00Z"
 	}
 }
