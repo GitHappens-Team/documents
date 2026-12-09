@@ -62,6 +62,7 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
 \subsubsection{Requisiti funzionali obbligatori}
 
 \begin{tabellarequisiti}
+  
     % Accesso e gestione dell'organizzazione
     \requisito{RF-O-01}{L'utente non autenticato deve poter accedere alla piattaforma esclusivamente tramite il proprio account Google; non devono essere disponibili registrazione con password né altri provider di identità.}{RFO-17; UC1; UC1.1}{T}
     \requisito{RF-O-02}{Al termine dell'autenticazione il sistema deve individuare l'organizzazione (\textit{tenant}) a cui appartiene l'utente e avviarne la sessione di lavoro.}{RFO-18; VE 11/11 \S1.4; UC1; UC1.2}{T}
@@ -152,11 +153,13 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-74}{Se uno dei due \textit{snapshot} confrontati ha copertura parziale, il sistema deve indicare per quali famiglie di risorse il confronto non è attendibile e non deve presentare come rimosse le entità non acquisite.}{RFO-15; RFO-20; UC22}{T}
     % DA VALIDARE con Halue: formati aggiuntivi (PDF, CSV/XLSX) e scelta delle sezioni del pacchetto
     \requisito{RF-O-75}{L'utente deve poter esportare la documentazione di uno \textit{snapshot} come pacchetto autoconsistente in formato Markdown o HTML, comprendente catalogo, dettaglio delle entità, dipendenze corredate da diagrammi, segnalazioni e copertura; se la generazione non va a buon fine, il sistema deve consentire di ripeterla.}{RFO-16; Cap. \S4.5; UC23}{T}
+    \caption{Requisiti funzionali obbligatori}\\
 \end{tabellarequisiti}
 
 \subsubsection{Requisiti funzionali desiderabili}
 
-\begin{tabellarequisiti}
+\begin{tabellarequisiti} 
+  
     % DA VALIDARE con Halue: descrizioni generate su richiesta o durante la scansione
     \requisito{RF-D-04}{L'utente deve poter richiedere per un'entità una descrizione in linguaggio naturale generata a partire dalle informazioni acquisite, mostrata nel dettaglio dell'entità come generata e con la data di generazione; una nuova richiesta sostituisce la descrizione precedente.}{RFD-02; VE 11/11 \S1.7; UC13; UC14}{T}
     \requisito{RF-D-05}{Se il servizio di generazione del linguaggio non è disponibile o è stato raggiunto il limite di utilizzo previsto, il sistema deve informare l'utente senza effetti sulle altre informazioni dell'entità.}{RFD-02; Cap. \S12; UC14}{T}
@@ -167,16 +170,18 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-D-09}{L'utente deve poter stimare l'impatto della rimozione di un'entità, ottenendo l'elenco delle entità che ne dipendono direttamente e indirettamente, con il percorso di dipendenza, il livello di confidenza più basso lungo il percorso e l'indicazione delle parti dello store non considerate.}{RFD-04; UC13; UC16}{T}
     % VE 11/11 parla di JSON/XML; il capitolato di JSON e JSON-LD
     \requisito{RF-D-14}{L'utente deve poter esportare il grafo completo di uno \textit{snapshot} in formato JSON o JSON-LD, con entità, dipendenze, origine delle evidenze e livelli di confidenza.}{RFD-07; VE 11/11 \S1.7; UC24}{T}
+    \caption{Requisiti funzionali desiderabili}\\
 \end{tabellarequisiti}
 
 %\subsubsection{Requisiti funzionali opzionali}
-%\begin{tabellarequisiti}
+%\begin{tabellarequisiti} \caption{}
 %\end{tabellarequisiti}
 
 %aggiungere rifertimento al VE-2026-12-02
 \subsubsection{Requisiti funzionali esclusi/non implementati}
 In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, RF-D-10, RF-D-11, RF-D-12, RFOp-01, RFOp-02, RFOp-03 sono stati esclusi in quanto non strettamente necessari per il rilascio iniziale del prodotto.
 \begin{tabellarequisiti}
+  
     \requisito{RF-D-01}{L'utente autenticato deve poter importare uno o più file di esportazione dei flussi di automazione dello store, associandoli allo store.}{RFD-01; Cap. \S4.1; UC12}{Escluso}
     \requisito{RF-D-02}{Il sistema deve riconoscere nei flussi importati gli eventi che li attivano, le condizioni, le azioni e le entità utilizzate, e integrarli nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente.}{RFD-01; UCXX; UC7.1}{Escluso}
     \requisito{RF-D-03}{Il sistema deve scartare indicandone il motivo i file in formato non riconosciuto, sostituire un flusso già importato con lo stesso identificativo e registrare come ipotizzate le dipendenze verso entità non presenti nello store.}{RFD-01; UCXX}{Escluso}
@@ -189,12 +194,13 @@ In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, 
     \requisito{RF-Op-01}{Il sistema deve poter essere utilizzato come applicazione incorporata nell'amministrazione dello store Shopify.}{RFOp-01}{Escluso}
     \requisito{RF-Op-02}{Il sistema deve offrire una linea di comando che consenta di avviare una scansione e produrre l'esportazione della documentazione in ambienti di integrazione continua.}{RFOp-02}{Escluso}
     \requisito{RF-Op-03}{L'utente deve poter consultare l'andamento nel tempo del numero di entità, delle segnalazioni aperte e di un indice sintetico di igiene dello store.}{RFOp-03}{Escluso}
+    \caption{Requisiti funzionali esclusi/non implementati}\\
 \end{tabellarequisiti}
 
 \subsection{Requisiti qualitativi}
 \subsubsection{Requisiti qualitativi obbligatori}
 
-\begin{tabellarequisiti}
+\begin{tabellarequisiti} 
     \requisito{RQ-O-01}{Le credenziali degli store (\textit{Client Secret} e token di accesso) devono essere cifrate a riposo e non devono mai comparire in log, messaggi di errore, risposte delle API o nell'interfaccia, se non mascherate.}{RQS-01; VE 11/11 \S1.3}{T}
     \requisito{RQ-O-02}{L'isolamento dei dati tra organizzazioni deve risultare efficace anche in presenza di un errore applicativo e deve essere dimostrato da test automatici.}{RQS-02; RFO-18}{T}
     \requisito{RQ-O-03}{I permessi (\textit{scope}) richiesti all'applicazione Shopify devono essere limitati al minimo necessario e documentati, ciascuno con la ragione della richiesta.}{RQS-04; Cap. \S10}{I}
@@ -218,12 +224,14 @@ In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, 
     \requisito{RQ-O-19}{Deve essere fornito un manuale utente che descriva la configurazione della \textit{custom app} Shopify, i permessi necessari e l'uso quotidiano del prodotto.}{Cap. \S10}{I}
     \requisito{RQ-O-20}{Deve essere fornita una documentazione tecnica del codice e delle interfacce, con diagrammi architetturali secondo il modello C4 e diagrammi UML.}{Cap. \S10}{I}
     \requisito{RQ-O-21}{La composizione dello store di sviluppo deve essere documentata in un artefatto versionato che ne consenta la ricostruzione da zero.}{Cap. \S12}{I}
+    \caption{Requisiti qualitativi obbligatori}\\
 \end{tabellarequisiti}
 
 \subsection{Requisiti di vincolo}
 \subsubsection{Requisiti di vincolo obbligatori}
 
 \begin{tabellarequisiti}
+    
     \requisito{RV-O-01}{L'applicazione deve essere realizzata con Next.js (\textit{App Router}) e distribuita su Vercel.}{Cap. \S6}{I}
     \requisito{RV-O-02}{Le scansioni devono essere orchestrate tramite Vercel Workflows (\textit{Workflow SDK}).}{Cap. \S6; VE 11/11 \S1.6}{I}
     \requisito{RV-O-03}{Le scansioni pianificate devono essere attivate dal servizio di pianificazione di Vercel, che si limita ad avviare il processo di scansione.}{Cap. \S6; VE 11/11 \S1.5}{I}
@@ -239,17 +247,20 @@ In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, 
     \requisito{RV-O-13}{L'interfaccia deve essere in lingua inglese, con un'architettura predisposta all'aggiunta di altre lingue.}{RNF-07}{I}
     \requisito{RV-O-14}{Ogni utente deve appartenere a una sola organizzazione.}{VE 11/11 \S1.4}{T}
     \requisito{RV-O-15}{Il prodotto deve funzionare entro i piani gratuiti di Vercel (Hobby) e Supabase (Free), salvo diverso accordo con il proponente.}{Cap. \S12; VE 11/11 \S1.2; VE 11/11 D04}{I}
+    \caption{Requisiti di vincolo obbligatori}\\
 \end{tabellarequisiti}
 
 \subsection{Requisiti prestazionali}
 Il capitolato non fissa tempi di risposta né soglie numeriche di carico per l'interfaccia; i requisiti seguenti riportano i volumi indicati nel capitolato per lo store e per il tema.
 % DA VALIDARE con Halue: eventuali soglie numeriche (durata massima della scansione, tempi di risposta dell'interfaccia)
 
-\begin{tabellarequisiti}
+\begin{tabellarequisiti} 
+
     \requisito{RP-O-01}{La scansione deve sopportare una limitazione della frequenza delle richieste di almeno venti minuti senza ripartire da zero.}{Cap. \S5; RFO-03}{T}
     \requisito{RP-O-02}{La scansione deve concludersi su store con decine di migliaia di prodotti.}{Cap. \S4.1}{T}
     \requisito{RP-O-03}{L'analisi del tema deve concludersi su temi con centinaia di file, anche in presenza di Liquid non ben formato e JavaScript minificato.}{Cap. \S4.3}{T}
     \requisito{RP-O-04}{Una scansione completa dello store di sviluppo costruito dal gruppo deve concludersi con successo.}{Cap. \S11}{D}
+    \caption{Requisiti prestazionali}\\
 \end{tabellarequisiti}
 
 \subsection{Tracciamento}
@@ -258,6 +269,7 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
 
 \subsubsection{Fonte - Requisiti}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.68\textwidth}|}
+
     \hline
     \textbf{Fonte} & \textbf{Requisiti} \\
     \hline
@@ -331,10 +343,12 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     VE 11/11 D02 & RV-O-04 \\ \hline
     VE 11/11 D04 & RV-O-15 \\ \hline
     Interno & RF-O-03, RF-O-04, RF-O-06, RF-O-14, RF-O-15, RF-O-17, RF-O-18, RF-O-20, RF-O-22, RF-O-23, RF-O-43, RF-O-44, RF-O-60 \\ \hline
+    \caption{Fonte - Requisiti}\\
 \end{longtable}
 
 \subsubsection{Caso d'uso - Requisiti}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.68\textwidth}|}
+
     \hline
     \textbf{Caso d'uso} & \textbf{Requisiti} \\
     \hline
@@ -381,12 +395,14 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     %UC24 & RF-D-10, RF-D-11 \\ \hline
     UC23 & RF-O-75 \\ \hline
     UC24 & RF-D-14 \\ \hline
+\caption{Caso d'uso - Requisiti}\\
 \end{longtable}
 % TRACCIAMENTO-FINE
 
 \subsection{Riepilogo}
 % RIEPILOGO-INIZIO
 \begin{longtable}{|l|c|c|c|c|}
+   
     \hline
     \textbf{Tipo} & \textbf{Obbligatori} & \textbf{Desiderabili} & \textbf{Opzionali} & \textbf{Totale} \\
     \hline
@@ -395,5 +411,6 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     Di vincolo & 15 & 0 & 0 & 15 \\ \hline
     Prestazionali & 4 & 0 & 0 & 4 \\ \hline
     \textbf{Totale} & \textbf{115} & \textbf{7} & \textbf{0} & \textbf{122} \\ \hline
+     \caption{Riepilogo}\\
 \end{longtable}
 % RIEPILOGO-FINE
