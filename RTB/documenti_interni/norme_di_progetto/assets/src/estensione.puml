@@ -1,0 +1,6 @@
+@startuml estensione
+skinparam shadowing false
+usecase "UCx - Caso d'uso\nestendente" as UC1
+usecase "UCy - Caso d'uso\nesteso" as UC2
+UC1 .> UC2 : <<extend>>
+@enduml
