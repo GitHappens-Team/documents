@@ -5,23 +5,42 @@
 
 Durante l'incontro interno tenutosi su Discord (anticipato a lunedì 07/12/2026 come stabilito nella riunione precedente), il gruppo ha definito l'assetto organizzativo per il nuovo sprint, lo stato della documentazione di qualifica, le automazioni e gli obiettivi tecnici per il \textit{Proof of Concept} (POC).
 
-\subsection{Assegnazione dei ruoli per lo Sprint 2}
+\subsection{Assegnazione dei ruoli per lo Sprint 3}
 Per il corrente ciclo di lavoro è stata confermata la seguente ripartizione dei ruoli tra i membri del team:
-\begin{itemize}
-    \item \textbf{Responsabile:} G. Gambarro
-    \item \textbf{Verificatore:} A. Tang
-    \item \textbf{Amministratore:} C. Antoniazzo (con focus sugli script di automazione)
-    \item \textbf{Analista:} D. Grosselle (supporto ridotto sufficiente, trattandosi prevalentemente di modifiche mirate)
-    \item \textbf{Progettista:} G. Grinovero
-    \item \textbf{Programmatori:} F. Lissandrin, T. Caon
-\end{itemize}
-L'amministratore si occuperà principalmente della gestione del glossario e delle automazioni definite nel Piano di Qualifica, mentre l'analista avrà un ruolo di supporto nella finalizzazione del documento di analisi dei requisiti durante la settimana corrente.\\
+
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\noindent
+\begin{tabularx}{\textwidth}{|X|X|}
+    \hline
+    \textbf{Membro} & \textbf{Ruolo} \\
+    \hline
+    G. Grinovero & Responsabile \\
+    \hline
+    A. Tang & Verificatore \\
+    \hline
+    C. Antoniazzo & Amministratore \\
+    \hline
+    D. Grosselle & Analista \\
+    \hline
+    G. Gambarro & Progettista \\
+    \hline
+    F. Lissandrin & Programmatore \\
+    \hline
+    T. Caon & Programmatore \\
+    \hline
+\end{tabularx}
+\vspace{0.3cm}
+\\
+L'amministratore si occuperà principalmente della gestione del glossario e delle automazioni definite nel Piano di Qualifica, mentre l'analista avrà un ruolo di supporto nella finalizzazione del documento di analisi dei requisiti nel corso della settimana corrente.\\
+\\
+Viene introdotta la figura del programmatore, che si occuperà dello sviluppo del PoC affiancato dal ruolo del progettista, in modo da garantire continuità nella fase iniziale del progetto e offrire un affiancamento nella progettazione dei test di unità. \\
 \\
 Nella riunione successiva potrebbe essere necessario rivedere la ripartizione dei ruoli, in particolare per quanto riguarda l'analista, a seconda dell'avanzamento della documentazione e delle attività di sviluppo.
 
 \subsection{Piano di Qualifica, Glossario e Automazioni}
 \begin{itemize}
-    \item \textbf{Revisione del Piano di Qualifica (PdQ):} è stata aperta una Pull Request, già parzialmente rivisionata da entrambi i progettisti dello sprint precedente.\\
+    \item \textbf{Revisione del Piano di Qualifica (PdQ):} è stata aperta una Pull Request, già parzialmente revisionata da entrambi i progettisti dello sprint precedente.\\
     Il compito di verifica spetta ad A. Tang con l'approvazione e il conseguente \textit{merge} sono previsti per la giornata successiva così da consentire nuove modifiche.
     \item \textbf{Script per indice di leggibilità (Indice di Gulpease):} è stata discussa l'integrazione nella pipeline di automazione di un piccolo script Python per il calcolo automatico dell'indice di leggibilità dei testi basato sulla lunghezza delle frasi (le cui soglie accettabile e ottimale sono già state definite).\\
     I risultati verranno integrati nel cruscotto del PdQ, a seguito dell'approvazione della Pull Request precedente.
@@ -37,7 +56,7 @@ Sono stati inoltre formalmente definiti i requisiti minimi per il POC, che inclu
     \item \textbf{Priorità di sviluppo per il POC:} l'obiettivo prioritario della settimana è la scansione delle app Shopify. Per il grafo delle dipendenze (UC20), la trasformazione a partire da un formato strutturato (simil-JSON) è valutata come la componente tecnicamente meno complessa.\\
     Si è deciso quindi di procedere con l'implementazione della scansione delle app Shopify, con una bozza di interfaccia minima per la visualizzazione dei risultati da presentare all'azienda proponente nel prossimo incontro. La realizzazione del grafo delle dipendenze sarà affrontata nella settimana successiva, in quanto richiede uno studio più approfondito e la definizione di un formato di input adeguato.
     \item \textbf{Casi d'uso e analisi:} nell'Analisi dei Requisiti (AdR) verranno esplicitati i ruoli di \textit{Amministratore}, \textit{Tecnico} e \textit{Utente}, come definito nel Verbale Esterno del 2 dicembre 2026.
-    \item \textbf{Testing e CI:} sono stati ritenuti necessari i test di unità sulle funzioni implementate (login con Google Oauth e logout), rimandando test di regressione o di altro tipo a fasi successive. Resta da chiarire le modalità di documentazione dei test e l'eventuale adeguamento della pipeline di \textit{Continuous Integration}, oggetto di discussione nella prossima riunione interna.
+    \item \textbf{Testing e CI:} sono stati ritenuti necessari i test di unità sulle funzioni implementate (login con Google OAuth e logout), rimandando test di regressione o di altro tipo a fasi successive. Resta da chiarire le modalità di documentazione dei test e l'eventuale adeguamento della pipeline di \textit{Continuous Integration}, oggetto di discussione nella prossima riunione interna.
 \end{itemize}
 
 \subsection{Norme di Progetto e Calendario Incontri}
