@@ -1,0 +1,22 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+actor "Shopify" as Shopify <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC3 - Registrazione\nstore Shopify" as UC3
+    usecase "UC4 - Visualizzazione store\ndell'organizzazione" as UC4
+    usecase "UC5 - Aggiornamento\ncredenziali store" as UC5
+    usecase "UC6 - Rimozione store" as UC6
+}
+
+AuthUser -- UC3
+AuthUser -- UC4
+AuthUser -- UC5
+AuthUser -- UC6
+UC3 -- Shopify
+UC5 -- Shopify
+@enduml

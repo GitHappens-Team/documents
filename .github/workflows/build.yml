@@ -28,6 +28,10 @@ jobs:
         id: find
         run: |
           echo "dirs=$(find . -name main.tex -not -path './.latex/*' -printf '%h\n' | sort | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      # only edits the CI checkout: the sources in the repo stay unchanged
+      - name: Mark glossary terms
+        run: python3 .github/scripts/glossary.py RTB/documenti_interni/glossario ${{ steps.find.outputs.dirs }}
+
       - name: Compila
         run: |
           mkdir -p out/content
@@ -67,6 +71,16 @@ jobs:
             if [ -f "$d/metadata.json" ]; then
               python3 .github/scripts/metadata.py "$d" "out/content/$d/metadata.json"
             fi
+          done
+
+      # metadata.json di categoria (cartelle di primo livello): ordinamento (index) e categorie passate (past).
+      # Copiati così come sono, il sito li legge da content/<categoria>/metadata.json.
+      - name: Copia metadata di categoria
+        run: |
+          for f in */metadata.json; do
+            [ -f "$f" ] || continue
+            mkdir -p "out/content/$(dirname "$f")"
+            cp "$f" "out/content/$f"
           done
 
       - name: Show result
