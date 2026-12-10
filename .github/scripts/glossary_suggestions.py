@@ -13,7 +13,8 @@ Candidates come from two sources:
   \\term{X} without a matching entry
 - model (Gemini, GEMINI_API_KEY / GEMINI_MODEL): technical or English terms a
   reader might not know, or variants of existing entries
-Anything that is already an entry or alias, is in gl-ignore.txt or doesn't appear
+Anything that is already an entry or alias, is in gl-ignore.txt, is a use case
+ID (UC12) or doesn't appear
 literally in the text is dropped (the model can't make terms up).
 
 The PR comment and the summary are in Italian, like the documents.
@@ -50,6 +51,8 @@ HEADER_RE = re.compile(
 # (not VI\_2026, not \LaTeX, not Jira keys like SWE-05)
 ACRONYM_RE = re.compile(r"(?<![\w\\])[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*(?![\w\\]|-\d)")
 ROMAN_RE = re.compile(r"[IVXLC]+")
+# use case IDs: UC1, UC26
+UC_RE = re.compile(r"UC\d+")
 # text not worth checking: code, URLs, all-caps runs (TOTALE ORE, KEY-NUMBER-DESC)
 NOISE_RE = re.compile(r"\\(?:texttt|url|href)\{[^}]*\}|[A-Z]{2,}(?:[ -][A-Z]{2,})+")
 TERM_RE = re.compile(r"\\term\{([^}]*)\}")
@@ -236,7 +239,7 @@ def collect(blocks, by_hash, entries):
         for c in rule_candidates(b, glossary_re) + by_hash.get(b["hash"], []):
             term = " ".join(c["term"].split())
             key = term.lower()
-            if not term or key in lookup or key in ignore:
+            if not term or key in lookup or key in ignore or UC_RE.fullmatch(term):
                 continue
             if c["kind"] == "alias":
                 alias_of = titles.get(c.get("alias_of", "").strip().lower())
