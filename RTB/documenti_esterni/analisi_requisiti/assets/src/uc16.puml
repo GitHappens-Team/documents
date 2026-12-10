@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -14,14 +14,14 @@ rectangle "Sonar" {
     
     UC16_1 ..> UC16 : <<extend>>
     note on link
-      quando l'entità selezionata è una foglia
+      entità selezionata è una foglia
     end note
 
     UC16_2 ..> UC16 : <<extend>>
     note on link
-      quando lo snapshot non ha copertura completa
+      snapshot con copertura incompleta
     end note
 }
 
-AuthUser -- UC16
+AuthUser -right- UC16
 @enduml

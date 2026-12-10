@@ -16,24 +16,20 @@ rectangle "Sonar" {
 
     UC14_1 ..> UC14 : <<extend>>
     note on link
-      sovrascrive la descrizione precedente con una nuova
+      sovrascrive la descrizione precedente
     end note
 
     UC14_2 ..> UC14 : <<extend>>
     note on link
-      quando il sistema non ha 
-      più token disponibili per generare la descrizione
+      Esaurimento token disponibili
     end note
-
-    usecase "UC13 - Visualizzazione dettaglio entità" as UC13
-
-    UC14 ..> UC13 : <<include>>
 
     usecase "UC14.3 - Salvataggio descrizione" as UC14_3
 
     UC14 ..> UC14_3 : <<include>>
 }
 
-AuthUser -- UC14
+AuthUser -right- UC14
+AuthUser -[hidden]down- db
 db -- UC14_3
 @enduml

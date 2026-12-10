@@ -33,8 +33,13 @@ Gli attori si distinguono in primari e secondari:
 \begin{itemize}
     \item \textbf{Utente non autenticato:} soggetto che accede all'interfaccia web di \textbf{Sonar} senza disporre ancora di una sessione attiva, la cui interazione è limitata alla procedura di autenticazione tramite provider esterno;
     \item \textbf{Utente autenticato:} utente tecnico (sviluppatore, architetto software o \textit{Tech Lead}) che ha completato con successo l'accesso ed è associato a una specifica organizzazione (\textit{tenant}). \\
-    È abilitato a registrare e gestire gli store Shopify, avviare scansioni manuali, pianificare scansioni ricorrenti, esplorare lo stato degli snapshot e navigare il grafo delle dipendenze. Tutti i membri di un'organizzazione dispongono degli stessi privilegi;
-    \item \textbf{Temporizzatore (Scheduler):} entità temporale che avvia automaticamente, al raggiungimento delle scadenze pianificate, le scansioni periodiche sugli store configurati.
+    Un utente autenticato può assumere un dei seguenti ruoli: 
+    \begin{itemize}
+        \item \textbf{Admin:} utente con accesso completo a tutte le funzionalità e impostazioni dell'organizzazione.
+        È abilitato a registrare e gestire gli store Shopify, avviare scansioni manuali, pianificare scansioni ricorrenti, esplorare lo stato degli snapshot e navigare il grafo delle dipendenze.
+        \item \textbf{Tecnico:} utente con permessi di gestione degli store e configurazione dei riferimenti e delle credenziali Shopify.
+        \item \textbf{Temporizzatore (Scheduler):} entità temporale che avvia automaticamente, al raggiungimento delle scadenze pianificate, le scansioni periodiche sugli store configurati.
+    \end{itemize}
 \end{itemize}
 
 \subsubsection*{Attori secondari}
@@ -368,6 +373,20 @@ I casi d'uso di quest'area riguardano il collegamento dello store Shopify alla p
         \item È in corso una scansione: il sistema impedisce la rimozione e invita a ripetere l'operazione al termine della scansione (\textbf{UC6.1}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio rimuovere lo store da Sonar quando non mi serve più analizzarlo.
+\end{itemize}
+
+\subsubsection{UC6.1 - Negazione rimozione store durante scansione}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} Il sistema impedisce la rimozione dello store quando è in corso una scansione;
+    \item \textbf{Precondizioni:} Una scansione è stata avviata durante \textbf{UC7};
+    \item \textbf{Postcondizioni:} Lo stato dello store non viene modificato e l'utente visualizza un messaggio di errore che invita a ripetere l'operazione al termine della scansione;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona il comando di rimozione dello store durante una scansione in corso;
+        \item Il sistema rileva la scansione in corso e impedisce la rimozione.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio che il sistema impedisca la rimozione di uno store quando è in corso una scansione.
 \end{itemize}
 
 \subsection{Scansione dello store}

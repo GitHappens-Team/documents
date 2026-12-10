@@ -10,13 +10,13 @@ rectangle "Sonar" {
 
     usecase "UC22 - Confronto tra snapshot" as UC22
 
-    usecase "UC22.1 - Assenza snapshot" as UC22_1
+    usecase "UC7 - Avvio\nscansione manuale" as UC7
 
     usecase "UC22.2 - Copertura parziale" as UC22_2
 
     UC22 ..> UC21 : <<include>>
 
-    UC22_1 ..> UC22 : <<extend>>
+    UC7 ..> UC22 : <<extend>>
     note on link
       nessun snapshot disponibile
     end note

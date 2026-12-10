@@ -14,10 +14,6 @@ rectangle "Sonar" {
 
     usecase "UC15.2 - Annotazioni su entità non rilevate" as UC15_2
 
-    usecase "UC13 - Visualizzazione dettaglio entità" as UC13
-
-    UC15 ..> UC13 : <<include>>
-
     UC15_1 ..> UC15 : <<extend>>
     note on link
       l'utente conferma l'eliminazione delle annotazioni
@@ -35,5 +31,6 @@ rectangle "Sonar" {
 }
 
 AuthUser -- UC15
+AuthUser -[hidden]down- db
 db -- UC15_3
 @enduml

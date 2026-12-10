@@ -1,5 +1,5 @@
 @startuml
-top to bottom direction
+left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 

@@ -15,14 +15,14 @@ rectangle "Sonar" {
 
     UC10_1 ..> UC10 : <<extend>>
     note on link   
-      quando fallisce di estrarre risorse,
+      fallimento estrarre risorse
       senza interrompere la scansione
     end note
 
     UC7 ..> UC10 : <<extend>>
     note on link
-      quando fallisce una scansione,
-      il sistema consente di avviare una nuova scansione
+      fallito una scansione,
+      avviare una nuova
     end note
 
     usecase "UC7.1 - Esecuzione\ndella scansione" as UC7_1

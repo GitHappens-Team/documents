@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -17,6 +17,6 @@ rectangle "Sonar" {
     UC8 ..> UC9 : <<include>>
 }
 
-Scheduler -- UC8
-UC7_1 -- Shopify
+Scheduler -right- UC8
+UC7_1 -left- Shopify
 @enduml

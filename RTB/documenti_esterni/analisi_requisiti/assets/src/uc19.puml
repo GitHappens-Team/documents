@@ -8,10 +8,6 @@ actor "Utente autenticato" as AuthUser
 rectangle "Sonar" {
     usecase "UC19 - Visualizzazione grafo delle dipendenze" as UC19
 
-    usecase "UC13 - Visualizzazione dettaglio entità" as UC13
-
-    UC19 ..> UC13 : <<include>>
-
 }
 
 AuthUser -- UC19

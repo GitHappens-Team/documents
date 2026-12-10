@@ -24,5 +24,6 @@ rectangle "Sonar" {
 }
 
 AuthUser -- UC21
-db -- UC21_1
+AuthUser -[hidden]down- db
+db -right- UC21_1
 @enduml

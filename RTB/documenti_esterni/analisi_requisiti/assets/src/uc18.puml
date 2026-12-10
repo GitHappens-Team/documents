@@ -8,15 +8,11 @@ actor "Utente autenticato" as AuthUser
 rectangle "Sonar" {
     usecase "UC18 - Visualizzazione dettaglio segnalazione" as UC18
 
-    usecase "UC17 - Consultazione segnalazioni" as UC17
-
     usecase "UC18.1 - Segnalazione su uno snapshot con copertura parziale" as UC18_1
-
-    UC18 ..> UC17 : <<include>>
 
     UC18_1 ..> UC18 : <<extend>>
     note on link
-      quando lo snapshot non ha copertura completa
+      snapshot con copertura incompleta
     end note
 
 }
