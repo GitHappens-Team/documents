@@ -43,19 +43,13 @@ Il \term{Costo} rappresenta il consumo di risorse finanziarie, temporali o umane
 \term{Cron} è il meccanismo, nato nei sistemi Unix, che esegue operazioni a intervalli o orari prestabiliti, descritti da un'espressione di pianificazione. In Sonar le scansioni periodiche sono avviate tramite \emph{Vercel Cron}, che sul piano gratuito \emph{Hobby} di \term{Vercel} consente al massimo un'esecuzione al giorno.
 \glossentry{Custom app}{custom apps}
 Una \term{Custom app} è un'applicazione \term{Shopify} creata per un singolo \term{Store} e non distribuita tramite lo \emph{Shopify App Store}. Sonar accede a ogni store tramite una custom app con permessi (\emph{scope}) di sola lettura, le cui credenziali (\emph{Client ID} e \emph{Client Secret}) vengono fornite dall'\term{Utente} al momento della registrazione dello store.
-\glossentry{Customer Acceptance}{}
-La \term{Customer Acceptance} è la fase in cui il prodotto software completato viene presentato al committente per verificarne la conformità ai requisiti concordati e ottenere l'approvazione formale.
 \section{D}
 \glossentry{Dashboard}{}
 La \term{Dashboard} è un'interfaccia grafica centralizzata che aggrega, elabora e visualizza in tempo reale le metriche chiave di progetto, gli indicatori di prestazione e lo stato di avanzamento delle \term{Task}. Questo strumento, introdotto a supporto del monitoraggio operativo del \term{Team}, è stato mutuato direttamente dalle specifiche e dalle esigenze descritte nei documenti di progetto forniti dal proponente.
-\glossentry{Data Transfer Object}{DTO}
-Il \term{Data Transfer Object} (DTO) è un pattern architetturale utilizzato per trasferire dati tra sottosistemi o componenti software differenti. Il suo impiego evita di esporre direttamente i modelli di dominio interni, riducendo l'accoppiamento e ottimizzando le performance di rete e serializzazione, in conformità con i requisiti architetturali definiti per il \term{Sviluppo}.
 \glossentry{Definition of Done}{DoD}
 La \term{Definition of Done} (DoD) è l'insieme di condizioni condivise che un'attività deve soddisfare per essere considerata completata, ad esempio la verifica superata e la revisione approvata. Il \term{Team} la fissa nelle \term{Norme di Progetto} e la usa anche come base per le liste di controllo della verifica.
 \glossentry{Demo}{}
 La \term{Demo} (dimostrazione) è una presentazione pratica e funzionale del prodotto software (o di un suo prototipo incrementale) rivolta al committente e agli stakeholder, finalizzata a mostrare le funzionalità implementate e a raccogliere feedback tempestivi durante il ciclo di vita.
-\glossentry{DevOps}{}
-Il termine \term{DevOps} indica l'insieme di pratiche, strumenti e filosofie culturali che uniscono lo \term{Sviluppo} software (Dev) e le operazioni IT (Ops). L'obiettivo è automatizzare e accelerare i processi di integrazione, testing e rilascio, garantendo elevati standard di qualità e stabilità del sistema in linea con i processi adottati dal gruppo.
 \glossentry{Documento}{documenti}
 Il \term{Documento} rappresenta qualsiasi artefatto informativo formale redatto dal \term{Team} (quali specifiche, verbali, piani di progetto o manuali) strutturato secondo le norme redazionali stabilite e tracciato all'interno del sistema di gestione documentale.
 \section{E}
@@ -71,14 +65,7 @@ Un test \term{End-to-End} (E2E) verifica il sistema nel suo insieme simulando il
 L'\term{Estimate at Completion} (EAC) rappresenta la stima aggiornata del costo totale che il progetto avrà una volta completato, calcolata periodicamente a partire dai costi effettivi sostenuti e dalle performance registrate dal \term{Team}.
 \glossentry{Estimate to Complete}{ETC}
 L'\term{Estimate to Complete} (ETC) indica la stima delle risorse economiche e temporali ancora necessarie per portare a termine tutte le \term{Task} rimanenti del progetto, derivata dalle analisi di bilancio e dallo stato di avanzamento corrente.
-\section{F}
-\glossentry{Fixture}{fixtures}
-Nel contesto dello \term{Sviluppo} software e dei test automatici, una \term{Fixture} rappresenta lo stato iniziale fisso o un insieme di dati predefiniti configurati per garantire che l'ambiente di prova sia stabile, controllato e ripetibile durante l'esecuzione dei test (come quelli effettuati tramite \term{Vitest} o \term{Playwright}). L'uso delle fixture è una pratica standard adottata dal \term{Team} per isolare i test e assicurare la coerenza dei risultati.
 \section{G}
-\glossentry{Gang of Four}{GoF}
-Il termine \term{Gang of Four} si riferisce al gruppo di autori (Erich Gamma, Richard Helm, Ralph Johnson e John Vlissides) che ha codificato per primo i 23 pattern di progettazione software fondamentali (\emph{design patterns}) orientati agli oggetti. Tali pattern costituiscono il riferimento architetturale fondamentale adottato dal \term{Team} durante la progettazione del codice.
-\glossentry{Gantt}{}
-Il diagramma di \term{Gantt} è uno strumento di pianificazione temporale e visualizzazione grafica della programmazione di progetto. Permette di rappresentare le \term{Task}, la loro durata, le dipendenze reciproche e la distribuzione temporale lungo il ciclo di vita, consentendo al \term{Team} di monitorare costantemente le scadenze e l'avanzamento dei lavori.
 \glossentry{Git}{}
 \term{Git} è un sistema di controllo di versione distribuito e open source, progettato per gestire con efficacia e velocità qualsiasi tipo di progetto software. Consente a più sviluppatori di lavorare in parallelo sullo stesso codice sorgente, tracciando ogni modifica, gestendo i rami di sviluppo (\emph{branch}) e risolvendo eventuali conflitti d'integrazione.
 \glossentry{GitHub}{}
@@ -182,8 +169,6 @@ Il \term{Portable Document Format} (PDF) è un formato di file standard aperto s
 Il \term{Preventivo} rappresenta la stima formale dei costi, delle risorse umane e dei tempi necessari per la realizzazione del progetto, elaborata dal \term{Team} in fase di pianificazione iniziale e utilizzata come base di riferimento per il monitoraggio del \term{Budget} e la consuntivazione.
 \glossentry{Product Baseline}{PB}
 La \term{Product Baseline} (PB) è la seconda revisione di avanzamento del progetto didattico, successiva alla \term{Requirements and Technology Baseline}. Valuta la maturità dell'architettura e della sua realizzazione: progettazione definitiva, avanzamento sostanziale di codifica, verifica e validazione, e un prodotto sottoposto al proponente come \term{Minimum Viable Product}.
-\glossentry{Program Evaluation and Review Technique}{PERT}
-La \term{Program Evaluation and Review Technique} (PERT) è una tecnica statistica di project management utilizzata per analizzare, rappresentare e stimare la durata delle \term{Task} necessarie al completamento di un progetto, tenendo conto dell'incertezza tramite stime ottimistiche, probabili e pessimistiche.
 \glossentry{Proof of Concept}{PoC}
 Il \term{Proof of Concept} (PoC) è una realizzazione prototipale parziale o sperimentale sviluppata con l'obiettivo di dimostrare la fattibilità tecnica di una soluzione architetturale o l'idoneità delle tecnologie scelte prima di procedere allo \term{Sviluppo} completo del prodotto.
 \glossentry{Pull Request}{PR, pull requests}
@@ -234,8 +219,6 @@ La \term{Sezione} è un'unità logica e strutturale di suddivisione interna di u
 Uno \term{Snapshot} è la fotografia immutabile e datata dello stato di uno \term{Store}, prodotta da una \term{Scansione}. Uno snapshot non viene mai modificato: due scansioni sullo stesso stato dello store producono lo stesso \term{Grafo}, e il confronto tra due snapshot mostra cosa è cambiato nel tempo.
 \glossentry{Software Development Kit}{SDK}
 Un \term{Software Development Kit} (SDK) è un insieme di librerie, strumenti e documentazione che un fornitore mette a disposizione per sviluppare su una piattaforma. Nel progetto sono usati, ad esempio, il \emph{Workflow SDK} e l'\emph{AI SDK} di \term{Vercel}.
-\glossentry{SOLID}{}
-\term{SOLID} è un acronimo che identifica i cinque principi fondamentali della programmazione e della progettazione orientata agli oggetti (\emph{Single Responsibility}, \emph{Open-Closed}, \emph{Liskov Substitution}, \emph{Interface Segregation} e \emph{Dependency Inversion}). Tali principi guidano il \term{Team} nella scrittura di codice pulito, modulare, facilmente estensibile e manutenibile durante tutto lo \term{Sviluppo}.
 \glossentry{Sprint}{sprints}
 Uno \term{Sprint} è un'iterazione di durata prefissata, nel progetto di due settimane, al termine della quale il \term{Team} produce un incremento verificabile, ne valuta i risultati e pianifica l'iterazione successiva. Il concetto deriva da \term{Scrum}.
 \glossentry{SQuaRE}{}
@@ -265,8 +248,6 @@ Il \term{Team} indica il gruppo di lavoro dei componenti del progetto, organizza
 Il \term{Tema} di uno \term{Store} \term{Shopify} è l'insieme dei file che definiscono l'aspetto e il comportamento del negozio online: template, sezioni, snippet e risorse statiche, scritti in \term{Liquid}. Uno store può avere più temi, di cui uno solo pubblicato; Sonar li analizza staticamente per trovare i riferimenti a \term{Metafield} e applicazioni.
 \glossentry{Tenant}{}
 Un \term{Tenant} è l'organizzazione a cui appartengono utenti e dati in un sistema condiviso da più clienti (\emph{multi-tenant}). In Sonar ogni \term{Utente} è associato a un'organizzazione e vede solo gli store e gli snapshot di questa; l'isolamento è garantito dalla \term{Row Level Security}.
-\glossentry{Test-Driven Development}{TDD}
-Il \term{Test-Driven Development} (TDD) è una pratica di sviluppo software in cui i test automatici vengono scritti prima del codice funzionale vero e proprio. Il processo segue un ciclo iterativo di tre fasi (\emph{red-green-refactoring}): si scrive un test che fallisce, si implementa il codice minimo necessario per superarlo e infine si procede all'\term{Refactoring} del codice per migliorarne la qualità, garantendo un'elevata copertura e robustezza del sistema.
 \glossentry{Transport Layer Security}{TLS}
 Il \term{Transport Layer Security} (TLS) è il protocollo crittografico che protegge le comunicazioni in rete garantendone riservatezza e integrità; è la base di HTTPS. Il capitolato richiede che le comunicazioni di Sonar avvengano su TLS.
 \glossentry{TypeScript}{}
