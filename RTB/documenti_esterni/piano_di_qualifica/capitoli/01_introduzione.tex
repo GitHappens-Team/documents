@@ -1,0 +1,54 @@
+% !TEX root = ../main.tex
+\section{Introduzione}
+
+\subsection{Finalità del documento}
+Il presente documento definisce le strategie di verifica, di validazione e gli obiettivi quantitativi di qualità adottati dal gruppo \textbf{Git Happens} per la realizzazione del progetto \textbf{Sonar}, relativo al capitolato d'appalto \textbf{C8} proposto dall'azienda \textbf{Halue S.r.l. Società Benefit} nell'ambito del corso di Ingegneria del Software.
+
+In conformità ai principi del Sistema Qualità (\textbf{ISO 9000}) e allo standard \textbf{ISO/IEC 12207:1995}, il \textit{Piano di Qualifica} declina nella \textbf{visione verticale} specifica del progetto \textbf{Sonar} il modo di lavorare (\textit{Way of Working}, visione orizzontale) stabilito nelle \textit{Norme di Progetto}, integrando i tre elementi costitutivi della qualità:
+\begin{itemize}
+    \item \textbf{Piano della Qualità}: stabilire le metriche e le relative soglie di accettabilità e di ottimalità per la qualità di processo e per la qualità di prodotto;
+    \item \textbf{Controllo di Qualità}: definire le attività e le strategie di verifica (analisi statica e analisi dinamica) e di validazione applicate alla documentazione e al software;
+    \item \textbf{Miglioramento continuo}: monitorare sistematicamente le metriche rilevate al termine di ciascun periodo di lavoro (sprint) attraverso il cruscotto di valutazione, analizzando le cause di eventuali scostamenti e pianificando azioni correttive secondo il ciclo PDCA.
+\end{itemize}
+
+In aggiunta alle finalità didattiche e gestionali del corso, il presente documento -- e in particolare la Sezione~4 con le tabelle di specifica, esecuzione e tracciamento dei casi di prova -- assolve al ruolo di \textbf{\textit{Test book}} richiesto dal requisito obbligatorio \texttt{RNF-02} (deliverable \texttt{D8}) del capitolato \textbf{C8}.
+
+La raccolta delle metriche e l'aggiornamento del cruscotto avvengono con cadenza bisettimanale, al termine di ciascuno sprint durante la riunione di retrospettiva, a cura del \textbf{Verificatore} di turno in coordinamento con il \textbf{Responsabile}.
+
+Il documento è rivolto ai componenti del gruppo \textbf{Git Happens}, all'azienda proponente \textbf{Halue S.r.l. SB} e ai docenti di riferimento (\textbf{Prof. T. Vardanega} e \textbf{Prof. R. Cardin}). Data la natura iterativa e incrementale dello sviluppo, il \textit{Piano di Qualifica} costituisce un documento evolutivo, aggiornato progressivamente lungo le fasi di RTB e PB.
+
+\subsection{Glossario}
+Al fine di evitare ambiguità nell'interpretazione di termini tecnici, acronimi o vocaboli specifici del dominio applicativo, il gruppo mantiene aggiornato il documento \textit{Glossario}. Ogni termine presente nel testo contrassegnato dalla lettera \textbf{G} posta a pedice (es. \term{termine}) rimanda alla relativa definizione univoca contenuta nel \textit{Glossario}.
+
+\subsection{Riferimenti}
+
+\subsubsection{Riferimenti normativi}
+\begin{itemize}
+    \item \textit{Norme di Progetto} (documento interno del gruppo \textbf{Git Happens}, versione in evoluzione per la RTB):\\
+    \url{https://githappens-team.github.io/content/RTB/documenti_interni/norme_di_progetto/norme_di_progetto.pdf};
+    \item \textbf{Capitolato d'appalto C8 -- Sonar}: \textit{Documentazione vivente di uno store Shopify} (Halue S.r.l. SB, cod. \texttt{HAL-IS26-001}, v1.1.0 del 15/09/2026):\\
+    \url{https://www.math.unipd.it/~tullio/IS-1/2026/Progetto/C8-Sonar.pdf} (Consultato: 04/12/2026);
+    \item \textbf{Regolamento del progetto didattico}:\\
+    \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/PD1.pdf} (Consultato: 04/12/2026);
+    \item \textbf{Standard ISO/IEC 12207:1995} (\textit{Software life cycle processes}):\\
+    \url{https://www.math.unipd.it/~tullio/IS-1/2009/Approfondimenti/ISO_12207-1995.pdf} (Consultato: 04/12/2026).
+\end{itemize}
+
+\subsubsection{Riferimenti informativi}
+\begin{itemize}
+    \item \textit{Glossario} (documento del gruppo \textbf{Git Happens}, versione in evoluzione per la RTB):\\
+    \url{https://githappens-team.github.io/content/RTB/documenti_interni/glossario/glossario.pdf};
+    \item \textit{Piano di Progetto} (documento del gruppo \textbf{Git Happens}, versione in evoluzione per la RTB):\\
+    \url{https://githappens-team.github.io/content/RTB/documenti_esterni/piano_di_progetto/piano_di_progetto.pdf};
+    \item \textit{Analisi dei Requisiti} (documento del gruppo \textbf{Git Happens}, versione in evoluzione per la RTB):\\
+    \url{https://githappens-team.github.io/content/RTB/documenti_esterni/analisi_requisiti/analisi_requisiti.pdf};
+    \item \textbf{Famiglia di standard ISO/IEC 25000 (SQuaRE)} (\textit{Systems and software Quality Requirements and Evaluation}), in particolare \textbf{ISO/IEC 25010} (modello di qualità), \textbf{ISO/IEC 25020} (misurazione), \textbf{ISO/IEC 25030} (requisiti di qualità) e \textbf{ISO/IEC 25040} (valutazione):\\
+    \url{https://iso25000.com} (Consultato: 04/12/2026);
+    \item \textbf{Materiale didattico del corso di Ingegneria del Software}:
+    \begin{itemize}
+        \item \textit{Qualità del software (T07)}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T07.pdf} (Consultato: 04/12/2026);
+        \item \textit{Qualità di processo (T08)}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T08.pdf} (Consultato: 04/12/2026);
+        \item \textit{Verifica e validazione: introduzione (T09)}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T09.pdf} (Consultato: 04/12/2026);
+        \item \textit{Verifica e validazione: analisi statica (T10)}: \url{https://www.math.unipd.it/~tullio/IS-1/2026/Dispense/T10.pdf} (Consultato: 04/12/2026).
+    \end{itemize}
+\end{itemize}
