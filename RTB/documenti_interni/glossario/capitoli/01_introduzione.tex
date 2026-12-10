@@ -7,20 +7,42 @@ Il presente documento costituisce il \textbf{Glossario} ufficiale del gruppo \te
 L'obiettivo di questa sezione è fornire definizioni chiare, univoche e rigorose di tutti i termini tecnici, gli acronimi, le abbreviazioni e i concetti chiave che potrebbero risultare ambigui o complessi all'interno della documentazione di progetto. 
 All'interno dei documenti redatti dal gruppo, ciascun termine incluso nel glossario è contrassegnato da una lettera pedice ``G'' (ad esempio, \term{Termine}) per indicare immediatamente al lettore la presenza di una definizione formale e condivisa, facilitando la comprensione e standardizzando il linguaggio utilizzato tra tutti gli stakeholder coinvolti.
 \section{A}
+\glossentry{Actual Cost}{AC}
+L'\term{Actual Cost} (AC) è il costo effettivamente sostenuto per il lavoro svolto fino a una determinata data, calcolato sulla base delle ore rendicontate dai membri del \term{Team}. Insieme a \term{Planned Value} ed \term{Earned Value} è una delle grandezze di base dell'\term{Earned Value Management}.
 \glossentry{Analisi dei requisiti}{}
 L'attività di analisi dei requisiti consiste nella comprensione e formalizzazione delle esigenze espresse dall'azienda proponente Halue S.r.l. SB per il progetto. I requisiti sono classificati in obbligatori, desiderabili e opzionali, distinguendo tra aspetti funzionali, di qualità e di vincolo. L'intero processo è tracciato mediante matrici di copertura che collegano le richieste con i casi d'uso in \term{Unified Modeling Language} e con i relativi test, garantendo coerenza durante tutto lo \term{Sviluppo}.
+\glossentry{Application Programming Interface}{API}
+Un'\term{Application Programming Interface} (API) è l'insieme di operazioni, formati e regole con cui un sistema software mette a disposizione le proprie funzionalità ad altri programmi. In Sonar le API di \term{Shopify}, in particolare la \emph{Admin API} basata su \term{GraphQL}, sono la fonte da cui la \term{Scansione} legge la configurazione dello \term{Store}.
+\glossentry{Architecture Decision Record}{ADR}
+Un \term{Architecture Decision Record} (ADR) è un documento breve che registra una decisione architetturale significativa: il contesto, la decisione presa, le alternative considerate e le conseguenze. Il capitolato ne richiede la redazione per le scelte di progetto rilevanti, così che ogni decisione resti tracciabile e motivata.
 \glossentry{Attività}{}
 Le \term{Attività} di progetto rappresentano l'insieme delle unità di lavoro operative necessarie per raggiungere gli \term{Obiettivo} stabiliti. Gestite tramite l'\term{Issue Tracking System} di \term{Jira} e coordinate dal \term{Team} in base ai rispettivi \term{Ruolo}, esse si suddividono in compiti di gestione, analisi e progettazione, programmazione e implementazione (tramite \term{Proof of Concept} e \term{Minimum Viable Product}), e verifica e controllo mediante \term{Pull Request}. L'esecuzione è organizzata in iterazioni bisettimanali basate su \term{Task} definiti.
+\glossentry{Attore}{attori}
+Nei casi d'uso, un \term{Attore} è un'entità esterna al sistema (utente umano, sistema software o componente temporale) che interagisce con esso; rappresenta un punto di vista, non una persona specifica. L'attore primario avvia l'interazione per raggiungere un proprio obiettivo, mentre l'attore secondario è un sistema esterno di cui il sistema si serve per completarla (per Sonar, ad esempio, Google e \term{Shopify}).
 \section{B}
+\glossentry{Baseline}{baselines}
+Una \term{Baseline} è la versione approvata di un prodotto di lavoro di progetto, composto da software e documentazione, che può essere modificata solo attraverso procedure formali di controllo delle modifiche. Il raggiungimento di una \term{Milestone} si concretizza nella realizzazione di una baseline; nel progetto didattico le baseline attese sono la \term{Requirements and Technology Baseline} e la \term{Product Baseline}.
+\glossentry{Branch Coverage}{}
+La \term{Branch Coverage} (copertura dei rami) è una metrica di test strutturale che misura la percentuale di rami decisionali del codice sorgente (come i rami \emph{true} e \emph{false} delle strutture condizionali) percorsi durante l'esecuzione della suite di test automatici, rispetto al totale dei rami presenti. Nel progetto è misurata tramite \term{Vitest} ed è una delle metriche di processo definite nel \term{Piano di Qualifica}.
 \glossentry{Budget}{}
-Il \term{Budget} rappresenta la stima preventiva delle risorse finanziarie necessarie per il completamento del progetto o di specifiche \term{Task}, allocate e monitorate dal \term{Team} in coerenza con la \term{Technology Baseline} e gli \term{Obiettivo} stabiliti.
+Il \term{Budget} rappresenta la stima preventiva delle risorse finanziarie necessarie per il completamento del progetto o di specifiche \term{Task}, allocate e monitorate dal \term{Team} in coerenza con la \term{Requirements and Technology Baseline} e gli \term{Obiettivo} stabiliti.
+\glossentry{Budget at Completion}{BAC}
+Il \term{Budget at Completion} (BAC) è il \term{Budget} complessivo previsto per la realizzazione dell'intero progetto, fissato nel \term{Piano di Progetto}. Nell'\term{Earned Value Management} è il valore di riferimento con cui si confrontano gli altri indicatori, come l'\term{Estimate at Completion}.
 \section{C}
+\glossentry{Caso d'uso}{casi d'uso, UC}
+Un \term{Caso d'uso} (UC, dall'inglese \emph{use case}) è una situazione in cui il sistema viene utilizzato per soddisfare uno o più bisogni di un \term{Attore}, descritta dall'esterno e senza dettagli implementativi. Ogni caso d'uso raccoglie gli scenari che hanno uno scopo finale comune ed è uno strumento per individuare i requisiti funzionali. Nell'\term{Analisi dei requisiti} ogni caso d'uso è identificato da un codice (UC1, UC2, ...) e rappresentato con diagrammi \term{Unified Modeling Language}.
+\glossentry{Continuous Delivery}{CD, CI/CD}
+La \term{Continuous Delivery} (CD) è la pratica che estende la \term{Continuous Integration}: ogni modifica integrata e verificata produce automaticamente una versione pronta per il rilascio; quando anche il rilascio è automatico si parla di \emph{Continuous Deployment}. L'espressione CI/CD indica la pipeline che unisce queste pratiche, realizzata dal \term{Team} con GitHub Actions.
 \glossentry{Continuous Integration}{CI}
 La \term{Continuous Integration} è una pratica di sviluppo software che prevede l'integrazione frequente e automatica del codice sorgente in un repository condiviso, accompagnata da test automatizzati per rilevare tempestivamente eventuali conflitti o errori.
 \glossentry{Cost Performance Index}{CPI}
 Il \term{Cost Performance Index} è una metrica di project management utilizzata per valutare l'efficienza dei costi di un progetto, confrontando il valore del lavoro effettivamente completato con i costi effettivi sostenuti.
 \glossentry{Costo}{costi}
 Il \term{Costo} rappresenta il consumo di risorse finanziarie, temporali o umane impiegate per lo svolgimento delle \term{Task} e il raggiungimento degli \term{Obiettivo} di progetto, monitorato costantemente dal \term{Team}.
+\glossentry{Cron}{}
+\term{Cron} è il meccanismo, nato nei sistemi Unix, che esegue operazioni a intervalli o orari prestabiliti, descritti da un'espressione di pianificazione. In Sonar le scansioni periodiche sono avviate tramite \emph{Vercel Cron}, che sul piano gratuito \emph{Hobby} di \term{Vercel} consente al massimo un'esecuzione al giorno.
+\glossentry{Custom app}{custom apps}
+Una \term{Custom app} è un'applicazione \term{Shopify} creata per un singolo \term{Store} e non distribuita tramite lo \emph{Shopify App Store}. Sonar accede a ogni store tramite una custom app con permessi (\emph{scope}) di sola lettura, le cui credenziali (\emph{Client ID} e \emph{Client Secret}) vengono fornite dall'\term{Utente} al momento della registrazione dello store.
 \glossentry{Customer Acceptance}{}
 La \term{Customer Acceptance} è la fase in cui il prodotto software completato viene presentato al committente per verificarne la conformità ai requisiti concordati e ottenere l'approvazione formale.
 \section{D}
@@ -28,6 +50,8 @@ La \term{Customer Acceptance} è la fase in cui il prodotto software completato 
 La \term{Dashboard} è un'interfaccia grafica centralizzata che aggrega, elabora e visualizza in tempo reale le metriche chiave di progetto, gli indicatori di prestazione e lo stato di avanzamento delle \term{Task}. Questo strumento, introdotto a supporto del monitoraggio operativo del \term{Team}, è stato mutuato direttamente dalle specifiche e dalle esigenze descritte nei documenti di progetto forniti dal proponente.
 \glossentry{Data Transfer Object}{DTO}
 Il \term{Data Transfer Object} (DTO) è un pattern architetturale utilizzato per trasferire dati tra sottosistemi o componenti software differenti. Il suo impiego evita di esporre direttamente i modelli di dominio interni, riducendo l'accoppiamento e ottimizzando le performance di rete e serializzazione, in conformità con i requisiti architetturali definiti per il \term{Sviluppo}.
+\glossentry{Definition of Done}{DoD}
+La \term{Definition of Done} (DoD) è l'insieme di condizioni condivise che un'attività deve soddisfare per essere considerata completata, ad esempio la verifica superata e la revisione approvata. Il \term{Team} la fissa nelle \term{Norme di Progetto} e la usa anche come base per le liste di controllo della verifica.
 \glossentry{Demo}{}
 La \term{Demo} (dimostrazione) è una presentazione pratica e funzionale del prodotto software (o di un suo prototipo incrementale) rivolta al committente e agli stakeholder, finalizzata a mostrare le funzionalità implementate e a raccogliere feedback tempestivi durante il ciclo di vita.
 \glossentry{DevOps}{}
@@ -39,6 +63,10 @@ Il \term{Documento} rappresenta qualsiasi artefatto informativo formale redatto 
 L'\term{Earned Value} (valore guadagnato) è una metrica fondamentale del project management che esprime in termini monetari o di risorse il valore del lavoro effettivamente completato rispetto alla pianificazione iniziale, fornendo una misura oggettiva dell'avanzamento reale del progetto.
 \glossentry{Earned Value Management}{EVM}
 L'\term{Earned Value Management} (EVM) è una metodologia di gestione e controllo integrato dei progetti che unisce ambito, tempi e costi. Attraverso il monitoraggio di indicatori chiave, consente di misurare le performance e di prevedere con precisione l'andamento futuro e la spesa finale del progetto, in conformità con i processi definiti nei documenti di pianificazione.
+\glossentry{End-to-End}{E2E, end-to-end}
+Un test \term{End-to-End} (E2E) verifica il sistema nel suo insieme simulando il percorso reale di un \term{Utente}, dall'interfaccia fino alla persistenza dei dati. Nel progetto i test E2E sono eseguiti con \term{Playwright}.
+\glossentry{ESLint}{}
+\term{ESLint} è uno strumento di analisi statica per codice \term{JavaScript} e \term{TypeScript} che segnala errori, costrutti problematici e violazioni delle convenzioni di stile. Nel progetto viene eseguito in \term{Continuous Integration}: una \term{Pull Request} che presenta errori di \emph{linting} non può essere integrata.
 \glossentry{Estimate at Completion}{EAC}
 L'\term{Estimate at Completion} (EAC) rappresenta la stima aggiornata del costo totale che il progetto avrà una volta completato, calcolata periodicamente a partire dai costi effettivi sostenuti e dalle performance registrate dal \term{Team}.
 \glossentry{Estimate to Complete}{ETC}
@@ -55,6 +83,17 @@ Il diagramma di \term{Gantt} è uno strumento di pianificazione temporale e visu
 \term{Git} è un sistema di controllo di versione distribuito e open source, progettato per gestire con efficacia e velocità qualsiasi tipo di progetto software. Consente a più sviluppatori di lavorare in parallelo sullo stesso codice sorgente, tracciando ogni modifica, gestendo i rami di sviluppo (\emph{branch}) e risolvendo eventuali conflitti d'integrazione.
 \glossentry{GitHub}{}
 \term{GitHub} è una piattaforma basata sul web per l'hosting di repository \term{Git} e la collaborazione allo \term{Sviluppo} software. Offre strumenti avanzati per la gestione del codice, il tracciamento delle modifiche, la revisione paritaria tramite \emph{Pull Request} e l'automazione dei flussi di lavoro tramite integrazione continua, rappresentando la piattaforma principale utilizzata dal gruppo per la gestione del progetto.
+\glossentry{Grafo}{grafi}
+Il \term{Grafo} è la struttura con cui Sonar rappresenta uno \term{Store}: i nodi sono le entità dello store (applicazioni, \term{Webhook}, definizioni di \term{Metafield}, file del \term{Tema}, funzioni, canali di vendita), gli archi sono le dipendenze dirette e indirette tra di esse. Ogni arco riporta la fonte dell'evidenza e un livello di confidenza esplicito (\emph{accertato}, \emph{probabile} o \emph{ipotizzato}).
+\glossentry{GraphQL}{}
+\term{GraphQL} è un linguaggio di interrogazione per \term{Application Programming Interface} in cui il client specifica esattamente quali dati vuole ricevere, anche da più risorse collegate, con una sola richiesta. \term{Shopify} espone la propria \emph{Admin API} tramite GraphQL; Sonar la usa per leggere la configurazione degli store, rispettando i limiti di costo delle interrogazioni imposti dalla piattaforma (\term{Rate limiting}).
+\section{H}
+\glossentry{Halue S.r.l. SB}{Halue S.r.l. Società Benefit, Halue}
+\term{Halue S.r.l. SB} (Società Benefit) è l'azienda proponente del capitolato C8, da cui nasce il progetto Sonar. Partner \emph{Shopify Plus}, accompagna aziende ed enti nella trasformazione digitale del commercio; nel progetto è l'interlocutore con cui il \term{Team} concorda e valida i requisiti del prodotto.
+\glossentry{HyperText Markup Language}{HTML}
+L'\term{HyperText Markup Language} (HTML) è il linguaggio di markup con cui si descrive la struttura delle pagine web. In Sonar è uno dei formati in cui si può esportare la documentazione generata, insieme a Markdown.
+\glossentry{HyperText Transfer Protocol}{HTTP, HTTPS}
+L'\term{HyperText Transfer Protocol} (HTTP) è il protocollo applicativo con cui client e server si scambiano richieste e risposte sul web. Su HTTP viaggiano le chiamate alle \term{Application Programming Interface} di \term{Shopify} e le notifiche dei \term{Webhook}; nella variante cifrata HTTPS la comunicazione è protetta da \term{Transport Layer Security}.
 \section{I}
 \glossentry{Incontro}{incontri}
 L'\term{Incontro} (o riunione) rappresenta un momento di confronto formale o informale tra i membri del \term{Team}, o tra il gruppo e il proponente \term{Halue S.r.l. SB}, finalizzato alla condivisione dello stato di avanzamento, alla discussione di scelte architetturali o organizzative e alla stesura di un apposito \term{Verbale}.
@@ -64,11 +103,17 @@ L'\term{Indice} è la struttura di navigazione testuale inserita all'inizio dell
 Un \term{Integrated Development Environment} (IDE) è un software applicativo che fornisce un ambiente di \term{Sviluppo} completo, integrando in un'unica interfaccia editor di codice, strumenti di compilazione, debugging e gestione del controllo di versione.
 \glossentry{Institute of Electrical and Electronics Engineers}{IEEE}
 L'\term{Institute of Electrical and Electronics Engineers} (IEEE) è la più grande organizzazione professionale internazionale senza scopo di lucro dedicata all'avanzamento della tecnologia e alla definizione di standard globali in ambito ingegneristico, informatico ed elettronico, i cui modelli normativi costituiscono il riferimento per i processi di qualità del progetto.
+\glossentry{Intelligenza Artificiale}{IA, AI}
+L'\term{Intelligenza Artificiale} (IA, in inglese AI) è il campo dell'informatica che sviluppa sistemi in grado di svolgere compiti che richiedono capacità tipicamente umane, come comprendere e generare linguaggio. In Sonar può essere impiegata solo per generare descrizioni delle entità o normalizzarne i nomi, tramite un \term{Large Language Model}, con il contenuto sempre segnalato come generato: la decisione che un'entità sia \term{orfana} resta deterministica e spiegabile.
+\glossentry{International Electrotechnical Commission}{IEC, ISO/IEC}
+L'\term{International Electrotechnical Commission} (IEC) è l'organizzazione internazionale che pubblica norme tecniche nei settori elettrico, elettronico e delle tecnologie correlate. Insieme all'\term{International Organization for Standardization} pubblica le norme congiunte ISO/IEC, tra cui la ISO/IEC 12207 sui processi di ciclo di vita del software e la serie ISO/IEC 25000 (\term{SQuaRE}) sulla qualità del prodotto software, usate come riferimento nei documenti di progetto.
 \glossentry{International Organization for Standardization}{ISO}
 L'\term{International Organization for Standardization} (ISO) è un'organizzazione non governativa internazionale che sviluppa e pubblica norme tecniche e di gestione a livello globale. Le specifiche ISO (come quelle relative ai cicli di vita del software e alla qualità) rappresentano il quadro normativo di riferimento adottato dal gruppo.
 \glossentry{Issue Tracking System}{ITS}
 L'\term{Issue Tracking System} è lo strumento software utilizzato per la gestione, l'assegnazione e il monitoraggio delle \term{Task}, dei bug e delle richieste di modifica durante l'intero ciclo di vita del progetto, integrato direttamente nei flussi di lavoro del \term{Team} tramite piattaforme come \term{Jira}.
 \section{J}
+\glossentry{JavaScript}{}
+\term{JavaScript} è il linguaggio di programmazione eseguito nativamente dai browser web e, tramite ambienti come Node.js, anche lato server. \term{TypeScript}, il linguaggio adottato dal \term{Team}, ne è un'estensione con tipizzazione statica.
 \glossentry{JavaScript Object Notation}{JSON}
 La \term{JavaScript Object Notation} (JSON) è un formato di interscambio di dati leggero, basato su testo e indipendente dal linguaggio di programmazione. Grazie alla sua struttura basata su coppie chiave-valore, viene ampiamente utilizzata nello \term{Sviluppo} software moderno per la comunicazione tra client e server, ad esempio attraverso API REST.
 \glossentry{Jira}{}
@@ -76,43 +121,67 @@ La \term{JavaScript Object Notation} (JSON) è un formato di interscambio di dat
 \section{K}
 \glossentry{Kanban}{}
 Il \term{Kanban} è un metodo di gestione del lavoro visuale e agile, progettato per aiutare i team a identificare, gestire e ottimizzare il flusso di lavoro. Attraverso l'uso di una bacheca digitale o fisica divisa in colonne (che rappresentano i diversi stati delle \term{Task}, come \emph{To Do}, \emph{In Progress} e \emph{Done}), limita il lavoro in corso (\emph{WIP limits}) per massimizzare l'efficienza e ridurre i colli di bottiglia, integrandosi con gli strumenti di project management adottati dal \term{Team}.
+\glossentry{KLOC}{}
+\term{KLOC} (\emph{thousand lines of code}) è un'unità di misura della dimensione del codice sorgente pari a mille righe. Viene usata come denominatore nelle metriche di densità, ad esempio il numero di avvisi o difetti ogni mille righe di codice.
 \section{L}
+\glossentry{Large Language Model}{LLM}
+Un \term{Large Language Model} (LLM) è un modello di \term{Intelligenza Artificiale} addestrato su grandi quantità di testo, in grado di comprendere e generare linguaggio naturale. Nel progetto può essere usato solo per generare descrizioni o normalizzare nomi delle entità, con il contenuto contrassegnato come generato; non interviene nelle decisioni delle \term{regole di rilevamento}.
 \glossentry{LaTeX}{}
 \term{LaTeX} è un linguaggio e un sistema di preparazione dei documenti basato su markup, ampiamente utilizzato nell'ambito accademico e professionale per la stesura di testi tecnici e scientifici complessi. Grazie alla separazione tra contenuto e formattazione, garantisce un'elevata qualità tipografica ed è lo strumento principale adottato dal \term{Team} per la redazione della documentazione ufficiale di progetto.
+\glossentry{Liquid}{}
+\term{Liquid} è il linguaggio di template open source creato da \term{Shopify}, con cui sono scritti i file dei temi (template, sezioni e snippet). Sonar analizza staticamente il codice Liquid dei temi per individuare i riferimenti ai \term{Metafield} e ricostruire le inclusioni tra i file.
 \section{M}
-\glossentry{Method Branch Coverage}{}
-La \term{Method Branch Coverage} (copertura dei rami per metodo) è una metrica di test strutturale che misura la percentuale di rami decisionali (come i rami \emph{true} e \emph{false} nelle strutture condizionali) che sono stati effettivamente eseguiti durante la suite di test rispetto al totale dei rami presenti in ciascun metodo, garantendo un elevato standard di affidabilità del codice.
+\glossentry{Metafield}{metafields}
+Un \term{Metafield} è un campo personalizzato che \term{Shopify} permette di aggiungere alle risorse dello \term{Store} (ad esempio prodotti, clienti o ordini) per memorizzare informazioni non previste dal modello standard. Ogni metafield segue una definizione (\emph{namespace}, chiave e tipo); Sonar acquisisce le definizioni e ne misura l'utilizzo effettivo tramite campionamento, per individuare quelle mai referenziate né popolate.
+\glossentry{Metaobject}{metaobjects}
+Un \term{Metaobject} è un tipo di dato personalizzato definito su \term{Shopify}, composto da più campi, le cui istanze possono essere collegate alle risorse dello \term{Store} tramite \term{Metafield}. Sonar ne acquisisce le definizioni per includerle nel \term{Grafo} delle dipendenze.
+\glossentry{Milestone}{milestones}
+Una \term{Milestone} è un punto di avanzamento atteso nel tempo di progetto, fissato in una data precisa. Il suo raggiungimento si concretizza nella realizzazione di una \term{Baseline}; nel progetto didattico le milestone corrispondono alle revisioni di avanzamento, la \term{Requirements and Technology Baseline} e la \term{Product Baseline}.
 \glossentry{Minimum Viable Product}{MVP}
 Il \term{Minimum Viable Product} (MVP) rappresenta la versione iniziale di un prodotto software dotata del set minimo di funzionalità indispensabili per soddisfare i requisiti chiave e consentire agli utenti o al committente di testare il valore della soluzione, fungendo da base per i successivi incrementi di \term{Sviluppo}.
 \glossentry{Mock}{mocks}
 Un \term{Mock} è un oggetto simulato utilizzato nei test automatizzati per replicare il comportamento di componenti reali complessi o esterni (come database o API di terze parti). Permette al \term{Team} di isolare la porzione di codice in esame e verificarne il corretto funzionamento in un ambiente controllato.
 \glossentry{Mock Service Worker}{MSW}
 Il \term{Mock Service Worker} (MSW) è una libreria moderna utilizzata nello \term{Sviluppo} frontend per intercettare le richieste di rete a livello di livello di servizio (\emph{Service Worker}). Consente di simulare risposte di rete realistiche sia durante lo sviluppo locale che durante l'esecuzione dei test, garantendo stabilità e indipendenza dai sistemi esterni.
-\glossentry{Modified Statement Coverage}{}
-La \term{Modified Statement Coverage} (copertura delle istruzioni modificata) è una metrica di testing orientata a verificare che le singole istruzioni eseguibili all'interno del codice sorgente siano state coperte in modo adeguato dai test automatici, contribuendo al raggiungimento degli obiettivi di qualità definiti nei piani di verifica.
 \section{N}
 \glossentry{Next.js}{}
 \term{Next.js} è un framework \term{React} open source sviluppato da Vercel che consente la creazione di applicazioni web orientate alla produzione. Offre funzionalità avanzate come il rendering lato server (\emph{SSR}), la generazione di siti statici (\emph{SSG}) e il routing basato su file system, rappresentando la tecnologia principale scelta dal \term{Team} per lo \term{Sviluppo} dell'interfaccia utente del progetto.
+\glossentry{Norme di Progetto}{NdP}
+Le \term{Norme di Progetto} (NdP) sono il documento interno che fissa il \term{Way of Working} del gruppo: le regole, le procedure, gli strumenti e le convenzioni che ogni membro del \term{Team} segue nello svolgimento delle attività di progetto.
 \section{O}
 \glossentry{Obiettivo}{obiettivi}
 L'\term{Obiettivo} rappresenta il traguardo o il risultato atteso che il \term{Team} si impegna a raggiungere, sia in termini di qualità e funzionalità del prodotto software sia rispetto alla pianificazione temporale e al rispetto del \term{Budget} stabiliti nei piani di progetto.
 \glossentry{Object-Relational Mapping}{ORM}
 L'\term{Object-Relational Mapping} (ORM) è una tecnica di programmazione che consente di convertire i dati tra sistemi di tipo incompatibili nei database relazionali e nei linguaggi di programmazione orientati agli oggetti, facilitando l'interazione con la base di dati tramite oggetti software e accelerando lo \term{Sviluppo}.
-\glossentry{Open Authorization}{OAuth, OpenAuthorization}
+\glossentry{Open Authorization}{OAuth, OAuth2, OpenAuthorization}
 L'\term{Open Authorization} (OAuth) è un protocollo standard aperto per l'autorizzazione che consente agli utenti di concedere a siti Web o applicazioni di terze parti l'accesso alle proprie informazioni su un altro servizio, senza doverne condividere le credenziali di accesso e garantendo elevati standard di sicurezza.
 \glossentry{OpenID Connect}{OIDC}
 L'\term{OpenID Connect} (OIDC) è un protocollo di autenticazione basato su standard aperto, costruito come livello sopra il protocollo \term{OpenAuthorization} (OAuth 2.0). Consente alle applicazioni di verificare l'identità dell'utente sulla base dell'autenticazione eseguita da un server di autorizzazione esterno, ricevendo al contempo informazioni di profilo di base tramite un token di sicurezza (\emph{ID Token}).
+\glossentry{OpenTelemetry}{}
+\term{OpenTelemetry} è uno standard open source per raccogliere tracce, metriche e log dalle applicazioni in modo indipendente dal fornitore del servizio di monitoraggio. Il capitolato lo indica tra le tecnologie consigliate per l'osservabilità del sistema.
+\glossentry{Orfano}{orfani, orfana, orfane}
+In Sonar un'entità è \term{orfana} quando risulta scollegata dal resto dello \term{Store}: ad esempio una definizione di \term{Metafield} mai referenziata né popolata, un \term{Webhook} di un'applicazione non più installata o un file del \term{Tema} non incluso da nessun altro. La classificazione è prodotta in modo deterministico dalle \term{regole di rilevamento} ed è sempre accompagnata dall'evidenza che la giustifica.
 \section{P}
+\glossentry{Piano di Progetto}{PdP}
+Il \term{Piano di Progetto} (PdP) è il documento in cui il gruppo pianifica il progetto: analisi dei rischi, modello di sviluppo, suddivisione in periodi, \term{Preventivo} e consuntivo di ore e costi per ciascun \term{Ruolo}.
+\glossentry{Piano di Qualifica}{PdQ}
+Il \term{Piano di Qualifica} (PdQ) è il documento che definisce gli obiettivi di qualità di processo e di prodotto, le metriche con cui misurarli e le relative soglie, insieme alle strategie di verifica e di test adottate dal gruppo.
 \glossentry{Plan-Do-Check-Act}{PDCA}
 Il ciclo \term{Plan-Do-Check-Act} (PDCA), noto anche come ciclo di Deming, è un modello di gestione iterativo in quattro fasi utilizzato per il controllo e il miglioramento continuo dei processi e della qualità del prodotto software. Adottato dal \term{Team} come riferimento metodologico, consente di pianificare le attività, eseguirle, verificarne i risultati rispetto agli \term{Obiettivo} e attuare azioni correttive mirate.
 \glossentry{Planned Value}{PV}
 Il \term{Planned Value} (PV) è una metrica chiave dell'\term{Earned Value Management} che rappresenta il valore autorizzato del lavoro pianificato da completare fino a un determinato momento del progetto, fungendo da riferimento (\emph{baseline}) per misurare l'avanzamento temporale ed economico delle \term{Task}.
+\glossentry{PlantUML}{}
+\term{PlantUML} è uno strumento open source che genera diagrammi, tra cui quelli \term{Unified Modeling Language}, a partire da una descrizione testuale. Il \term{Team} lo usa per i diagrammi dei casi d'uso, che in questo modo sono versionati nel repository insieme ai sorgenti dei documenti.
 \glossentry{Playwright}{}
 \term{Playwright} è un framework open source sviluppato da Microsoft per l'automazione e il testing \emph{end-to-end} di applicazioni web moderne. Supporta i principali motori di rendering (Chromium, Firefox e WebKit) e viene impiegato dal \term{Team} per verificare il corretto funzionamento dell'interfaccia utente e dei flussi applicativi in scenari reali.
 \glossentry{Portable Document Format}{PDF}
 Il \term{Portable Document Format} (PDF) è un formato di file standard aperto sviluppato per rappresentare documenti in modo indipendente dall'hardware, dal sistema operativo e dal software applicativo utilizzati per crearli o visualizzarli. È il formato standard adottato dal gruppo per l'esportazione e la consegna ufficiale di ogni \term{Documento} redatto in \term{LaTeX}.
+\glossentry{PostgreSQL}{}
+\term{PostgreSQL} è un sistema open source di gestione di basi di dati relazionali, che supporta lo standard \term{Structured Query Language} e funzionalità avanzate come la \term{Row Level Security}. È il database su cui si basa \term{Supabase}, usato da Sonar per memorizzare le entità, il \term{Grafo} delle dipendenze e le metriche di scansione.
 \glossentry{Preventivo}{preventivi}
 Il \term{Preventivo} rappresenta la stima formale dei costi, delle risorse umane e dei tempi necessari per la realizzazione del progetto, elaborata dal \term{Team} in fase di pianificazione iniziale e utilizzata come base di riferimento per il monitoraggio del \term{Budget} e la consuntivazione.
+\glossentry{Product Baseline}{PB}
+La \term{Product Baseline} (PB) è la seconda revisione di avanzamento del progetto didattico, successiva alla \term{Requirements and Technology Baseline}. Valuta la maturità dell'architettura e della sua realizzazione: progettazione definitiva, avanzamento sostanziale di codifica, verifica e validazione, e un prodotto sottoposto al proponente come \term{Minimum Viable Product}.
 \glossentry{Program Evaluation and Review Technique}{PERT}
 La \term{Program Evaluation and Review Technique} (PERT) è una tecnica statistica di project management utilizzata per analizzare, rappresentare e stimare la durata delle \term{Task} necessarie al completamento di un progetto, tenendo conto dell'incertezza tramite stime ottimistiche, probabili e pessimistiche.
 \glossentry{Proof of Concept}{PoC}
@@ -120,14 +189,24 @@ Il \term{Proof of Concept} (PoC) è una realizzazione prototipale parziale o spe
 \glossentry{Pull Request}{PR, pull requests}
 Una \term{Pull Request} (PR) è un meccanismo collaborativo offerto da piattaforme come \term{GitHub} che consente a uno sviluppatore di notificare al resto del \term{Team} il completamento di una modifica su un ramo (\emph{branch}) del repository \term{Git}. Prima dell'integrazione nel ramo principale, la richiesta viene sottoposta a revisione paritaria (\emph{code review}) e ai controlli automatici di \term{Continuous Integration} per garantire la qualità del codice.
 \section{R}
+\glossentry{Rate limiting}{rate limit}
+Il \term{Rate limiting} è il meccanismo con cui un servizio limita il numero o il costo delle richieste che un client può effettuare in un intervallo di tempo. Le \term{Application Programming Interface} di \term{Shopify} lo applicano; la \term{Scansione} di Sonar deve rispettarlo, rallentando o riprendendo l'acquisizione invece di fallire.
+\glossentry{React}{}
+\term{React} è una libreria \term{JavaScript} open source, sviluppata da Meta, per costruire interfacce utente composte da componenti riutilizzabili. È la base di \term{Next.js}, il framework con cui è realizzata l'interfaccia di Sonar.
 \glossentry{Refactoring}{}
 Il \term{Refactoring} è il processo di ristrutturazione e miglioramento del codice sorgente esistente senza alterarne il comportamento esterno. Viene applicato dal \term{Team} per ridurre la complessità, eliminare la duplicazione e migliorare la leggibilità e la manutenibilità del software durante lo \term{Sviluppo}.
+\glossentry{Regola di rilevamento}{regole di rilevamento, motore di rilevamento, motore di regole}
+Una \term{Regola di rilevamento} è un controllo eseguito sul \term{Grafo} di uno \term{Snapshot} che segnala una possibile anomalia, come un'entità \term{orfana} o del codice morto. Ogni regola ha un identificativo, una severità, una motivazione leggibile e l'evidenza su cui si basa. L'insieme delle regole forma il motore di rilevamento, progettato per essere esteso con nuove regole senza modificare il resto del sistema.
 \glossentry{Representational State Transfer}{REST}
 Il \term{Representational State Transfer} (REST) è uno stile architetturale per sistemi distribuiti, ampiamente utilizzato nella progettazione di servizi web e API. Basato su operazioni stateless e sull'uso standardizzato dei metodi HTTP per manipolare risorse (spesso scambiate in formato \term{JavaScript Object Notation}), costituisce il modello di riferimento adottato nel progetto per la comunicazione tra client e server.
 \glossentry{Requirements and Technology Baseline}{RTB}
 La \term{Requirements and Technology Baseline} (RTB) rappresenta una delle principali milestone di progetto, mutuata direttamente dal capitolato e dai documenti di pianificazione. In questa fase viene consolidata la specifica dei requisiti e validata l'architettura tecnologica tramite un \term{Proof of Concept}, verificando l'idoneità degli strumenti scelti prima di procedere allo sviluppo completo del prodotto.
+\glossentry{Requisito}{requisiti}
+Un \term{Requisito} è, secondo la definizione IEEE, una capacità necessaria all'\term{Utente} per raggiungere un obiettivo (lato bisogno) oppure una capacità necessaria a un sistema per rispondere a un'aspettativa (lato soluzione). Il capitolato esprime i requisiti dal lato del bisogno; l'\term{Analisi dei requisiti} li traduce in requisiti software, ciascuno con il modo in cui ne verrà verificato il soddisfacimento.
 \glossentry{Riunione}{riunioni}
 La \term{Riunione} è un momento di incontro strutturato e pianificato tra i membri del \term{Team} (riunione interna) o con il proponente \term{Halue S.r.l. SB} (riunione esterna), finalizzato all'allineamento sullo stato dei lavori, alla risoluzione di criticità e alla presa di decisioni operative, documentate formalmente tramite un \term{Verbale}.
+\glossentry{Role-Based Access Control}{RBAC}
+Il \term{Role-Based Access Control} (RBAC) è un modello di controllo degli accessi in cui i permessi sono associati ai ruoli, e ogni \term{Utente} ottiene quelli del ruolo che ricopre invece di riceverli singolarmente.
 \glossentry{Row Level Security}{RLS}
 La \term{Row Level Security} (RLS) è una funzionalità di sicurezza avanzata dei database relazionali che consente di controllare l'accesso alle singole righe di una tabella in base all'identità o al ruolo dell'utente che esegue la query. Questo meccanismo, introdotto per soddisfare i vincoli di riservatezza emersi dalla descrizione del progetto, garantisce che ciascun utente possa visualizzare o modificare esclusivamente i dati di propria competenza.
 \glossentry{Ruolo}{ruoli}
@@ -135,18 +214,42 @@ Il \term{Ruolo} definisce l'insieme delle responsabilità, delle competenze e de
 \section{S}
 \glossentry{Scadenza}{scadenze}
 La \term{Scadenza} rappresenta il limite temporale prefissato entro il quale una specifica \term{Task}, una milestone o la consegna di un \term{Documento} deve essere completata, monitorata costantemente dal \term{Team} per garantire il rispetto della pianificazione.
+\glossentry{Scansione}{scansioni}
+La \term{Scansione} è il processo con cui Sonar legge la configurazione di uno \term{Store} \term{Shopify} (applicazioni, \term{Webhook}, definizioni di \term{Metafield} e \term{Metaobject}, temi e altre risorse) e ne produce uno \term{Snapshot}. È durevole: rispetta il \term{Rate limiting} e, se si interrompe, riprende dal punto raggiunto. Può essere avviata manualmente o pianificata periodicamente.
 \glossentry{Schedule Performance Index}{SPI}
 Lo \term{Schedule Performance Index} (SPI) è una metrica dell'\term{Earned Value Management} che misura l'efficienza temporale di un progetto, calcolata come rapporto tra il valore del lavoro effettivamente svolto (\term{Earned Value}) e quello pianificato (\term{Planned Value}). Un valore inferiore a 1 indica un ritardo rispetto alla tabella di marcia.
 \glossentry{Schedule Variance}{SV}
 La \term{Schedule Variance} (SV) è un indicatore dell'\term{Earned Value Management} che esprime, in termini monetari o di risorse, lo scostamento temporale tra il lavoro realmente completato e quello pianificato fino a una determinata data, consentendo di individuare tempestivamente eventuali ritardi nelle \term{Task}.
+\glossentry{Script tag}{script tags}
+Uno \term{Script tag} è una risorsa \term{Shopify} con cui un'applicazione inserisce uno script \term{JavaScript} esterno nelle pagine del negozio online. Sonar li acquisisce durante la \term{Scansione} per ricostruire a quale applicazione appartengono.
 \glossentry{Scrum}{}
 \term{Scrum} è un framework agile per lo \term{Sviluppo} e la gestione di progetti complessi, basato su iterazioni incrementali a durata fissa dette \emph{Sprint}. Adottato dal \term{Team} come riferimento metodologico insieme a \term{Kanban}, favorisce la collaborazione continua, l'adattabilità ai cambiamenti e il rilascio frequente di valore tramite cerimonie strutturate e \term{Ruolo} ben definiti.
+\glossentry{Separation of Concerns}{SoC}
+La \term{Separation of Concerns} (SoC) è il principio di progettazione per cui ogni parte di un sistema si occupa di un solo aspetto ben delimitato. In Sonar si traduce nella netta separazione tra le fasi della pipeline (acquisizione, normalizzazione, analisi, rilevamento e presentazione), indicata dal proponente come la proprietà architetturale più importante.
 \glossentry{Sezione}{sezioni}
 La \term{Sezione} è un'unità logica e strutturale di suddivisione interna di un \term{Documento}, utilizzata per organizzare i contenuti in modo gerarchico e modulare, migliorandone la leggibilità e la tracciabilità.
+\glossentry{Shopify}{}
+\term{Shopify} è una piattaforma in cloud per creare e gestire negozi online. Ogni \term{Store} può essere esteso con applicazioni, temi, campi personalizzati (\term{Metafield}) e automazioni; Sonar si collega agli store Shopify in sola lettura, tramite le \term{Application Programming Interface} della piattaforma, per documentarne la configurazione.
+\glossentry{Snapshot}{}
+Uno \term{Snapshot} è la fotografia immutabile e datata dello stato di uno \term{Store}, prodotta da una \term{Scansione}. Uno snapshot non viene mai modificato: due scansioni sullo stesso stato dello store producono lo stesso \term{Grafo}, e il confronto tra due snapshot mostra cosa è cambiato nel tempo.
+\glossentry{Software Development Kit}{SDK}
+Un \term{Software Development Kit} (SDK) è un insieme di librerie, strumenti e documentazione che un fornitore mette a disposizione per sviluppare su una piattaforma. Nel progetto sono usati, ad esempio, il \emph{Workflow SDK} e l'\emph{AI SDK} di \term{Vercel}.
 \glossentry{SOLID}{}
 \term{SOLID} è un acronimo che identifica i cinque principi fondamentali della programmazione e della progettazione orientata agli oggetti (\emph{Single Responsibility}, \emph{Open-Closed}, \emph{Liskov Substitution}, \emph{Interface Segregation} e \emph{Dependency Inversion}). Tali principi guidano il \term{Team} nella scrittura di codice pulito, modulare, facilmente estensibile e manutenibile durante tutto lo \term{Sviluppo}.
+\glossentry{Sprint}{sprints}
+Uno \term{Sprint} è un'iterazione di durata prefissata, nel progetto di due settimane, al termine della quale il \term{Team} produce un incremento verificabile, ne valuta i risultati e pianifica l'iterazione successiva. Il concetto deriva da \term{Scrum}.
+\glossentry{SQuaRE}{}
+\term{SQuaRE} (\emph{Systems and software Quality Requirements and Evaluation}) è la serie di norme ISO/IEC 25000 dedicata alla qualità del prodotto software: comprende il modello di qualità ISO/IEC 25010, le metriche e i processi di valutazione. Il \term{Piano di Qualifica} vi fa riferimento per definire le metriche di prodotto.
+\glossentry{Stakeholder}{stakeholders}
+Uno \term{Stakeholder} è chiunque abbia, a vario titolo, influenza sul prodotto e sul progetto: la comunità degli utenti, il committente, il fornitore ed eventuali regolatori. Nel progetto didattico sono stakeholder il proponente \term{Halue S.r.l. SB}, i docenti come committenti e il gruppo come fornitore.
+\glossentry{Statement Coverage}{}
+La \term{Statement Coverage} (copertura delle istruzioni) è una metrica di test strutturale che misura la percentuale di istruzioni del codice sorgente eseguite almeno una volta dalla suite di test automatici, rispetto al totale delle istruzioni. Nel progetto è verificata in \term{Continuous Integration} tramite \term{Vitest}: una \term{Pull Request} che porta la copertura sotto la soglia fissata nel \term{Piano di Qualifica} non può essere integrata.
 \glossentry{Stato Avanzamento Lavori}{SAL}
 Lo \term{Stato Avanzamento Lavori} (SAL) è un momento di verifica periodica, interno o condiviso con il committente \term{Halue S.r.l. SB}, finalizzato a rendicontare le attività svolte, valutare le metriche di qualità e di costo e riallineare la pianificazione per le iterazioni successive, come previsto dai processi di progetto.
+\glossentry{Store}{}
+Lo \term{Store} è il negozio online di un commerciante sulla piattaforma \term{Shopify}, con la propria configurazione di applicazioni, temi, \term{Webhook} e campi personalizzati. È l'oggetto analizzato da Sonar; per le prove il \term{Team} usa un proprio \emph{dev store}, popolato appositamente con entità orfane.
+\glossentry{Structured Query Language}{SQL}
+Lo \term{Structured Query Language} (SQL) è il linguaggio standard per definire, interrogare e modificare i dati nelle basi di dati relazionali come \term{PostgreSQL}.
 \glossentry{Stub}{stubs}
 Uno \term{Stub} è un componente software fittizio utilizzato nei test automatizzati per sostituire una dipendenza reale non ancora implementata o complessa da invocare, restituendo risposte predefinite e controllate al fine di isolare e verificare il comportamento del modulo sotto test.
 \glossentry{Supabase}{}
@@ -158,13 +261,21 @@ Lo \term{Sviluppo} rappresenta l'insieme delle attività tecniche e ingegneristi
 Una \term{Task} rappresenta un'unità di lavoro elementare, circoscritta e assegnata a uno o più membri del \term{Team} all'interno della pianificazione di progetto. Ciascuna task è tracciata tramite l'\term{Issue Tracking System} e concorre al completamento degli obiettivi di \term{Sprint} o di intere fasi di \term{Sviluppo}.
 \glossentry{Team}{}
 Il \term{Team} indica il gruppo di lavoro dei componenti del progetto, organizzato attraverso la definizione di ruoli e responsabilità ben definiti e coordinato per garantire la corretta esecuzione delle attività di analisi, progettazione, codifica, verifica e redazione della documentazione.
+\glossentry{Tema}{}
+Il \term{Tema} di uno \term{Store} \term{Shopify} è l'insieme dei file che definiscono l'aspetto e il comportamento del negozio online: template, sezioni, snippet e risorse statiche, scritti in \term{Liquid}. Uno store può avere più temi, di cui uno solo pubblicato; Sonar li analizza staticamente per trovare i riferimenti a \term{Metafield} e applicazioni.
+\glossentry{Tenant}{}
+Un \term{Tenant} è l'organizzazione a cui appartengono utenti e dati in un sistema condiviso da più clienti (\emph{multi-tenant}). In Sonar ogni \term{Utente} è associato a un'organizzazione e vede solo gli store e gli snapshot di questa; l'isolamento è garantito dalla \term{Row Level Security}.
 \glossentry{Test-Driven Development}{TDD}
 Il \term{Test-Driven Development} (TDD) è una pratica di sviluppo software in cui i test automatici vengono scritti prima del codice funzionale vero e proprio. Il processo segue un ciclo iterativo di tre fasi (\emph{red-green-refactoring}): si scrive un test che fallisce, si implementa il codice minimo necessario per superarlo e infine si procede all'\term{Refactoring} del codice per migliorarne la qualità, garantendo un'elevata copertura e robustezza del sistema.
+\glossentry{Transport Layer Security}{TLS}
+Il \term{Transport Layer Security} (TLS) è il protocollo crittografico che protegge le comunicazioni in rete garantendone riservatezza e integrità; è la base di HTTPS. Il capitolato richiede che le comunicazioni di Sonar avvengano su TLS.
 \glossentry{TypeScript}{}
 \term{TypeScript} è un linguaggio di programmazione open source sviluppato da Microsoft che estende \term{JavaScript} introducendo la tipizzazione statica opzionale. Viene adottato dal \term{Team} nello \term{Sviluppo} per migliorare la manutenibilità del codice, intercettare errori in fase di compilazione e facilitare la collaborazione su basi di codice complesse.
 \section{U}
 \glossentry{Unified Modeling Language}{UML}
 L'\term{Unified Modeling Language} (UML) è un linguaggio di modellazione visuale standardizzato nell'ingegneria del software, utilizzato per specificare, visualizzare, costruire e documentare gli artefatti di un sistema software. Il \term{Team} lo impiega per redigere diagrammi strutturali e comportamentali (come i diagrammi dei casi d'uso, delle classi e di sequenza) utili a chiarire l'architettura e le interazioni del prodotto prima e durante lo \term{Sviluppo}.
+\glossentry{Uniform Resource Locator}{URL}
+Un \term{Uniform Resource Locator} (URL) è l'indirizzo che identifica univocamente una risorsa sul web, ad esempio una pagina o il punto di accesso di un'\term{Application Programming Interface}.
 \glossentry{Utente}{utenti}
 L'\term{Utente} rappresenta qualsiasi soggetto fisico o entità esterna che interagisce direttamente con il sistema software per usufruire delle sue funzionalità. A seconda del contesto e delle politiche di accesso (come quelle gestite tramite \term{Row Level Security}), gli utenti possono assumere profili e privilegi differenziati in base ai requisiti emersi in fase di analisi.
 \section{V}
@@ -176,8 +287,14 @@ Il \term{Verbale} è il documento ufficiale redatto al termine di ogni \term{Inc
 La \term{Versione} indica lo stato incrementale e identificabile di un \term{Documento} o di un prodotto software, gestito tramite un sistema di versionamento (come \term{Git}) per tracciarne l'evoluzione, le modifiche e la conformità alle specifiche approvate nelle diverse fasi del progetto.
 \glossentry{Visual Studio Code}{VS Code, VSCode}
 \term{Visual Studio Code} (VS Code) è un ambiente di sviluppo integrato (\term{Integrated Development Environment}) leggero e open source sviluppato da Microsoft, dotato di estensioni per la formattazione in \term{LaTeX}, il controllo di versione tramite \term{Git} e la scrittura di codice in \term{TypeScript}, scelto dal \term{Team} come editor principale per le attività di sviluppo.
+\glossentry{Vitest}{}
+\term{Vitest} è un framework open source per test di unità e di integrazione in progetti \term{JavaScript} e \term{TypeScript}. Nel progetto esegue i test automatici in \term{Continuous Integration} e misura la copertura del codice.
 \section{W}
 \glossentry{Walkthrough}{}
 Il \term{Walkthrough} è un'ispezione informale e strutturata del codice o della documentazione, condotta dai membri del \term{Team} con l'obiettivo di individuare difetti, verificare la conformità agli standard stilistici e normativi, e condividere la conoscenza tecnica prima delle fasi formali di verifica.
+\glossentry{Way of Working}{}
+Il \term{Way of Working} è il modo in cui il gruppo organizza in modo professionale le attività di progetto: l'insieme di processi, procedure e strumenti adottati, codificati nelle \term{Norme di Progetto}. Cresce in modo incrementale: si normano le nuove attività prima di svolgerle e si migliorano continuamente quelle già normate.
 \glossentry{Webhook}{webhooks}
 Un \term{Webhook} è un metodo di comunicazione tra applicazioni basato su eventi, che consente a un sistema di inviare una notifica HTTP automatica (solitamente in formato \term{JavaScript Object Notation}) a un URL specifico di un'altra applicazione non appena si verifica un determinato evento, facilitando l'integrazione continua e i flussi di lavoro automatizzati su piattaforme come \term{GitHub}.
+\glossentry{Workflow}{workflows}
+Un \term{Workflow} è una sequenza di passi eseguiti automaticamente. In Sonar le scansioni sono realizzate con \emph{Vercel Workflows}: lo stato di ogni passo viene salvato, così un'esecuzione interrotta (ad esempio per \term{Rate limiting} o per un errore) riprende dal punto raggiunto invece di ricominciare. Il termine indica anche le automazioni di GitHub Actions usate dal \term{Team} sui repository.
