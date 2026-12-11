@@ -21,8 +21,8 @@ rectangle "Sonar" {
 
     UC15_2 ..> UC15 : <<extend>>
     note on link
-      il sistema conserva l'annotazione
-      e mostra come riferita a un’entità non più rilevata
+      conserva l'annotazione e 
+      riferimento a entità non più rilevate
     end note
 
     usecase "UC15.3 - Salvataggio annotazioni" as UC15_3

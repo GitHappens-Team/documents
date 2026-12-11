@@ -8,12 +8,11 @@ actor "Utente autenticato" as AuthUser
 rectangle "Sonar" {
     usecase "UC13 - Visualizzazione dettaglio entità" as UC13
 
-    usecase "UC13.1 - Snapshot con copertura parziale" as UC13_1
+    usecase "UC13.1 - Entità incompleta" as UC13_1
 
     UC13_1 ..> UC13 : <<extend>>
     note on link
-      quando lo snapshot
-      non ha copertura completa
+      snapshot con copertura incompleta
     end note
 
     usecase "UC12 - Consulta catalogo entità" as UC12

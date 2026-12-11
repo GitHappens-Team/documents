@@ -12,7 +12,7 @@ rectangle "Sonar" {
 
     usecase "UC14.1 - Aggiornamento descrizione" as UC14_1
 
-    usecase "UC14.2 - Esaurimento token LLM" as UC14_2
+    usecase "UC14.2 - Avviso \n Esaurimento token LLM" as UC14_2
 
     UC14_1 ..> UC14 : <<extend>>
     note on link
@@ -21,7 +21,7 @@ rectangle "Sonar" {
 
     UC14_2 ..> UC14 : <<extend>>
     note on link
-      Esaurimento token disponibili
+      esaurimento token disponibili
     end note
 
     usecase "UC14.3 - Salvataggio descrizione" as UC14_3

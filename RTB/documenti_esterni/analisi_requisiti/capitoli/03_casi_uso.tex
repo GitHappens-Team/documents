@@ -571,7 +571,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Durante la scansione alcune risorse non possono essere acquisite o analizzate: il sistema mostra un avviso con le parti saltate e la motivazione, senza interrompere la scansione (\textbf{UC10.1});
+        \item Durante la scansione alcune risorse non possono essere acquisite o analizzate: il sistema mostra un avviso con le parti saltate e la motivazione, senza interrompere la scansione. %(\textbf{UC10.1});
         \item Scansione fallita: il sistema mostra la motivazione del fallimento e consente di avviare una nuova scansione (\textbf{UC7}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio seguire l'avanzamento della scansione e conoscerne l'esito per sapere quando la documentazione è pronta e quanto è completa.
@@ -668,6 +668,23 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \item \textbf{User story associata:} Come utente autenticato voglio consultare e filtrare l'elenco di tutto ciò che è presente nello store per trovare rapidamente ciò che mi interessa.
 \end{itemize}
 
+\subsubsection{UC12.1 - Consultazione catalogo di uno snapshot con copertura parziale}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente consulta l'elenco delle entità dello store rilevate in uno \textit{snapshot} con copertura parziale;
+    \item \textbf{Precondizioni:} L'utente è autenticato ed è disponibile almeno uno \textit{snapshot} con copertura parziale dello store della sua organizzazione;
+    \item \textbf{Postcondizioni:} L'utente visualizza l'elenco delle entità dello \textit{snapshot} insime alle famiglie di risorse non acquisite, con la relativa motivazione;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente accede al catalogo delle entità;
+        \item Il sistema mostra le entità dello \textit{snapshot} selezionato, indicando per ciascuna la tipologia, il nome, lo stato (in uso oppure orfana) e il numero di segnalazioni associate;
+        \item L'utente cerca le entità per nome, identificativo oppure \textit{namespace} e chiave;
+        \item Qualora l'utente riscontri una famiglia di risorse non acquisite, il sistema le mostra con la relativa motivazione, distinguendole dalle famiglie senza entità;
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio sapere quali informazioni mancano di un'entità incompleta e la motivazione della loro mancaza.
+
+\end{itemize}
+
 \subsubsection{UC13 - Visualizzazione dettaglio entità}
 \begin{figure}[H]
     \centering
@@ -696,6 +713,20 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \item \textbf{User story associata:} Come utente autenticato voglio vedere da cosa dipende un'entità e chi la utilizza, distinguendo ciò che è stato letto da ciò che è stato dedotto, per decidere se posso modificarla o rimuoverla.
 \end{itemize}
 
+\subsubsection{UC13.1 - Entità incompleta}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente consulta le informazioni di una singola entità incompleta;
+    \item \textbf{Precondizioni:} L'utente ha selezionato un'entità incompleta dal catalogo (\textbf{UC12}), da una segnalazione (\textbf{UC18}) o dal grafo (\textbf{UC19});
+    \item \textbf{Postcondizioni:} L'utente visualizza il dettaglio dell'entità selezionata e le informazioni mancanti, con la relativa motivazione;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona un'entità incompleta;
+        \item Il sistema visualizza il dettaglio dell'entità selezionata come \textbf{UC13.1}, indicando le informazioni mancanti e la motivazione della loro mancaza.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio vedere quali informazioni mancano di un'entità incompleta e la motivazione della loro mancaza.
+\end{itemize}
+
 \subsubsection{UC14 - Generazione descrizione in linguaggio naturale}
 \begin{figure}[H]
     \centering
@@ -706,15 +737,13 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
 % DA VALIDARE con Halue: descrizioni generate su richiesta (ipotesi attuale, per i limiti di utilizzo del piano gratuito) o durante la scansione
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
-    \item \textbf{Attore secondario:} Servizio di generazione del linguaggio;
     \item \textbf{Descrizione:} L'utente richiede una descrizione in linguaggio naturale di un'entità, generata a partire dalle informazioni acquisite dallo store. La descrizione è sempre marcata come generata e non concorre in alcun modo a stabilire se un'entità sia orfana. Caso d'uso relativo al requisito desiderabile RFD-02;
     \item \textbf{Precondizioni:} L'utente sta consultando il dettaglio di un'entità (\textbf{UC13});
     \item \textbf{Postcondizioni:} La descrizione generata è associata all'entità e mostrata nel suo dettaglio con l'indicazione che è stata generata automaticamente;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente seleziona il comando di generazione della descrizione;
-        \item Il sistema richiede al servizio di generazione del linguaggio una descrizione dell'entità, fornendogli gli attributi letti dallo store e le dipendenze rilevate;
-        \item Il servizio restituisce la descrizione;
+        \item Il sistema richiede al servizio LLM una descrizione dell'entità, fornendogli gli attributi letti dallo store e le dipendenze rilevate;
         \item Il sistema salva la descrizione e la mostra nel dettaglio dell'entità, marcata come generata e con la data di generazione.
     \end{enumerate}
     \item \textbf{Estensioni:}
@@ -723,6 +752,37 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
         \item Il servizio non è disponibile oppure è stato raggiunto il limite di utilizzo previsto: il sistema informa l'utente e non genera alcuna descrizione, senza effetti sulle altre informazioni dell'entità(\textbf{UC14.2}).
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio leggere una descrizione comprensibile di un'entità per capire rapidamente a cosa serve, sapendo che si tratta di un testo generato.
+\end{itemize}
+
+\subsubsection{UC14.1 - Aggiornamento descrizione generata}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente richiede di aggiornare la descrizione di un entità, sostituendo la descrizione vecchia con la nuova generata;
+    \item \textbf{Precondizioni:} L'utente sta consultando il dettaglio di un'entità già con una descrizione;
+    \item \textbf{Postcondizioni:} La descrizione nuova generata sovrascrive la descrizione precedente;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona il comando di generazione della descrizione su un entità già con una descrizione;
+        \item Il sistema richiede la generazione di una descrizione aggiornata al servizio LLM;
+        \item Il sistema sovrascrive la descrizione precedente con la nuova descrizione generata.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio poter sovrascrivere la descrizione di un'entità con una nuova generata.
+\end{itemize}
+
+\subsubsection{UC14.2 - Avviso esaurimento token LLM}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente riceve un avviso quando i token LLM disponibili sono esauriti;
+    \item \textbf{Precondizioni:} L'utente cerca di generare una descrizione per un'entità;
+    \item \textbf{Postcondizioni:} L'utente è informato sull'esaurimento dei token LLM e non viene generata alcuna descrizione;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona il comando di generazione della descrizione su un entità;
+        \item Il sistema richiede la generazione di una descrizione aggiornata al servizio LLM;
+        \item Il sistema riceve un avviso sull'esaurimento dei token LLM;
+        \item Il sistema informa l'utente sull'esaurimento dei token e non genera alcuna descrizione.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio essere informato quando i token LLM sono esauriti e non venga generata alcuna descrizione.
 \end{itemize}
 
 \subsubsection{UC15 - Gestione annotazioni su un'entità}
@@ -751,6 +811,36 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
         \item L'entità annotata non è più presente in uno \textit{snapshot} successivo: il sistema conserva l'annotazione e la mostra come riferita a un'entità non più rilevata.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio annotare un'entità con informazioni note al gruppo di lavoro per conservarle insieme alla documentazione.
+\end{itemize}
+
+\subsubsection{UC15.1 - Conferma eliminazione annotazione}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente conferma l'eliminazione di un'annotazione su un'entità;
+    \item \textbf{Precondizioni:} L'utente decide di eliminare un'annotazione esistente su un'entità;
+    \item \textbf{Postcondizioni:} L'annotazione viene eliminata e non è più visibile nel dettaglio dell'entità;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona l'annotazione da eliminare;
+        \item Il sistema chiede conferma dell'eliminazione;
+        \item L'utente conferma;
+        \item Il sistema elimina l'annotazione e la rimuove dal dettaglio dell'entità.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio che il sistema mi chieda conferma prima di eliminare un'annotazione.
+\end{itemize}
+
+\subsubsection{UC15.2 - Annotazione su entità non più presente}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente visualizza un'annotazione su un'entità che non è più presente in uno \textit{snapshot} successivo;
+    \item \textbf{Precondizioni:} L'annotazione è stata creata su un'entità che successivamente non è più presente;
+    \item \textbf{Postcondizioni:} L'annotazione è visibile e contrassegnata come riferita a un'entità non più rilevata;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente accede al dettaglio di un'entità non più presente;
+        \item Il sistema mostra l'annotazione associata all'entità, contrassegnandola come riferita a un'entità non più rilevata.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio visualizzare le annotazioni associate a entità che non sono più presenti in uno snapshot successivo.
 \end{itemize}
 
 \subsubsection{UC16 - Stima dell'impatto della rimozione di un'entità}
@@ -951,6 +1041,24 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \item \textbf{User story associata:} Come utente autenticato voglio confrontare due \textit{snapshot} per sapere cosa è stato aggiunto, rimosso o modificato nello store.
 \end{itemize}
 
+\subsubsection{UC22.1 - Confronto tra snapshot con copertura parziale}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente confronta due \textit{snapshot} dello store, di cui almeno uno con copertura parziale;
+    \item \textbf{Precondizioni:} L'utente è autenticato e sono disponibili almeno due \textit{snapshot} dello store della sua organizzazione, di cui almeno uno con copertura parziale;
+    \item \textbf{Postcondizioni:} L'utente visualizza le differenze tra i due \textit{snapshot} selezionati, con l'indicazione delle famiglie di risorse non acquisite e non comparabili;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona i due \textit{snapshot} da confrontare;
+        \item Il sistema mostra le entità aggiunte, rimosse e modificate, insieme alle dipendenze cambiate, indicando per quali famiglie di risorse il confronto non è attendibile;
+        \item Il sistema mostra le segnalazioni nuove e quelle non più presenti;
+        \item L'utente filtra le differenze per tipo di variazione (aggiunta, rimozione, modifica) o per tipologia di entità;
+        \item L'utente seleziona una differenza per consultare il dettaglio dell'entità (\textbf{UC13}).
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio confrontare due \textit{snapshot}, anche se uno ha copertura parziale, per sapere cosa è stato aggiunto, rimosso o modificato nello store.
+\end{itemize}
+
+
 %\subsubsection{UC24 - Confronto tra temi}
 % DA VALIDARE con Halue: quali temi confrontare (pubblicato e non pubblicati dello stesso snapshot, oppure lo stesso tema in snapshot diversi)
 %\begin{itemize}
@@ -999,6 +1107,36 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \item \textbf{User story associata:} Come utente autenticato voglio esportare la documentazione dello store per condividerla con chi non ha accesso a Sonar.
 \end{itemize}
 
+\subsubsection{UC23.1 - Visualizzazione errore di esportazione}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente riceve un messaggio di errore quando la generazione del pacchetto di documentazione non va a buon fine;
+    \item \textbf{Precondizioni:} L'utente ha selezionato il comando di esportazione per uno \textit{snapshot};
+    \item \textbf{Postcondizioni:} L'utente è informato dell'errore e può ripetere l'operazione;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema tenta di generare il pacchetto di documentazione;
+        \item Il sistema rileva un errore nella generazione del pacchetto;
+        \item Il sistema mostra un messaggio di errore all'utente, indicando che l'esportazione non è riuscita e suggerendo di riprovare.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio essere informato se l'esportazione della documentazione non va a buon fine, in modo da poter ripetere l'operazione.
+\end{itemize}
+
+\subsubsection{UC23.2 - Scelta del formato di esportazione}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente seleziona il formato di esportazione per il pacchetto di documentazione;
+    \item \textbf{Precondizioni:} L'utente ha selezionato il comando di esportazione per uno \textit{snapshot};
+    \item \textbf{Postcondizioni:} L'utente ha scelto il formato di esportazione;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona il comando di esportazione per uno \textit{snapshot};
+        \item L'utente sceglie il formato di esportazione (PDF, HTML, etc.);
+        \item Il sistema genera il pacchetto di documentazione nel formato scelto.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio poter scegliere il formato di esportazione della documentazione.
+\end{itemize}
+
 \subsubsection{UC24 - Esportazione del grafo}
 \begin{figure}[H]
     \centering
@@ -1024,4 +1162,35 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
         \item La generazione del file non va a buon fine: il sistema mostra un messaggio di errore e consente di ripetere l'operazione.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio esportare il grafo in un formato strutturato per elaborarlo con altri strumenti.
+\end{itemize}
+
+\subsubsection{UC24.1 - Visualizzazione errore di esportazione del grafo}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente riceve un messaggio di errore quando la generazione del file del grafo non va a buon fine;
+    \item \textbf{Precondizioni:} L'utente ha selezionato il comando di esportazione del grafo per uno \textit{snapshot};
+    \item \textbf{Postcondizioni:} L'utente è informato dell'errore e può ripetere l'operazione;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona il comando di esportazione del grafo per uno \textit{snapshot};
+        \item La generazione del file non va a buon fine;
+        \item Il sistema mostra un messaggio di errore;
+        \item L'utente può ripetere l'operazione.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio essere informato se l'esportazione del grafo non va a buon fine, in modo da poter ripetere l'operazione.
+\end{itemize}
+
+\subsubsection{UC24.2 - Selezione del formato di esportazione del grafo}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente autenticato;
+    \item \textbf{Descrizione:} L'utente seleziona il formato di esportazione del grafo per il file generato;
+    \item \textbf{Precondizioni:} L'utente ha selezionato il comando di esportazione del grafo per uno \textit{snapshot};
+    \item \textbf{Postcondizioni:} Il sistema genera il file del grafo nel formato scelto;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona il comando di esportazione del grafo per uno \textit{snapshot};
+        \item L'utente sceglie il formato di esportazione;
+        \item Il sistema genera il file del grafo nel formato scelto;
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio poter scegliere il formato di esportazione del grafo.
 \end{itemize}

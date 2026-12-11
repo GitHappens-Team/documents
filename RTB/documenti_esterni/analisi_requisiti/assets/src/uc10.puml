@@ -9,15 +9,15 @@ rectangle "Sonar" {
 
     usecase "UC10 - Monitoraggio della scansione" as UC10
 
-    usecase "UC10.1 - Avviso risorse non acquisite" as UC10_1
+    'usecase "UC10.1 - Avviso risorse non acquisite" as UC10_1
 
     usecase "UC7 - Avvio\nscansione manuale" as UC7
 
-    UC10_1 ..> UC10 : <<extend>>
-    note on link   
-      fallimento estrarre risorse
-      senza interrompere la scansione
-    end note
+    'UC10_1 ..> UC10 : <<extend>>
+    'note on link   
+    '  fallimento estrarre risorse
+    '  senza interrompere la scansione
+    'end note
 
     UC7 ..> UC10 : <<extend>>
     note on link
