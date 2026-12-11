@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -24,6 +24,6 @@ rectangle "Sonar" {
     end note
 }
 
-AuthUser -- UC7
-UC7_1 -- Shopify
+AuthUser -right- UC7
+UC7_1 -left- Shopify
 @enduml

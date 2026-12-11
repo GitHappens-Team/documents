@@ -1,0 +1,24 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC12 - Consultazione catalogo entità" as UC12
+
+    usecase "UC12.1 - Snapshot con copertura parziale" as UC12_1
+
+    UC12_1 ..> UC12 : <<extend>>
+    note on link
+      presenza di risorse non acquisite
+    end note
+
+    usecase "UC21 - Consultazione elenco snapshot" as UC21
+    UC12 ..> UC21 : <<include>>
+
+}
+
+AuthUser -- UC12
+@enduml

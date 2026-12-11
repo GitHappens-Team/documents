@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC6 - Rimozione store" as UC6
+
+    usecase "UC6.1 - Negazione rimozione store" as UC6_1
+
+    UC6_1 ..> UC6 : <<extend>>
+    note on link
+      In corso una scansione dello store
+    end note
+
+}
+
+AuthUser -- UC6
+@enduml

@@ -4,11 +4,47 @@
 \noindent{\Large \textbf{Registro delle modifiche}}\\[0.5cm]
 
 \renewcommand{\arraystretch}{1.3}
-\noindent\begin{tabularx}{\textwidth}{|c|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.8cm}|X|}
+\noindent\begin{xltabular}{\textwidth}{|c|c|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.8cm}|X|}
+    % --- Intestazione della prima pagina ---
     \hline
     \textbf{Versione} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Dettaglio} \\
     \hline
-    0.2.2 & 2026/12/01 & C. Antoniazzo & - & Modifiche dalla revisione: attori primari e secondari, errori di accesso come UC1.3--UC1.5, rimozione della visualizzazione dei membri, scansione pianificata accanto alla manuale con diagramma dedicato, precisazione sulle credenziali; rinumerazione UC2--UC26 \\
+    \endfirsthead
+
+    % --- Intestazione ripetuta nella seconda pagina ---
+    \hline
+    \textbf{Versione} & \textbf{Data} & \textbf{Autore} & \textbf{Verificatore} & \textbf{Dettaglio} \\
+    \hline
+    \endhead
+
+    % --- Linea di chiusura prima del salto pagina ---
+    \hline
+    \endfoot
+
+    % --- Linea di chiusura finale ---
+    \hline
+    \endlastfoot
+
+    % --- Righe della tabella ---
+    0.3.8 & 2026/12/10 & A. Tang &  & Risoluzione errori presenti nei diagrammi UML, aggiunto sottocaso UC6.1\\
+    \hline
+    0.3.7 & 2026/12/09 & T. Caon & D. Grosselle & Inserimento caption alle tabelle e aggiunta lista di quest'ultime\\
+    \hline
+    0.3.6 & 2026/12/09 &  A. Tang, T. Caon & D. Grosselle & Aggiornamento della numerazione dei casi d'uso dopo due rimozioni (vedi VE-2026-12-02)\\
+    \hline
+    0.3.5 & 2026/12/09 & T. Caon & D. Grosselle & Risoluzione dei commenti di verifica del verificatore (typo e ripetizioni)\\
+    \hline
+    0.3.4 & 2026/12/05 & A. Tang & D. Grosselle & Aggiunto i diagrammi UML per i casi d'uso ed eliminati i casi d'uso obsoleti\\
+    \hline
+    0.3.3 & 2026/12/05 & T. Caon & D. Grosselle & Aggiornamento dei requisiti declassificati in conformità del VE-2026-12-02\\
+    \hline
+    0.3.2 & 2026/12/01 & C. Antoniazzo & D. Grosselle & Allineamento dei requisiti alla revisione dei casi d'uso: rimosso il requisito sulla visualizzazione dei membri, rinumerazione dei requisiti funzionali obbligatori e dei riferimenti ai casi d'uso \\
+    \hline
+    0.3.1 & 2026/12/01 & C. Antoniazzo & D. Grosselle & Rimossi i requisiti su invito e rimozione dei membri; rinumerazione dei requisiti funzionali obbligatori e aggiornamento del tracciamento \\
+    \hline
+    0.3.0 & 2026/12/01 & C. Antoniazzo & D. Grosselle & Stesura della sezione Requisiti: requisiti funzionali, qualitativi, di vincolo e prestazionali, tracciamento e riepilogo \\
+    \hline
+    0.2.2 & 2026/12/01 & C. Antoniazzo & D. Grosselle & Modifiche dalla revisione: attori primari e secondari, errori di accesso come UC1.3--UC1.5, rimozione della visualizzazione dei membri, scansione pianificata accanto alla manuale con diagramma dedicato, precisazione sulle credenziali; rinumerazione UC2--UC26 \\
     \hline
     0.2.1 & 2026/12/01 & C. Antoniazzo & D. Grosselle & Rimossi i casi d'uso di invito e rimozione dei membri; rinumerazione UC5--UC28 \\
     \hline
@@ -24,5 +60,5 @@
     \hline
     0.0.1 & 2026/11/7 & D. Grosselle & T. Caon & Struttura documento \\
     \hline
-\end{tabularx}
+\end{xltabular}
 \newpage

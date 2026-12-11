@@ -1,0 +1,29 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente autenticato" as AuthUser
+
+actor "Database" as db <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC21 - Consultazione elenco snapshot" as UC21
+
+    usecase "UC21.1 - Fetch snapshot dal database" as UC21_1
+
+    UC21 ..> UC21_1 : <<include>>
+
+    usecase "UC7 - Avvio\nscansione manuale" as UC7
+
+    UC7 ..> UC21 : <<extend>>
+    note on link
+      nessun snapshot disponibile
+    end note
+
+}
+
+AuthUser -- UC21
+AuthUser -[hidden]down- db
+db -right- UC21_1
+@enduml
