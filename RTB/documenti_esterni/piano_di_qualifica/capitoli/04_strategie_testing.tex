@@ -1,0 +1,247 @@
+% !TEX root = ../main.tex
+\newpage
+\section{Strategie di verifica e testing}
+
+In accordo con lo standard \textbf{ISO/IEC 12207:1995} e con le \textit{Norme di Progetto}, il gruppo \textbf{Git Happens} distingue le attività di \textbf{verifica} da quelle di \textbf{validazione}:
+\begin{itemize}
+    \item la \textbf{verifica} accerta, lungo ciascun segmento di sviluppo e in corrispondenza delle milestone di progetto, che i prodotti intermedi (documentazione e software) siano coerenti, completi e privi di errori rispetto alle specifiche del livello precedente;
+    \item la \textbf{validazione} accerta, a fine progetto, che il prodotto finale \textbf{Sonar} risponda pienamente alle esigenze e alle attese dell'azienda proponente \textbf{Halue S.r.l. SB}.
+\end{itemize}
+
+Il percorso di qualifica segue il \textbf{modello a V}: sul ramo discendente il tracciamento assicura che tutti i bisogni del capitolato trovino copertura nell'\textit{Analisi dei Requisiti} e nelle fasi di progettazione logica e di dettaglio, senza introdurre funzionalità superflue né dimenticare requisiti; sul ramo ascendente ciascun livello progettuale è verificato dalla corrispondente attività di prova fino al collaudo. Coerentemente con i metodi di verifica adottati nell'\textit{Analisi dei Requisiti} e nelle \textit{Norme di Progetto} -- \textbf{Test} (\texttt{T}), \textbf{Ispezione} (\texttt{I}) e \textbf{Dimostrazione} (\texttt{D}) -- il gruppo persegue un approccio costruttivo (\textit{correctness by construction}), mirando a rilevare e correggere i difetti all'origine, quando il costo di intervento è minimo.
+
+La presente sezione assolve inoltre al ruolo di \textbf{\textit{Test book}} richiesto dal requisito obbligatorio \texttt{RNF-02} (deliverable \texttt{D8}) del capitolato \textbf{C8}, strutturando i casi di prova con precondizioni, passi, risultati attesi, esiti e criteri di validazione.
+
+\subsection{Analisi statica}
+L'analisi statica esamina documentazione e codice sorgente senza richiederne l'esecuzione, risultando applicabile fin dall'avvio del progetto a ogni artefatto prodotto. Sul codice sorgente, essa consente di verificare proprietà relative al flusso di controllo, al flusso dei dati, ai tipi e ai limiti operativi prima ancora dell'avvio delle prove dinamiche.
+
+\subsubsection{Walkthrough e Inspection}
+Per la revisione umana (\textit{desk check}) il gruppo adotta due tecniche di lettura complementari, caratterizzate dall'\textbf{indipendenza dei verificatori} (chi verifica non modifica direttamente l'artefatto in esame; la correzione compete sempre ed esclusivamente agli autori) e dalla tracciabilità dei singoli passi:
+\begin{itemize}
+    \item \textbf{Walkthrough}: lettura critica ad ampio spettro condotta senza assunzioni a priori sull'ubicazione dei difetti, percorrendo il codice simulandone possibili esecuzioni o esaminando ogni parte di un documento narrativo in modo analitico. Si articola in quattro passi: (1) pianificazione concordata tra autori e verificatori; (2) lettura autonoma svolta dai \textbf{soli verificatori}; (3) discussione congiunta tra autori e verificatori sulle anomalie riscontrate; (4) correzione svolta dai \textbf{soli autori};
+    \item \textbf{Inspection}: lettura mirata guidata da una lista di controllo (\textit{checklist}) definita tramite \textit{error guessing} sui difetti più probabili, integrando i criteri della \textit{Definition of Done} delle \textit{Norme di Progetto} con i vincoli specifici di \textbf{Sonar} (correttezza ortografica e tipografica, coerenza del registro delle modifiche e di \texttt{metadata.json}, uso coerente del \textit{Glossario}, assenza di segreti in chiaro, rispetto dell'isolamento RLS e della sola lettura verso Shopify). Si articola in quattro passi: (1) pianificazione; (2) definizione e aggiornamento della \textit{checklist}; (3) lettura mirata e segnalazione tracciata dei difetti svolta dai \textbf{soli verificatori} (senza discussione congiunta obbligatoria); (4) correzione svolta dai \textbf{soli autori}. Nel flusso operativo del gruppo l'\textit{inspection} si concretizza nella revisione formale delle \textit{Pull Request} su GitHub prima del merge su \texttt{main}.
+\end{itemize}
+
+Per entrambe le tecniche le risultanze di ogni passo sono registrate nella \textit{Pull Request} dell'artefatto verificato: i difetti segnalati come commenti di revisione, le correzioni come \textit{commit} degli autori e l'esito come approvazione dei verificatori. Le decisioni emerse dalla discussione congiunta di un \textit{walkthrough}, se riguardano più artefatti, sono riportate anche nel verbale interno.
+
+\subsubsection{Controlli automatici}
+Alla revisione umana si affiancano controlli automatici eseguiti nella pipeline di \textit{Continuous Integration} (CI) tramite GitHub Actions a ogni \textit{push} e \textit{Pull Request}, distinguendo tra artefatti documentali e codice sorgente:
+\begin{itemize}
+    \item \textbf{Repository della documentazione}: il workflow \texttt{Build documenti} compila automaticamente tutti i sorgenti \LaTeX{} tramite \textit{latexmk} (bloccando il merge in presenza di errori di compilazione) ed esegue lo script \texttt{metadata.py} per la generazione dei metadati di pubblicazione; a esso si affianca l'automazione del \textit{Glossario} per il controllo e il collegamento dei termini definiti;
+    \item \textbf{Repository del codice}: il workflow \texttt{CI} (definito in \texttt{.github/workflows/build.yml} sul repository del \textit{Proof of Concept}, comprensivo del job di migrazione \texttt{migrate} su \texttt{main}) esegue l'installazione deterministica delle dipendenze (\texttt{pnpm install {-}{-}frozen-lockfile}), l'analisi statica di stile e regole di codifica (\texttt{pnpm lint} con \textit{ESLint}), la verifica statica dei tipi (\texttt{pnpm typecheck} con TypeScript in \textit{strict mode}) e la verifica di compilazione (\texttt{pnpm build}). Sul piano architetturale, la validazione statica e strutturale degli ingressi è rafforzata tramite schemi tipizzati (es. \textit{Zod}) e dall'esecuzione isolata del parsing di codice \textit{Liquid} non fidato (\textit{Vercel Sandbox}, \texttt{RQS-06}). In vista della PB la pipeline verrà estesa con il controllo automatico delle vulnerabilità delle dipendenze (\texttt{pnpm audit}, metrica \texttt{MPD-VC}), la verifica automatica della soglia sulla complessità ciclomatica (regola \texttt{complexity} di \textit{ESLint}, metrica \texttt{MPD-CC}), la verifica della copertura dei test (\texttt{vitest {-}{-}coverage} con soglia bloccante al $70\%$, requisito \texttt{RNF-01}) e l'analisi delle dipendenze tra moduli (\textit{dependency-cruiser}, metriche \texttt{MPD-VS}, \texttt{MPD-DC} e \texttt{MPD-FO}).
+\end{itemize}
+
+\subsubsection{Tracciamento automatico}
+Il tracciamento dimostra che nessun requisito è privo di verifica e che nessun test verifica qualcosa che non è richiesto. Mantenere a mano una matrice requisiti--test è costoso e la rende presto obsoleta; il gruppo prevede quindi di automatizzarla. Uno script eseguito dal workflow \texttt{Build documenti} leggerà le tabelle dei test di sistema e di accettazione del presente documento, che riportano per ogni caso i codici dei requisiti verificati, e:
+\begin{itemize}
+    \item genererà la matrice inversa (requisito $\rightarrow$ test che lo verificano), inclusa nel documento;
+    \item farà fallire la compilazione se un requisito obbligatorio (\texttt{RFO}, \texttt{RQS}, \texttt{RNF}) o desiderabile concordato non è verificato da almeno un test, o se un test cita un codice inesistente.
+\end{itemize}
+Fino alla stesura della sezione dei requisiti dell'\textit{Analisi dei Requisiti} l'elenco dei codici è quello del capitolato \textbf{C8}; in seguito lo script leggerà i requisiti direttamente dall'\textit{Analisi dei Requisiti}.
+
+\subsection{Analisi dinamica}
+L'analisi dinamica verifica il comportamento del software tramite prove (\textit{test}) eseguite sul codice a valle della codifica. Affinché le verifiche siano oggettive e riproducibili, ogni caso di prova deve essere \textbf{ripetibile} (definendo ambiente di esecuzione, stato iniziale, ingressi, uscite attese e procedura) e \textbf{automatizzato} in CI. Per l'esecuzione isolata e non intrusiva dei test si ricorre, ove necessario, ad apposita strumentazione software: \textbf{driver} (componenti attive fittizie che pilotano il test dal basso verso l'alto), \textbf{stub} (componenti passive fittizie che simulano moduli o servizi chiamati dall'alto verso il basso) e \textbf{logger} (registrazione non intrusiva dei dati di esecuzione).
+
+\subsubsection{Test di unità}
+I test di unità (\texttt{TU}) verificano in isolamento le singole \textbf{unità} software -- intese, in distinzione dai singoli moduli del linguaggio e dai componenti architetturali, come la più piccola quantità di software utilmente verificabile come oggetto singolo (elemento dell'architettura di dettaglio). Saranno realizzati mediante \textit{Vitest} in fase di PB per accertare la correttezza logica di parser, normalizzatore del grafo, regole di rilevamento e funzioni ausiliarie.
+
+\subsubsection{Test di integrazione}
+I test di integrazione (\texttt{TI}) verificano in modo incrementale la cooperazione tra unità correlate che formano i \textbf{componenti} dell'architettura logica, rilevando errori di interfaccia, disallineamenti nei contratti dati o anomalie nell'interazione con sistemi esterni. Per \textbf{Sonar} riguarderanno l'integrazione tra Next.js, il database Supabase (incluse prove automatiche cross-tenant delle policy RLS, \texttt{RQS-02}), l'orchestrazione su Vercel Workflows, \textit{Vercel AI Gateway} e le \textit{Shopify Admin GraphQL API}. In conformità con le tecnologie consigliate dal capitolato \textbf{C8} (Sezione~6.2), l'interazione con le API di Shopify viene simulata in modo deterministico mediante \textbf{MSW (\textit{Mock Service Worker})} nel ruolo di \textit{stub} di rete, consentendo di riprodurre fedelmente paginazione, errori parziali su singole risorse e \textit{rate limiting} (\texttt{HTTP 429}).
+
+\subsubsection{Test di sistema}
+I test di sistema (\texttt{TS}) costituiscono la verifica interna del fornitore sul sistema integrato rispetto alla baseline dei requisiti dell'\textit{Analisi dei Requisiti}, in preparazione al collaudo. Includono prove end-to-end automatizzate con \textit{Playwright} sui tre motori di rendering \textit{Chromium}, \textit{Firefox} e \textit{WebKit}, nonché la misurazione del tasso di falsi positivi (\texttt{MPD-FP}) sull'insieme di controllo derivato dallo store di sviluppo stratificato.
+
+\subsubsection{Test di accettazione}
+I test di accettazione (\texttt{TA}), o collaudo, rappresentano l'attività formale di validazione svolta sotto la supervisione dell'azienda proponente \textbf{Halue S.r.l. SB}, finalizzata a dimostrare tramite casi di prova (\texttt{T}), ispezioni (\texttt{I}) e dimostrazioni dal vivo (\texttt{D}) la piena conformità del prodotto finale ai sette criteri di accettazione della Sezione~11 del capitolato \textbf{C8}, inclusa la dimostrazione dell'estensibilità a modulo singolo (\texttt{RNF-03}) e l'utilizzabilità della documentazione generata in un passaggio di consegne reale.
+
+\subsubsection{Test di regressione}
+I test di regressione assicurano che ogni modifica introdotta per aggiunta, correzione o rimozione di funzionalità in una parte del software non pregiudichi funzionalità già verificate, né nella parte modificata né in altre parti del sistema soggette ad accoppiamento. A tale scopo, la suite dei test automatizzati verrà rieseguita sistematicamente in CI a ogni \textit{push} e \textit{Pull Request}.
+
+\subsubsection{Nomenclatura e stato dei test}
+In linea con l'evoluzione incrementale del \textit{Piano di Qualifica}, durante la fase RTB sono specificati i \textbf{test di accettazione} (a partire dai criteri del capitolato) e i \textbf{test di sistema} (tracciati inizialmente sui codici del capitolato e sui casi d'uso, e aggiornati ai codici definitivi dei requisiti al consolidamento dell'\textit{Analisi dei Requisiti}), mentre la specifica dei \textbf{test di integrazione} e dei \textbf{test di unità} e tutti gli esiti di esecuzione verranno completati in fase PB.
+
+Ciascun caso di test è identificato dal codice \texttt{T[Categoria]-[Numero]} -- dove il prefisso \texttt{TU}, \texttt{TI}, \texttt{TS} o \texttt{TA} indica rispettivamente unità, integrazione, sistema e accettazione (riportati come prefissi di categoria nella Tabella~\ref{tab:strategie_vv}) -- ed è associato a uno dei seguenti stati:
+\begin{itemize}
+    \item \textbf{NI} (\textit{Non implementato}): il caso di test è stato specificato ma non ancora implementato o eseguito;
+    \item \textbf{S} (\textit{Superato}): l'esecuzione del test ha prodotto l'esito atteso;
+    \item \textbf{NS} (\textit{Non superato}): l'esecuzione del test ha evidenziato uno scostamento rispetto all'esito atteso.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.4cm}|}
+    \hline
+    \textbf{Attività (Prefisso)} & \textbf{Riferimento V} & \textbf{Modalità e strumenti} & \textbf{Specifica / Esito} \\
+    \hline
+    Analisi statica (\texttt{I}) & Tutti i livelli & Walkthrough, Inspection via PR, \textit{latexmk}, \texttt{pnpm lint}, \texttt{pnpm typecheck}, \texttt{pnpm audit} & RTB, PB \\
+    \hline
+    Test di unità (\texttt{TU}) & Architettura di dettaglio & Test automatici isolati con \textit{Vitest} (\textit{stub}, \textit{driver}) & PB \\
+    \hline
+    Test di integrazione (\texttt{TI}) & Architettura logica & Test incrementali con \textit{Vitest} e \textit{MSW} (Shopify GraphQL, Supabase/RLS, Workflows) & PB \\
+    \hline
+    Test di sistema (\texttt{TS}) & \textit{Analisi dei Requisiti} & Verifica requisiti, store di controllo e test E2E con \textit{Playwright} & Specifica RTB, esito PB \\
+    \hline
+    Test di accettazione (\texttt{TA}) & Capitolato \textbf{C8} & Collaudo e dimostrazione (\texttt{D}) con \textbf{Halue S.r.l. SB} & Specifica RTB, esito PB \\
+    \hline
+    Test di regressione & Ramo ascendente & Riesecuzione automatica della suite in CI a ogni modifica & PB \\
+    \hline
+\end{tabularx}
+\caption{Riepilogo delle strategie di verifica e validazione lungo il modello a V.}
+\label{tab:strategie_vv}
+\end{table}
+
+\newpage
+\subsection{Specifica dei test di accettazione}
+La tabella seguente definisce i test di accettazione (\texttt{TA}) derivati direttamente dai sette criteri di accettazione stabiliti nella Sezione~11 del capitolato \textbf{C8}, comprensivi di precondizioni, procedura di verifica, criterio di validazione, risultato ottenuto e stato corrente.
+
+{\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\textwidth}{|c|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.8cm}|c|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Descrizione, precondizioni e passi di verifica} & \textbf{Criterio di validazione} & \textbf{Met.} & \textbf{Ris. ott.} & \textbf{Stato} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Codice} & \textbf{Descrizione, precondizioni e passi di verifica} & \textbf{Criterio di validazione} & \textbf{Met.} & \textbf{Ris. ott.} & \textbf{Stato} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \caption{Specifica dei test di accettazione derivati dai criteri del capitolato C8.}
+    \label{tab:test_accettazione}
+    \endlastfoot
+    \texttt{TA-01} & \textbf{Copertura dei requisiti obbligatori.} Precondizione: \textit{Analisi dei Requisiti} e \textit{Test book} consolidati. Verifica incrociata tra l'elenco dei requisiti obbligatori (\texttt{RFO-01}--\texttt{20}, \texttt{RQS-01}--\texttt{07}, \texttt{RNF-01}--\texttt{07} o perimetro ridotto concordato per iscritto) e i relativi test di sistema. & $100\%$ dei requisiti obbligatori tracciati e soddisfatti (\texttt{MPD-RO} $= 100\%$). & \texttt{I} & -- & \texttt{NI} \\
+    \hline
+    \texttt{TA-02} & \textbf{Esito complessivo della suite di test.} Precondizione: pipeline CI attiva su release PB. Esecuzione completa della suite di test automatizzati e verifica del report finale. & Percentuale di test superati $\ge 95\%$ (\texttt{MPC-TS}) e $0$ fallimenti su requisiti obbligatori. & \texttt{T} & -- & \texttt{NI} \\
+    \hline
+    \texttt{TA-03} & \textbf{Copertura del codice in CI.} Precondizione: configurazione \texttt{vitest {-}{-}coverage} nella pipeline CI. Esecuzione del workflow \texttt{CI} sul ramo \texttt{main} e ispezione del report di copertura. & \textit{Statement Coverage} complessiva $\ge 70\%$ (\texttt{MPC-SC}, \texttt{RNF-01}) verificata automaticamente. & \texttt{T} & -- & \texttt{NI} \\
+    \hline
+    \texttt{TA-04} & \textbf{Scansione completa dello store di sviluppo e utilizzabilità del bundle.} Precondizione: store di sviluppo stratificato documentato e registrato in \textbf{Sonar}. Avvio di una scansione end-to-end, generazione dello \textit{snapshot} ed esportazione del \textit{bundle} Markdown/HTML. & Scansione completata con successo; documentazione giudicata utilizzabile da \textbf{Halue} in un passaggio di consegne reale. & \texttt{D} & -- & \texttt{NI} \\
+    \hline
+    \texttt{TA-05} & \textbf{Accuratezza del motore di rilevamento (falsi positivi).} Precondizione: insieme di controllo noto derivato dallo store di sviluppo (Sezione~12 del capitolato). Confronto tra le segnalazioni ad alta severità emesse da \textbf{Sonar} e la verità di riferimento. & Tasso di falsi positivi $\le 10\%$ (\texttt{MPD-FP}); ogni falso positivo residuo spiegabile dalle evidenze. & \texttt{T} & -- & \texttt{NI} \\
+    \hline
+    \texttt{TA-06} & \textbf{Dimostrazione dell'estensibilità del motore di regole.} Precondizione: architettura a strati separati completata. Aggiunta dal vivo (o dimostrazione passo-passo documentata) di una nuova regola di rilevamento non prevista e del relativo test. & Nessuna modifica richiesta agli strati di acquisizione, normalizzazione e presentazione (\texttt{RNF-03}). & \texttt{D} & -- & \texttt{NI} \\
+    \hline
+    \texttt{TA-07} & \textbf{Qualità del repository e riproducibilità locale.} Precondizione: repository finale consegnato con \texttt{README} operativo e file \texttt{.env.example}. Ispezione della storia Git, scansione assenza segreti in chiaro, verifica comunicazioni su TLS e avvio locale da ambiente pulito. & Storia leggibile, avvio locale funzionante con comandi documentati (\texttt{RNF-04}, \texttt{RNF-05}), nessun segreto in chiaro e comunicazioni su TLS (\texttt{RQS-03}), e $0$ errori di analisi statica (\texttt{RNF-06}). & \texttt{I/D} & -- & \texttt{NI} \\
+    \hline
+\end{xltabular}}
+
+\subsection{Specifica dei test di sistema e tracciamento}
+La tabella seguente specifica i \textbf{test di sistema} (\texttt{TS}) e ne traccia ciascuno verso la propria fonte. Poiché la sezione dei requisiti dell'\textit{Analisi dei Requisiti} è ancora in stesura, le fonti sono i codici dei requisiti del capitolato \textbf{C8} (\texttt{RFO}, \texttt{RFD}, \texttt{RQS}, \texttt{RNF}, o la sezione del capitolato per i principi privi di codice) e i casi d'uso \texttt{UC} dell'\textit{Analisi dei Requisiti}. Alla stesura della sezione dei requisiti i riferimenti verranno sostituiti con i rispettivi codici.
+
+Per i requisiti desiderabili sono specificati i soli test di quelli mantenuti nelle priorità concordate con il proponente (\texttt{VE\_2026-12-02\_D05}). I requisiti \texttt{RQS-03}, \texttt{RNF-01}, \texttt{RNF-03}, \texttt{RNF-04}, \texttt{RNF-05} e \texttt{RNF-06}, che non descrivono un comportamento del sistema in esecuzione, sono verificati tramite analisi statica in CI e tramite i test di accettazione \texttt{TA-03}, \texttt{TA-06} e \texttt{TA-07}.
+
+Ogni caso di prova del \textit{Test book} riporta, come richiesto da \texttt{RNF-02}:
+\begin{itemize}
+    \item \textbf{Fonte}: requisito del capitolato e casi d'uso verificati;
+    \item \textbf{Precondizioni e passi}: stato iniziale e sequenza ripetibile di passi;
+    \item \textbf{Risultato atteso}: comportamento che il sistema deve esibire;
+    \item \textbf{Criterio di validazione}: condizione verificabile in base alla quale il caso è \texttt{S} (superato); se non è soddisfatta il caso è \texttt{NS};
+    \item \textbf{Risultato ottenuto}: comportamento osservato all'ultima esecuzione, con data e versione del prodotto (\texttt{--} finché il caso è \texttt{NI});
+    \item \textbf{Stato}: \texttt{NI}, \texttt{S} o \texttt{NS}.
+\end{itemize}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\textwidth}{|>{\raggedright\arraybackslash}p{1.15cm}|>{\raggedright\arraybackslash}p{1.7cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\centering\arraybackslash}p{0.95cm}|>{\centering\arraybackslash}p{0.9cm}|}
+    \hline
+    \textbf{Codice} & \textbf{Fonte} & \textbf{Precondizioni e passi} & \textbf{Risultato atteso} & \textbf{Criterio di validazione} & \textbf{Ris. ott.} & \textbf{Stato} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{Codice} & \textbf{Fonte} & \textbf{Precondizioni e passi} & \textbf{Risultato atteso} & \textbf{Criterio di validazione} & \textbf{Ris. ott.} & \textbf{Stato} \\
+    \hline
+    \endhead
+    \hline
+    \endfoot
+    \caption{Specifica e tracciamento dei test di sistema (\textit{Test book}, \texttt{RNF-02}).}
+    \label{tab:test_sistema}
+    \endlastfoot
+    \texttt{TS-01} & RFO-17, UC1 & Utente con account Google associato a un'organizzazione, senza sessione. Aprire l'applicazione, scegliere l'accesso con Google e completare il consenso. & Sessione creata e dashboard dell'organizzazione dell'utente visualizzata. & Sessione attiva e organizzazione mostrata coincidente con quella dell'utente. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-02} & RFO-17 & Pagina di accesso aperta. Cercare moduli di registrazione o accesso con password e invocare gli endpoint di autenticazione con credenziali locali. & Nessun modulo con password; gli endpoint di accesso locale non esistono o rifiutano la richiesta. & Unico metodo di accesso disponibile: Google. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-03} & RFO-17, UC1.4 & Avviare l'accesso con Google e annullarlo sulla pagina del provider. & Messaggio di errore di autenticazione OAuth, nessuna sessione creata. & Nessun cookie di sessione valido dopo l'annullamento. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-04} & RFO-18, UC1.5 & Account Google valido ma non associato ad alcuna organizzazione. Completare l'accesso con Google. & Messaggio di utente non autorizzato, nessun accesso ai dati. & Nessuna pagina protetta raggiungibile. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-05} & UC2 & Utente autenticato. Eseguire la disconnessione, poi aprire una pagina protetta. & Sessione invalidata, reindirizzamento alla pagina di accesso. & Pagina protetta non raggiungibile dopo la disconnessione. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-06} & RFO-01, UC3 & Utente autenticato, store di sviluppo con \textit{custom app} e token valido. Inserire dominio e token e confermare. & Credenziali verificate, store salvato, permessi disponibili mostrati. & Store presente nell'elenco con permessi coincidenti con quelli della \textit{custom app}. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-07} & RFO-01, UC3.2 & Inserire un token non valido oppure il dominio di uno store inesistente. & Messaggio di credenziali non valide, nessun salvataggio. & Nessun nuovo store nella base dati. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-08} & RFO-20, RQS-04, UC3.3 & Token con permessi mancanti per almeno una famiglia di risorse. Registrare lo store. & Avviso di copertura parziale che elenca le famiglie non acquisibili e il permesso mancante. & Famiglie elencate coincidenti con quelle prive di permesso. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-09} & UC3.4 & Store già registrato nell'organizzazione. Registrarlo di nuovo. & Messaggio di store non registrabile, nessun duplicato. & Un solo record per lo store. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-10} & RFO-18, UC4 & Due organizzazioni A e B, ciascuna con uno store. Accedere come utente di A e aprire l'elenco degli store. & Visibili solo gli store di A. & Nessuno store di B nell'elenco né raggiungibile tramite URL diretto. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-11} & UC5 & Store registrato. Sostituire il token con uno nuovo valido. & Nuove credenziali verificate e salvate; le scansioni successive usano il nuovo token. & Scansione successiva completata con il nuovo token. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-12} & RQS-01 & Registrare uno store, eseguire una scansione con errori indotti, raccogliere log, risposte API, messaggi di errore e pagine dell'interfaccia. & Il token non compare in chiaro in nessuna delle fonti raccolte; in base dati è cifrato. & Ricerca testuale del token con zero occorrenze; colonna in base dati non leggibile in chiaro. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-13} & RQS-05, UC6 & Store registrato. Rimuoverlo. & Store e dati collegati eliminati; voce nel registro delle azioni con autore e data. & Nessun dato residuo dello store; voce di registro presente. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-14} & RQS-05 & Eseguire registrazione di uno store, avvio di una scansione e annotazione di un'entità, poi consultare il registro. & Una voce per ciascuna azione, con autore e data. & Tre voci presenti e corrette. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-15} & RFO-02, UC7, UC10 & Store registrato. Avviare una scansione manuale e seguirne l'avanzamento. & Fase corrente, percentuale, risorse acquisite ed errori parziali aggiornati fino al termine. & Avanzamento monotono e coerente con l'esito finale. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-16} & UC7.2 & Scansione in corso sullo store. Avviarne un'altra sullo stesso store. & Messaggio di scansione già in corso; nessuna seconda scansione. & Una sola scansione attiva per lo store. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-17} & UC7.3 & Token revocato su Shopify. Avviare una scansione. & Messaggio di credenziali scadute o revocate. & Nessuno snapshot creato. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-18} & RFO-03, UC7.1 & Avviare una scansione e interromperla a metà simulando un errore transitorio e poi un nuovo \textit{deploy}. & La scansione riprende dall'ultimo passo completato e termina. & Nessun passo già completato ripetuto (contatore delle richieste per passo). & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-19} & RFO-04, UC7.1 & Risposte Shopify simulate con MSW: credito di richieste esaurito e \textit{throttling} prolungato. & Ritmo delle richieste adattato al credito residuo, scansione completata. & Zero errori di \textit{throttling} non gestiti nei log. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-20} & RFO-05, UC7.1 & Scansione completa dello store di sviluppo. & Lo snapshot contiene tutte le famiglie richieste (app e scope, webhook, script tag, metafield, metaobject, Functions, canali di vendita, temi e file del tema pubblicato). & Conteggi per famiglia coincidenti con l'artefatto che documenta la composizione dello store. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-21} & RFO-06, UC7.1, UC20 & Tema di prova con struttura nota. Eseguire l'analisi del tema. & Grafo di inclusione tra template, sezioni e snippet; riferimenti a metafield e asset; blocchi app con stato di abilitazione. & Archi coincidenti con quelli attesi per il tema di prova. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-22} & RQS-06 & Tema con Liquid malformato, JavaScript minificato e file ostili. Eseguire l'analisi. & Analisi terminata entro i limiti di risorse; file non analizzabili segnalati come tali; servizio disponibile. & Nessun crash; file non analizzabili riportati e non ignorati. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-23} & RFO-07, UC14 & Definizione di metafield con tasso di valorizzazione noto sullo store di sviluppo. Eseguire la scansione. & Tasso di valorizzazione con dimensione del campione e intervallo di incertezza dichiarati. & Valore reale compreso nell'intervallo dichiarato. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-24} & RFO-08, UC21 & Snapshot completato. Ispezionare gli archi del grafo. & Ogni arco riporta fonte dell'evidenza e livello di confidenza (accertato, probabile, ipotizzato). & Nessun arco privo di fonte o confidenza. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-25} & Cap.~\S5 (idempotenza) & Eseguire due scansioni consecutive sullo stesso stato dello store. & Grafi identici. & Confronto dei due grafi senza differenze. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-26} & RFO-09, UC22 & Eseguire due scansioni successive. & Due snapshot datati distinti; il primo invariato. & Impronta del primo snapshot invariata; tentativo di modifica rifiutato. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-27} & RQS-07, RFO-20 & Errore persistente simulato su una famiglia di risorse. Eseguire la scansione. & Scansione completata; lacuna registrata e mostrata come copertura parziale. & La famiglia non compare come vuota o assente ma come parziale. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-28} & RFO-10, UC18, UC19 & Snapshot con orfani noti. Aprire l'elenco delle segnalazioni e il dettaglio di una segnalazione. & Ogni segnalazione ha identificativo, severità, spiegazione leggibile ed evidenze. & Nessuna segnalazione priva di uno dei quattro elementi. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-29} & RFO-11 & Store di sviluppo con un caso noto per ciascuna regola. Eseguire la scansione. & Almeno otto regole distinte che coprono campi personalizzati, webhook, app, tema e script; ogni caso noto segnalato. & Ogni regola produce la segnalazione attesa sul proprio caso. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-30} & RFO-12, UC13 & Snapshot completato. Usare ricerca testuale, filtri per tipo, stato e severità e ordinamento del catalogo. & Risultati coerenti con ciascun criterio. & Risultati coincidenti con una query di riferimento sul grafo. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-31} & RFO-13, UC14 & Aprire la scheda di un'entità con dipendenze note. & Attributi, dipendenze entranti e uscenti e segnalazioni dell'entità. & Dipendenze coincidenti con quelle note. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-32} & RFO-14, UC20 & Aprire il grafo a partire da un'entità, navigare verso un vicino e applicare un filtro. & Intorno dell'entità visualizzato; navigazione e filtri funzionanti. & Nodi visualizzati coincidenti con l'intorno atteso. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-33} & RFO-15, UC23 & Due snapshot con differenze note. Confrontarli. & Entità aggiunte, rimosse e modificate, con le modifiche significative evidenziate. & Differenze coincidenti con quelle introdotte. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-34} & RFO-16, UC25 & Esportare il \textit{bundle} di documentazione e aprirlo su una macchina senza accesso a \textbf{Sonar}. & \textit{Bundle} Markdown/HTML con diagrammi inclusi, consultabile autonomamente. & Nessun collegamento o immagine mancante. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-35} & RFO-19, UC8, UC9, UC11 & Configurare una cadenza di ri-scansione per uno store e attendere la scadenza. & Scansione avviata dal servizio di pianificazione ed esito notificato. & Snapshot creato alla scadenza e notifica presente. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-36} & RQS-02, RFO-18 & Con la sessione di un utente dell'organizzazione A, interrogare direttamente la base dati sulle tabelle dell'organizzazione B, aggirando i filtri applicativi. & Nessuna riga dell'organizzazione B restituita. & Zero righe per ogni tabella multi-tenant. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-37} & Cap.~\S8 (sola lettura) & Registrare tutte le richieste verso Shopify durante una scansione completa. & Solo operazioni \texttt{query}. & Zero operazioni \texttt{mutation}. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-38} & RNF-07 & Aprire tutte le pagine dell'interfaccia. & Testi in inglese, provenienti dal catalogo dei messaggi. & Nessun testo dell'interfaccia scritto direttamente nel codice. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-39} & RFD-02, UC15 & Entità senza documentazione. Richiedere la descrizione generata. & Descrizione marcata come generata; stato dell'entità invariato. & Esito delle regole identico con e senza descrizione. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-40} & RFD-03, UC16 & Annotare un'entità e marcarla come intenzionale, poi rieseguire la scansione. & Annotazione conservata nello snapshot successivo. & Annotazione presente dopo la nuova scansione. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-41} & RFD-04, UC17 & Selezionare un'entità con dipendenti noti e richiedere la stima d'impatto. & Elenco delle entità che dipendono da essa. & Elenco coincidente con le dipendenze note. & -- & \texttt{NI} \\
+    \hline
+    \texttt{TS-42} & RFD-07, UC26 & Esportare il grafo. & File JSON e JSON-LD validi e completi. & Validazione dello schema superata; numero di nodi e archi pari al grafo. & -- & \texttt{NI} \\
+    \hline
+\end{xltabular}}
