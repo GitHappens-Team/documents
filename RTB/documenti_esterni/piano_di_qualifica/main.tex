@@ -1,0 +1,40 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass{gh}
+
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xltabular}
+\usepackage{needspace}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\setlength{\LTpre}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4\baselineskip}
+
+\tipodoc{Piano di Qualifica}
+\versione{0.0.6}
+\datadoc{09/12/2026}
+\redattori{G. Grinovero \\ F. Lissandrin \\ C. Antoniazzo}
+\verificatori{A. Tang}
+\responsabile{G. Gambarro}
+\destinatari{Git Happens \\ Prof. T. Vardanega \\ Prof. R. Cardin \\ Halue S.r.l. SB}
+
+\begin{document}
+
+\makeheader
+\input{capitoli/00_modifiche}
+\tableofcontents
+\listoftables
+\listoffigures
+\newpage
+\renewcommand{\arraystretch}{1.3}
+\input{capitoli/01_introduzione}
+\input{capitoli/02_qualita_processo}
+\input{capitoli/03_qualita_prodotto}
+\input{capitoli/04_strategie_testing}
+\input{capitoli/05_cruscotto}
+
+\end{document}
