@@ -1,0 +1,50 @@
+\newpage
+\vspace{0.8cm}
+
+\section{Ordine del giorno}
+
+\subsection{Linee guida sulla documentazione architetturale}
+La riunione si è aperta con un confronto sul livello di dettaglio e sulla struttura da adottare per la documentazione architetturale dell'applicativo.
+
+Il referente aziendale ha suggerito di privilegiare il \textbf{modello C4} per rappresentare in modo chiaro la struttura complessiva del sistema, affiancandolo ai diagrammi \textbf{UML} (casi d'uso, classi, sequenza e attività) in modo selettivo, ossia soltanto nei punti in cui risultano effettivamente utili a chiarire flussi o componenti specifici, senza obbligo di esaustività.
+
+Sul piano del livello di dettaglio, è stato indicato di mantenersi su una \textbf{grana media}, evitando di scendere in una granularità eccessivamente fine: l'obiettivo della documentazione non è la descrizione minuziosa di ogni singolo elemento, ma offrire una visione chiara e immediatamente comprensibile di come è strutturato l'applicativo.
+
+\subsection{Stato di avanzamento dell'Analisi dei Requisiti}
+Il gruppo ha fatto il punto sull'avanzamento dell'Analisi dei Requisiti rispetto all'ultimo incontro esterno. Gli aggiornamenti concordati nella riunione precedente (tra cui l'impostazione dei flussi logici successivi all'autenticazione, la registrazione dello store e la scomposizione dei requisiti della roadmap) sono già stati recepiti nel documento.
+
+Tuttavia, l'avanzamento complessivo è risultato contenuto, poiché restano ancora diversi aspetti da rifinire e i membri del team maggiormente impegnati nella stesura non erano presenti all'incontro odierno. Il gruppo prevede comunque di allinearsi internamente nei prossimi giorni e di portare a termine la quasi totalità dell'Analisi dei Requisiti entro la prossima settimana.
+
+\subsection{Avanzamento del Proof of Concept (POC)}
+Sul fronte tecnico sono stati presentati i progressi raggiunti nello sviluppo del \emph{Proof of Concept}, in continuità con le scelte architetturali definite nell'incontro precedente:
+\begin{itemize}
+    \item \textbf{Connettore Shopify}: l'adattamento del connettore verso le API di Shopify è stato completato;
+    \item \textbf{Libreria base multi-tenant}: è stata predisposta la libreria di base per la gestione del \emph{multi-tenancy} (coerentemente con l'isolamento per organizzazione su PostgreSQL), così da impostare fin da subito una struttura pulita ed evitare interventi di refactoring nelle fasi successive;
+    \item \textbf{Prossimi sviluppi}: il lavoro proseguirà con l'implementazione di una prima componente di persistenza su database per il salvataggio dei codici/token, per poi passare all'integrazione del collegamento vero e proprio con lo store Shopify.
+\end{itemize}
+Non sono emersi dubbi o criticità tecniche: la struttura delle organizzazioni risulta già chiara sulla base di quanto concordato nell'incontro precedente.
+
+\section{Programmazione prossimo incontro}
+Rispetto al calendario ipotizzato in precedenza, Valentino ha comunicato la propria indisponibilità per le giornate di martedì 15/12/2026 e mercoledì 16/12/2026 a causa di impegni di consulenza.
+
+Sono state quindi proposte due nuove finestre per il prossimo incontro esterno:
+\begin{itemize}
+    \item \textbf{Proposta principale}: giovedì 17/12/2026 (o venerdì 18/12/2026), indicativamente alle ore 18:00 o 18:30;
+    \item \textbf{Alternativa}: lunedì 21/12/2026, nel primo pomeriggio.
+\end{itemize}
+Il rappresentante di Halue inserirà provvisoriamente l'appuntamento a calendario in attesa di conferma. Il gruppo si impegna a consultare al più presto anche i membri assenti alla riunione odierna per confermare la disponibilità definitiva.
+
+\section{Tabella decisioni prese}
+\renewcommand{\arraystretch}{1.3}
+\noindent
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Codice} & \textbf{Decisione} \\
+    \hline
+    VE\_2026-12-12\_D01 & Adozione del modello C4 come riferimento principale per la documentazione architetturale, affiancando diagrammi UML selettivi e mantenendo un livello di dettaglio a grana media orientato alla comprensibilità del sistema. \\
+    \hline
+    VE\_2026-12-12\_D02 & Completamento della quasi totalità dell'Analisi dei Requisiti entro la prossima settimana, consolidando gli aggiornamenti già recepiti dal verbale precedente e risolvendo i punti ancora aperti. \\
+    \hline
+    VE\_2026-12-12\_D03 & Proseguimento dello sviluppo del POC mediante l'implementazione della componente di persistenza su database per il salvataggio dei codici e la successiva integrazione del collegamento allo store Shopify, sfruttando la libreria base multi-tenant già predisposta. \\
+    \hline
+\end{tabularx}
