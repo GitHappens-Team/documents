@@ -10,7 +10,7 @@ Il principio cardine del sistema è che l'unica documentazione affidabile nel te
 L'architettura funzionale di \textbf{Sonar} si articola in cinque fasi sequenziali, progettate per mantenere una netta separazione delle responsabilità (\textit{separation of concerns}):
 \begin{enumerate}
     \item \textbf{Acquisizione (Scansione)}\\
-    Esecuzione di interrogazioni durevoli e resilienti verso le API di Shopify (GraphQL e REST) e lettura dei file del tema, finalizzate a produrre uno \textit{snapshot}, ovvero una fotografia immutabile e datata dello stato dello store. \\
+    Esecuzione di interrogazioni durevoli e resilienti verso le API di Shopify (GraphQL) e lettura dei file del tema, finalizzate a produrre uno \textit{snapshot}, ovvero una fotografia immutabile e datata dello stato dello store. \\
     Per superare i limiti strutturali delle API di Shopify su store di grandi dimensioni, il processo gestisce nativamente:
     \begin{itemize}
         \item \textbf{Paginazione tramite cursori:} per l'estrazione incrementale di elenchi molto estesi senza superare i limiti di \textit{rate limiting};
@@ -51,7 +51,7 @@ Il prodotto si rivolge a figure professionali con competenze tecniche che operan
 Tali utenti possiedono familiarità con le architetture web e con i concetti base di Shopify, ma necessitano di uno strumento automatizzato che riduca i tempi di ispezione manuale e prevenga errori derivanti da dipendenze nascoste.
 
 \subsection{Tecnologie}
-In conformità con i vincoli architetturali imposti dal capitolato d'appalto, l'ecosistema tecnologico del prodotto si fonda sulle seguenti componenti:
+In conformità con i vincoli architetturali imposti dal capitolato d'appalto e basandoci sulle tecnologie consigliate, l'ecosistema tecnologico del prodotto si fonda sulle seguenti componenti:
 \begin{itemize}
     \item \textbf{Framework applicativo:} \textbf{Next.js} per lo sviluppo dell'interfaccia web e delle API interne;
     \item \textbf{Infrastruttura di esecuzione e orchestrazione:} ecosistema \textbf{Vercel}, articolato in:

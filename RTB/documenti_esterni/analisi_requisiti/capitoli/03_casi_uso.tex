@@ -4,7 +4,7 @@
 Questa sezione illustra i casi d'uso delineati a seguito dell'analisi del capitolato d'appalto, del confronto continuo con l'azienda proponente \textit{Halue S.r.l. SB} e delle attività di analisi interne condotte dal gruppo \textit{Git Happens}. \\
 \\
 Ciascun caso d'uso fornisce una descrizione dettagliata delle funzionalità del sistema dal punto di vista degli utenti e delle entità esterne, illustrando come la piattaforma risponde a determinate azioni o scenari operativi. \\
-In conformità con quanto stabilito nel documento \textit{Norme di Progetto} (TODO: inserire sezione una volta scritta), ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt{UC[Numero caso d'uso].[Numero sottocaso d'uso] - [Titolo]} ed è accompagnato dai diagrammi UML di riferimento e da una scheda testuale strutturata nei seguenti campi:
+In conformità con quanto stabilito nel documento \textit{Norme di Progetto}, ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt{UC[Numero caso d'uso].[Numero sottocaso d'uso] - [Titolo]} ed è accompagnato dai diagrammi UML di riferimento e da una scheda testuale strutturata nei seguenti campi:
 \begin{itemize}
     \item \textbf{Identificativo e Titolo:} codice univoco e descrizione sintetica dell'obiettivo funzionale;
     \item \textbf{Attore principale:} entità esterna che avvia e guida attivamente l'interazione con il sistema per soddisfare una propria necessità;
@@ -35,11 +35,13 @@ Gli attori si distinguono in primari e secondari:
     \item \textbf{Utente autenticato:} utente tecnico (sviluppatore, architetto software o \textit{Tech Lead}) che ha completato con successo l'accesso ed è associato a una specifica organizzazione (\textit{tenant}). \\
     Un utente autenticato può assumere un dei seguenti ruoli: 
     \begin{itemize}
-        \item \textbf{Admin:} utente con accesso completo a tutte le funzionalità e impostazioni dell'organizzazione.
-        È abilitato a registrare e gestire gli store Shopify, avviare scansioni manuali, pianificare scansioni ricorrenti, esplorare lo stato degli snapshot e navigare il grafo delle dipendenze.
-        \item \textbf{Tecnico:} utente con permessi di gestione degli store e configurazione dei riferimenti e delle credenziali Shopify.
-        \item \textbf{Temporizzatore (Scheduler):} entità temporale che avvia automaticamente, al raggiungimento delle scadenze pianificate, le scansioni periodiche sugli store configurati.
+        \item \textbf{User:} utente con accesso in sola lettura ai dati dello store e alle funzionalità di esplorazione ed esportazione del grafo delle dipendenze.
+        \item \textbf{Tecnico:} in aggiunta ai permessi base, è abilitato a registrare e gestire gli store Shopify, avviare scansioni manuali, pianificare scansioni ricorrenti.
+        \item \textbf{Admin:} utente con accesso completo a tutte le funzionalità e impostazioni dell'organizzazione. \\
+        Detiene la facoltà di gestire gli utenti, i ruoli e configurare le impostazioni generali dell'applicazione.
     \end{itemize}
+    I casi d'uso faranno riferimento all'attore primario \textit{Utente autenticato} senza distinguere tra i ruoli, salvo dove opportunamente specificato.
+    \item \textbf{Temporizzatore (Scheduler):} entità temporale che avvia automaticamente, al raggiungimento delle scadenze pianificate, le scansioni periodiche sugli store configurati.
 \end{itemize}
 
 \subsubsection*{Attori secondari}
@@ -276,7 +278,7 @@ I casi d'uso di quest'area riguardano il collegamento dello store Shopify alla p
 % DA VALIDARE con Halue: lo stesso store puo' essere registrato da organizzazioni diverse?
 \begin{itemize}
     \item \textbf{Attore principale:} Utente autenticato;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC3} relativa al caso in cui lo store indicato sia già registrato dall'organizzazione oppure l'organizzazione abbia già raggiunto il numero massimo di store consentito. Nella fase attuale è previsto un solo store per organizzazione;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC3} relativa al caso in cui lo store indicato sia già registrato dall'organizzazione oppure l'organizzazione abbia già raggiunto il numero massimo di store consentito;
     \item \textbf{Precondizioni:} L'utente ha avviato \textbf{UC3} e lo store indicato risulta già registrato, oppure l'organizzazione dispone già del numero massimo di store registrabili;
     \item \textbf{Postcondizioni:} Nessun nuovo store viene registrato;
     \item \textbf{Scenario principale:}
@@ -508,7 +510,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
         \item Il Temporizzatore segnala il raggiungimento della scadenza;
         \item Il sistema avvia la scansione dello store (\textbf{include UC7.1});
         \item Al termine il sistema genera una notifica nell'interfaccia (\textbf{UC11}) con l'esito della scansione e le principali differenze rispetto allo \textit{snapshot} precedente, in particolare le nuove segnalazioni;
-        \item Se l'invio via e-mail è attivo (\textbf{UC9}), il sistema invia la stessa notifica via e-mail ai membri dell'organizzazione;
+        % \item Se l'invio via e-mail è attivo (\textbf{UC9}), il sistema invia la stessa notifica via e-mail ai membri dell'organizzazione;
         \item Il sistema aggiorna la data della prossima scansione.
     \end{enumerate}
     \item \textbf{Estensioni:}
@@ -538,7 +540,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \begin{enumerate}
         \item L'utente seleziona la configurazione della scansione pianificata dal riepilogo dello store;
         \item L'utente sceglie la frequenza tra quelle proposte (ad esempio giornaliera o settimanale);
-        \item L'utente indica se ricevere, oltre alla notifica nell'interfaccia, anche una notifica via e-mail al completamento o al fallimento delle scansioni pianificate;
+        % \item L'utente indica se ricevere, oltre alla notifica nell'interfaccia, anche una notifica via e-mail al completamento o al fallimento delle scansioni pianificate;
         \item L'utente conferma la configurazione;
         \item Il sistema salva la pianificazione e mostra la data della prossima scansione.
     \end{enumerate}

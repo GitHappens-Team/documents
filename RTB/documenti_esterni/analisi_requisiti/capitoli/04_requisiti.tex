@@ -76,25 +76,22 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-09}{L'utente autenticato deve poter registrare uno store Shopify della propria organizzazione fornendo il dominio \texttt{.myshopify.com} e le chiavi API (\textit{Client ID} e \textit{Client Secret}) della \textit{custom app} installata sullo store.}{RFO-01; VE 11/11 \S1.3; UC3}{T}
     \requisito{RF-O-10}{Prima di salvare le credenziali di uno store, il sistema deve verificare presso Shopify che consentano l'accesso allo store e rilevare i permessi concessi all'applicazione.}{RFO-01; UC3; UC3.1}{T}
     \requisito{RF-O-11}{Se lo store non è raggiungibile, le credenziali sono rifiutate o mancano i permessi minimi per accedervi, il sistema non deve salvare le credenziali e deve indicarne la causa senza riportare le credenziali inserite.}{RFO-01; RQS-01; UC3.2}{T}
-    % DA VALIDARE con Halue: permessi minimi e comportamento in caso di permessi mancanti (avviso o blocco)
     \requisito{RF-O-12}{Se mancano permessi necessari ad acquisire alcune famiglie di risorse, il sistema deve elencare i permessi mancanti e le famiglie che non potranno essere acquisite, consentire comunque il salvataggio e registrare la copertura parziale dello store.}{RFO-20; RQS-04; UC3.3}{T}
-    % DA VALIDARE con Halue: comportamento in presenza di permessi di scrittura
+    % DA VALIDARE con Halue: comportamento in presenza di permessi di scrittura -> permessi solo di lettura in automatico
     \requisito{RF-O-13}{Se i permessi concessi sono più ampi della sola lettura, il sistema deve completare la verifica mostrando un avviso che inviti a limitarli.}{RQS-04; UC3.1}{T}
     % DA VALIDARE con Halue: lo stesso store puo' essere registrato da organizzazioni diverse?
     \requisito{RF-O-14}{Il sistema deve impedire la registrazione di uno store già registrato dall'organizzazione o eccedente il numero massimo di store per organizzazione, indicandone la causa.}{Interno; UC3.4}{T}
-    % DA VALIDARE con Halue: informazioni minime attese nella dashboard
-    \requisito{RF-O-15}{L'utente autenticato deve poter visualizzare, per ogni store della propria organizzazione, nome, indirizzo, stato delle credenziali e dei permessi, data ed esito dell'ultima scansione e data della prossima scansione pianificata.}{Interno; UC4}{T}
-    \requisito{RF-O-16}{Il sistema deve mostrare il riepilogo dell'ultimo \textit{snapshot} di ogni store: numero di entità per tipologia, numero di segnalazioni per severità e famiglie di risorse non acquisite.}{RFO-20; UC4}{T}
+    \requisito{RF-O-15}{L'utente autenticato deve poter visualizzare, per ogni store della propria organizzazione, nome, indirizzo, stato delle credenziali e dei permessi, data ed esito dell'ultima scansione e data della prossima scansione pianificata.}{Interno; UC4; VE 02/12}{T}
+    \requisito{RF-O-16}{Il sistema deve mostrare il riepilogo dell'ultimo \textit{snapshot} di ogni store: numero di entità per tipologia, numero di segnalazioni per severità e famiglie di risorse non acquisite.}{RFO-20; UC4; VE 02/12}{T}
     \requisito{RF-O-17}{In assenza di store registrati il sistema deve invitare a registrarne uno; per uno store mai scansionato deve indicarlo e proporre di avviare la prima scansione.}{Interno; UC4}{T}
     \requisito{RF-O-18}{L'utente autenticato deve poter sostituire le credenziali di uno store registrato; le nuove credenziali sono verificate come previsto da RF-O-10 e, se la verifica non è superata, le precedenti restano invariate.}{Interno; UC5}{T}
-    % DA VALIDARE con Halue: sorte degli snapshot alla rimozione dello store
-    \requisito{RF-O-19}{L'utente autenticato deve poter rimuovere uno store, previa conferma che indichi i dati eliminati; la rimozione elimina da \textbf{Sonar} lo store, le credenziali, gli \textit{snapshot} e le scansioni pianificate, senza alcun effetto sullo store Shopify.}{Cap. \S8; UC6}{T}
+    \requisito{RF-O-19}{L'utente autenticato deve poter rimuovere uno store, previa conferma che indichi i dati eliminati; la rimozione elimina da \textbf{Sonar} lo store, le credenziali, gli \textit{snapshot} e le scansioni pianificate, senza alcun effetto sullo store Shopify.}{Cap. \S8; UC6; VE 02/12}{T}
     \requisito{RF-O-20}{Il sistema deve impedire la rimozione di uno store mentre è in corso una sua scansione.}{Interno; UC6}{T}
     % Scansione dello store
     \requisito{RF-O-21}{L'utente autenticato deve poter avviare su richiesta la scansione di uno store della propria organizzazione.}{RFO-02; UC7}{T}
     \requisito{RF-O-22}{Il sistema non deve avviare una nuova scansione di uno store per cui ne è già in corso un'altra; su richiesta dell'utente deve consentire di seguire quella in corso, mentre per una scansione pianificata deve registrare l'esecuzione saltata.}{Interno; UC7.2; UC8}{T}
     \requisito{RF-O-23}{Se Shopify rifiuta le credenziali registrate, il sistema non deve avviare la scansione, deve segnare le credenziali dello store come non valide e invitare ad aggiornarle.}{Interno; UC7.3; UC8}{T}
-    \requisito{RF-O-24}{Durante la scansione il sistema deve rinnovare automaticamente l'accesso allo store quando è scaduto, senza richiedere l'intervento dell'utente e senza mostrargli i dati di accesso.}{VE 11/11 \S1.3; VE 11/11 D01; UC7.1}{T}
+    \requisito{RF-O-24}{Durante la scansione il sistema deve rinnovare automaticamente il token di accesso allo store quando è scaduto, senza richiedere l'intervento dell'utente e senza mostrargli i dati di accesso.}{VE 11/11 \S1.3; VE 11/11 D01; UC7.1}{T}
     \requisito{RF-O-25}{La scansione deve acquisire dallo store, in sola lettura, le applicazioni installate con i relativi permessi (\textit{scope}), le sottoscrizioni \textit{webhook} con destinazione e argomento (\textit{topic}) e gli \textit{script tag}.}{RFO-05; Cap. \S4.1; UC7.1}{T}
     \requisito{RF-O-26}{La scansione deve acquisire le definizioni di \textit{metafield} per tutti i principali tipi di entità proprietaria (\textit{ownerType}) e le definizioni e istanze di \textit{metaobject}.}{RFO-05; Cap. \S4.1; UC7.1}{T}
     \requisito{RF-O-27}{La scansione deve acquisire le \textit{Shopify Functions}, i canali di vendita (\textit{publication}), l'elenco dei temi e i file del tema pubblicato.}{RFO-05; Cap. \S4.1; UC7.1}{T}
@@ -182,18 +179,18 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
 In seguito alla riunione del 02-12-2026, i requisiti RF-D-01, RF-D-02, RF-D-03, RF-D-10, RF-D-11, RF-D-12, RFOp-01, RFOp-02, RFOp-03 sono stati esclusi in quanto non strettamente necessari per il rilascio iniziale del prodotto.
 \begin{tabellarequisiti}
   
-    \requisito{RF-D-01}{L'utente autenticato deve poter importare uno o più file di esportazione dei flussi di automazione dello store, associandoli allo store.}{RFD-01; Cap. \S4.1; UC12}{Escluso}
-    \requisito{RF-D-02}{Il sistema deve riconoscere nei flussi importati gli eventi che li attivano, le condizioni, le azioni e le entità utilizzate, e integrarli nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente.}{RFD-01; UCXX; UC7.1}{Escluso}
-    \requisito{RF-D-03}{Il sistema deve scartare indicandone il motivo i file in formato non riconosciuto, sostituire un flusso già importato con lo stesso identificativo e registrare come ipotizzate le dipendenze verso entità non presenti nello store.}{RFD-01; UCXX}{Escluso}
+    \requisito{RF-D-01}{L'utente autenticato deve poter importare uno o più file di esportazione dei flussi di automazione dello store, associandoli allo store.}{RFD-01; Cap. \S4.1; UC12; VE 02/12}{Escluso}
+    \requisito{RF-D-02}{Il sistema deve riconoscere nei flussi importati gli eventi che li attivano, le condizioni, le azioni e le entità utilizzate, e integrarli nel grafo a partire dalla scansione successiva, marcati come forniti dall'utente.}{RFD-01; UC7.1; VE 02/12}{Escluso}
+    \requisito{RF-D-03}{Il sistema deve scartare indicandone il motivo i file in formato non riconosciuto, sostituire un flusso già importato con lo stesso identificativo e registrare come ipotizzate le dipendenze verso entità non presenti nello store.}{RFD-01; VE 02/12}{Escluso}
     % DA VALIDARE con Halue: quali temi confrontare (pubblicato e non pubblicati dello stesso snapshot, oppure lo stesso tema in snapshot diversi)
-    \requisito{RF-D-10}{La scansione deve acquisire e analizzare, oltre al tema pubblicato, anche i temi non pubblicati dello store.}{RFD-05; UC24}{Escluso}
-    \requisito{RF-D-11}{L'utente deve poter confrontare due temi, visualizzando i file aggiunti, rimossi e modificati e i riferimenti a \textit{metafield}, \textit{metaobject} e \textit{app block} presenti in uno solo dei due, con l'indicazione delle parti non analizzate.}{RFD-05; UC24}{Escluso}
+    \requisito{RF-D-10}{La scansione deve acquisire e analizzare, oltre al tema pubblicato, anche i temi non pubblicati dello store.}{RFD-05; UC24; VE 02/12}{Escluso}
+    \requisito{RF-D-11}{L'utente deve poter confrontare due temi, visualizzando i file aggiunti, rimossi e modificati e i riferimenti a \textit{metafield}, \textit{metaobject} e \textit{app block} presenti in uno solo dei due, con l'indicazione delle parti non analizzate.}{RFD-05; UC24; VE 02/12}{Escluso}
     \requisito{RF-D-12}{L'utente deve poter scegliere di ricevere via e-mail, oltre che nell'interfaccia, le notifiche delle scansioni pianificate, che il sistema invia ai membri dell'organizzazione.}{RFD-06; VE 11/11 \S1.7}{Escluso}
     % DA VALIDARE: UC8 notifica le nuove segnalazioni ma non prevede un invio dedicato a quelle ad alta severita' (RFD-06)
-    \requisito{RF-D-13}{Il sistema deve inviare una notifica via e-mail alla comparsa di nuove segnalazioni ad alta severità.}{RFD-06}{Escluso}
-    \requisito{RF-Op-01}{Il sistema deve poter essere utilizzato come applicazione incorporata nell'amministrazione dello store Shopify.}{RFOp-01}{Escluso}
-    \requisito{RF-Op-02}{Il sistema deve offrire una linea di comando che consenta di avviare una scansione e produrre l'esportazione della documentazione in ambienti di integrazione continua.}{RFOp-02}{Escluso}
-    \requisito{RF-Op-03}{L'utente deve poter consultare l'andamento nel tempo del numero di entità, delle segnalazioni aperte e di un indice sintetico di igiene dello store.}{RFOp-03}{Escluso}
+    \requisito{RF-D-13}{Il sistema deve inviare una notifica via e-mail alla comparsa di nuove segnalazioni ad alta severità.}{RFD-06; VE 11/11}{Escluso}
+    \requisito{RF-Op-01}{Il sistema deve poter essere utilizzato come applicazione incorporata nell'amministrazione dello store Shopify.}{RFOp-01; VE 02/12}{Escluso}
+    \requisito{RF-Op-02}{Il sistema deve offrire una linea di comando che consenta di avviare una scansione e produrre l'esportazione della documentazione in ambienti di integrazione continua.}{RFOp-02; VE 02/12}{Escluso}
+    \requisito{RF-Op-03}{L'utente deve poter consultare l'andamento nel tempo del numero di entità, delle segnalazioni aperte e di un indice sintetico di igiene dello store.}{RFOp-03; VE 02/12}{Escluso}
     \caption{Requisiti funzionali esclusi/non implementati}\\
 \end{tabellarequisiti}
 
