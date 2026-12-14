@@ -19,13 +19,12 @@ rectangle "Sonar" {
 
     UC1_3 ..> UC1 : <<extend>>
     note on link
-      Punti di estensione:
-      - Autenticazione OAuth fallita/annullata
-      - Account non associato ad alcun tenant
+      Autenticazione OAuth fallita/annullata
+      oppure account non associato ad alcun tenant
     end note
 
-    UC1_4 ..> UC1_3 : <<extend>>
-    UC1_5 ..> UC1_3 : <<extend>>
+    UC1_4 --|> UC1_3
+    UC1_5 --|> UC1_3
 }
 
 User -- UC1

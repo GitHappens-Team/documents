@@ -3,26 +3,10 @@ left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC4 - Dashboard per store shopify" as UC4
-
-    usecase "UC3 - Registrazione\nstore Shopify" as UC3
-
-    usecase "UC7 - Avvio scansione manuale" as UC7
-
-    UC3 ..> UC4 : <<extend>>
-    note on link
-      Nessuno store registrato
-    end note
-
-    UC7 ..> UC4 : <<extend>>
-    note on link
-      Store mai scansionato
-      Avvio prima scansione
-    end note
-
+    usecase "UC4 - Visualizzazione store\ndell'organizzazione" as UC4
 }
 
 AuthUser -- UC4

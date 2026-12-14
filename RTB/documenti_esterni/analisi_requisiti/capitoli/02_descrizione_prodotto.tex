@@ -51,15 +51,18 @@ Il prodotto si rivolge a figure professionali con competenze tecniche che operan
 Tali utenti possiedono familiarità con le architetture web e con i concetti base di Shopify, ma necessitano di uno strumento automatizzato che riduca i tempi di ispezione manuale e prevenga errori derivanti da dipendenze nascoste.
 
 \subsection{Tecnologie}
-In conformità con i vincoli architetturali imposti dal capitolato d'appalto e basandoci sulle tecnologie consigliate, l'ecosistema tecnologico del prodotto si fonda sulle seguenti componenti:
+Il capitolato d'appalto distingue tra tecnologie obbligatorie, che costituiscono un vincolo per la soluzione (requisiti di vincolo, sezione 4), e tecnologie consigliate, sostituibili con alternative motivate per iscritto. L'ecosistema tecnologico del prodotto si fonda sulle seguenti componenti:
 \begin{itemize}
-    \item \textbf{Framework applicativo:} \textbf{Next.js} per lo sviluppo dell'interfaccia web e delle API interne;
+    \item \textbf{Framework applicativo (obbligatorio):} \textbf{Next.js} (\textit{App Router}) in \textbf{TypeScript} con controllo dei tipi in modalità \textit{strict}, per lo sviluppo dell'interfaccia web e delle API interne;
     \item \textbf{Infrastruttura di esecuzione e orchestrazione:} ecosistema \textbf{Vercel}, articolato in:
     \begin{itemize}
-        \item \textit{Vercel Workflows} e \textit{Queues} per garantire l'esecuzione durevole delle scansioni e la ripresa automatica in caso di rate limiting o interruzioni;
-        \item \textit{Vercel Sandbox} per l'esecuzione isolata e sicura dell'analisi statica sui file del tema;
-        \item \textit{Vercel Blob} (per l'archiviazione degli snapshot grezzi).
+        \item \textit{Vercel Workflows} (obbligatorio) per l'esecuzione durevole delle scansioni e la ripresa automatica in caso di \textit{rate limiting} o interruzioni;
+        \item \textit{Vercel Cron} (obbligatorio) per l'avvio delle scansioni pianificate;
+        \item \textit{Vercel AI Gateway} per l'accesso al modello linguistico con una chiave API centralizzata, gestita da chi ospita l'istanza (VE 02/12 D06);
+        \item \textit{Vercel Queues}, \textit{Vercel Sandbox} (per l'esecuzione isolata dell'analisi statica sui file del tema) e \textit{Vercel Blob} (per l'archiviazione degli \textit{snapshot} grezzi): tecnologie consigliate dal capitolato, la cui adozione sarà valutata in fase di progettazione.
     \end{itemize}
-    \item \textbf{Persistenza e sicurezza dei dati:} \textbf{Supabase} (PostgreSQL) per la memorizzazione relazionale delle entità, del grafo delle dipendenze e delle metriche di scansione, protetto tramite politiche di \textit{Row Level Security (RLS)} per garantire l'isolamento multi-tenant dei dati;
-    \item \textbf{Autenticazione verso Shopify:} gestione sicura delle credenziali di connessione agli store, inclusa l'archiviazione cifrata e il rinnovo automatico dei token di accesso generati tramite flusso \textit{client credentials}, soggetti a scadenza ogni 24 ore secondo le policy Shopify introdotte dal 2026.
+    \item \textbf{Persistenza e sicurezza dei dati (obbligatorio):} \textbf{Supabase} (PostgreSQL) per la memorizzazione delle entità, del grafo delle dipendenze e delle metriche di scansione, con politiche di \textit{Row Level Security (RLS)} che garantiscono l'isolamento dei dati tra organizzazioni;
+    \item \textbf{Autenticazione degli utenti (obbligatorio):} \textbf{Supabase Auth} con il solo provider Google;
+    % DA VALIDARE con Halue: meccanismo definitivo di accesso allo store (VE 02/12 D03 e VE 11/11 \S1.3)
+    \item \textbf{Accesso agli store Shopify (obbligatorio):} \textit{Admin GraphQL API} tramite le credenziali di una \textit{custom app} con permessi di sola lettura, conservate in forma cifrata. Per la fase attuale la proponente ha indicato l'inserimento manuale del token di accesso, rimandando il flusso OAuth a sviluppi futuri (VE 02/12 D03); poiché dal 2026 Shopify non consente di creare nuove applicazioni di tipo \textit{legacy} e i token delle nuove applicazioni hanno durata giornaliera (VE 11/11 \S1.3), il meccanismo definitivo sarà concordato con la proponente in fase di progettazione.
 \end{itemize}

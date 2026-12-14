@@ -3,23 +3,24 @@ top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
     usecase "UC16 - Stima dell'impatto della rimozione di un'entità" as UC16
 
-    usecase "UC16.1 - Entità foglia" as UC16_1
+    usecase "UC16.1 - Visualizzazione assenza\ndi entità dipendenti" as UC16_1
 
-    usecase "UC16.2 - Stima su snapshot con copertura parziale" as UC16_2
-    
+    usecase "UC16.2 - Visualizzazione avviso\nstima incompleta" as UC16_2
+
     UC16_1 ..> UC16 : <<extend>>
     note on link
-      entità selezionata è una foglia
+      Nessuna entità dipende
+      da quella selezionata
     end note
 
     UC16_2 ..> UC16 : <<extend>>
     note on link
-      snapshot con copertura incompleta
+      Snapshot con copertura parziale
     end note
 }
 

@@ -3,19 +3,18 @@ left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Admin" as Admin
 
 rectangle "Sonar" {
     usecase "UC6 - Rimozione store" as UC6
 
-    usecase "UC6.1 - Negazione rimozione store" as UC6_1
+    usecase "UC6.1 - Negazione rimozione\nstore durante scansione" as UC6_1
 
     UC6_1 ..> UC6 : <<extend>>
     note on link
-      In corso una scansione dello store
+      Scansione dello store in corso
     end note
-
 }
 
-AuthUser -- UC6
+Admin -- UC6
 @enduml

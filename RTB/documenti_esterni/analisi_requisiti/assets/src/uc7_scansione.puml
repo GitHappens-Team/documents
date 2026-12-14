@@ -3,7 +3,7 @@ top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
 actor "Shopify" as Shopify <<sistema esterno>>
 
 rectangle "Sonar" {

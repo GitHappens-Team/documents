@@ -3,7 +3,7 @@ left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Tecnico" as Tecnico
 actor "Shopify" as Shopify <<sistema esterno>>
 
 rectangle "Sonar" {
@@ -12,7 +12,7 @@ rectangle "Sonar" {
     usecase "UC3.1 - Verifica delle\ncredenziali dello store" as UC3_1
     usecase "UC3.2 - Visualizzazione errore\ncredenziali non valide" as UC3_2
     usecase "UC3.3 - Visualizzazione avviso\ncopertura permessi parziale" as UC3_3
-    usecase "UC3.4 - Visualizzazione errore\nstore non registrabile" as UC3_4
+    usecase "UC3.4 - Visualizzazione errore\nstore già registrato" as UC3_4
 
     UC3 ..> UC3_1 : <<include>>
     UC5 ..> UC3_1 : <<include>>
@@ -28,12 +28,12 @@ rectangle "Sonar" {
     end note
     UC3_4 ..> UC3 : <<extend>>
     note on link
-      Store già registrato o limite
-      dell'organizzazione raggiunto
+      Store già registrato
+      dall'organizzazione
     end note
 }
 
-AuthUser -- UC3
-AuthUser -- UC5
+Tecnico -- UC3
+Tecnico -- UC5
 UC3_1 -- Shopify
 @enduml

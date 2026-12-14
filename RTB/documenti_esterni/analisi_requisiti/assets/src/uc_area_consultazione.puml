@@ -3,7 +3,7 @@ left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
 actor "Servizio di generazione\ndel linguaggio" as LLM <<sistema esterno>>
 
 rectangle "Sonar" {
@@ -27,5 +27,5 @@ AuthUser -- UC17
 AuthUser -- UC18
 AuthUser -- UC19
 AuthUser -- UC20
-UC15 -- LLM
+UC14 -- LLM
 @enduml

@@ -3,18 +3,18 @@ top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
     usecase "UC18 - Visualizzazione dettaglio segnalazione" as UC18
 
-    usecase "UC18.1 - Segnalazione su uno snapshot con copertura parziale" as UC18_1
+    usecase "UC18.1 - Visualizzazione avviso\nevidenze incomplete" as UC18_1
 
     UC18_1 ..> UC18 : <<extend>>
     note on link
-      snapshot con copertura incompleta
+      Parti dello store rilevanti per la segnalazione
+      non acquisite o non analizzate
     end note
-
 }
 
 AuthUser -- UC18

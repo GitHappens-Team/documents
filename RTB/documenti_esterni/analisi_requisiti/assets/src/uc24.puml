@@ -3,23 +3,18 @@ top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
-
     usecase "UC24 - Esportazione del grafo" as UC24
 
-    usecase "UC24.1 - Errore di esportazione" as UC24_1
-
-    usecase "UC24.2 - Scelta del formato d'esportazione" as UC24_2
+    usecase "UC24.1 - Visualizzazione errore\ndi esportazione del grafo" as UC24_1
 
     UC24_1 ..> UC24 : <<extend>>
     note on link
-      errore durante l'esportazione
+      Generazione del file
+      non riuscita
     end note
-
-    UC24 ..> UC24_2 : <<include>>
-
 }
 
 AuthUser -- UC24
