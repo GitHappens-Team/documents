@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Tecnico" as Tecnico
+actor "Shopify" as Shopify <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC5 - Aggiornamento credenziali store" as UC5
+
+    usecase "UC3.1 - Verifica delle\ncredenziali dello store" as UC3_1
+
+    UC5 ..> UC3_1 : <<include>>
+}
+
+Tecnico -- UC5
+UC3_1 -- Shopify
+@enduml

@@ -1,9 +1,9 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
 actor "Shopify" as Shopify <<sistema esterno>>
 
 rectangle "Sonar" {
@@ -24,6 +24,6 @@ rectangle "Sonar" {
     end note
 }
 
-AuthUser -- UC7
-UC7_1 -- Shopify
+AuthUser -right- UC7
+UC7_1 -left- Shopify
 @enduml

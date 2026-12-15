@@ -1,0 +1,32 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+actor "Servizio di generazione\ndel linguaggio" as LLM <<sistema esterno>>
+
+rectangle "Sonar" {
+    usecase "UC14 - Generazione descrizione\nin linguaggio naturale" as UC14
+
+    usecase "UC14.1 - Rigenerazione\ndescrizione" as UC14_1
+
+    usecase "UC14.2 - Visualizzazione errore servizio\ndi generazione non disponibile" as UC14_2
+
+    UC14_1 ..> UC14 : <<extend>>
+    note on link
+      L'entità dispone già
+      di una descrizione generata
+    end note
+
+    UC14_2 ..> UC14 : <<extend>>
+    note on link
+      Servizio non disponibile oppure
+      limite di utilizzo raggiunto
+    end note
+}
+
+AuthUser -right- UC14
+UC14 -right- LLM
+UC14_1 -- LLM
+@enduml
