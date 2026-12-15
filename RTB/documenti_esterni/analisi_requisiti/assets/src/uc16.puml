@@ -1,0 +1,28 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC16 - Stima dell'impatto della rimozione di un'entità" as UC16
+
+    usecase "UC16.1 - Visualizzazione assenza\ndi entità dipendenti" as UC16_1
+
+    usecase "UC16.2 - Visualizzazione avviso\nstima incompleta" as UC16_2
+
+    UC16_1 ..> UC16 : <<extend>>
+    note on link
+      Nessuna entità dipende
+      da quella selezionata
+    end note
+
+    UC16_2 ..> UC16 : <<extend>>
+    note on link
+      Snapshot con copertura parziale
+    end note
+}
+
+AuthUser -right- UC16
+@enduml

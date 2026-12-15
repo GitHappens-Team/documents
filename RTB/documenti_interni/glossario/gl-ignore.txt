@@ -9,3 +9,97 @@ DESC
 # table headers
 TOTALE
 ToDo
+# codes defined where they are used: risk categories (PdP), metric codes (PdQ),
+# test outcomes (PdQ), requirement classes (NdP), examples in the 2026-12-07 minutes
+RT
+RO
+RC
+TS
+SC
+BC
+MS
+RD
+FP
+RS
+INT
+CS
+CB
+RSI
+NI
+NS
+RF
+RFO
+RFD
+RFOp
+PAC
+HMS
+# units and generic names
+MB
+ID
+IT
+PNG
+SVG
+YouTube
+UniPD
+WebKit
+# explained inline in the glossary definitions
+WIP
+SSG
+SSR
+BaaS
+# example of the G notation in the glossary introduction
+termine
+# other capitolati and their technologies, only in the candidatura documents
+# and in the minutes about the capitolato choice
+AURA
+AIRA
+RareCare
+NEXUM
+KNX
+MyVimar
+ReSpeaker
+SmartDashboard
+SpecCheck
+OpenCode
+FastMCP
+LangChain4j
+EasyOCR
+MariaDB
+SQLite
+MySQL
+MongoDB
+DuckDB
+NATS
+EventBridge
+SES
+SNS
+AWS
+HuggingFace
+OpenAI
+LiteLLM
+FastAPI
+ChatGPT
+WhatsApp
+PAI
+PEI
+DPIA
+WCAG
+GDPR
+MFA
+AA
+EMEA
+ERP
+CRM
+B2B
+B2C
+IoT
+TUI
+PWA
+RAG
+MCP
+OCR
+FinOps
+ETL
+CSS
+UI
+UX

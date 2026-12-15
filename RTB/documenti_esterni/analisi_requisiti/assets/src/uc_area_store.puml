@@ -3,8 +3,13 @@ left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
+actor "Tecnico" as Tecnico
+actor "Admin" as Admin
 actor "Shopify" as Shopify <<sistema esterno>>
+
+Tecnico -up-|> AuthUser
+Admin -up-|> Tecnico
 
 rectangle "Sonar" {
     usecase "UC3 - Registrazione\nstore Shopify" as UC3
@@ -13,10 +18,10 @@ rectangle "Sonar" {
     usecase "UC6 - Rimozione store" as UC6
 }
 
-AuthUser -- UC3
 AuthUser -- UC4
-AuthUser -- UC5
-AuthUser -- UC6
+Tecnico -- UC3
+Tecnico -- UC5
+Admin -- UC6
 UC3 -- Shopify
 UC5 -- Shopify
 @enduml
