@@ -1,0 +1,21 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC13 - Visualizzazione dettaglio entità" as UC13
+
+    usecase "UC13.1 - Visualizzazione informazioni\nnon acquisite di un'entità" as UC13_1
+
+    UC13_1 ..> UC13 : <<extend>>
+    note on link
+      Informazioni dell'entità
+      non acquisite o non analizzate
+    end note
+}
+
+AuthUser -- UC13
+@enduml
