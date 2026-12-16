@@ -133,10 +133,183 @@ In coerenza con la Sezione~2.1.1, la Tabella~\ref{tab:cruscotto_s1_evm_base} rip
 \label{fig:evm_sprint1}
 \end{figure}
 
+\newpage
+\subsubsection{Rilevazioni Sprint 2 (25/11/2026 -- 08/12/2026)}
+I dati dello Sprint~2 sono ricavati dal consuntivo dello Sprint~2 nel \textit{Piano di Progetto}: 41 ore preventivate, pari a \texteuro{}~975,00, e 39 ore effettivamente rendicontate, pari a \texteuro{}~925,00. Il valore completato (EV) conta solo le attività che rispettano la \textit{Definition of Done} delle \textit{Norme di Progetto}, cioè quelle il cui prodotto è stato approvato e integrato nel ramo principale. Delle 24 attività pianificate ne risultano concluse 20. Restano escluse, per un valore pianificato di \texteuro{}~187,50:
+\begin{itemize}
+    \item le due attività di sviluppo del connettore Shopify (\texttt{C8-14}, 4,5 ore da Progettista): il ramo non è integrato in \texttt{main}, non ha ancora una \textit{Pull Request} e non supera il controllo \texttt{pnpm lint} (Sezione~5.2);
+    \item la stesura e l'aggiornamento della sezione dei requisiti dell'\textit{Analisi dei Requisiti} (\texttt{SWE-116}, 3,5 ore da Analista): la \textit{Pull Request} è stata aperta nel periodo, ma il verificatore ha richiesto modifiche e non è ancora integrata.
+\end{itemize}
+Le ore spese su queste attività restano nel costo effettivo (AC), mentre il loro valore maturerà quando saranno concluse. Nel periodo si ha quindi $\text{EV} = \text{\texteuro{} }787{,}50$.
+
+Come previsto dalla Sezione~2.1.1, le grandezze EVM sono riportate in forma cumulata dall'avvio del progetto, sommando i valori dello Sprint~1 e dello Sprint~2, e gli indici sono calcolati sui valori cumulati. Il collegamento allo store Shopify, rinviato dallo Sprint~1, è stato ripianificato nello Sprint~2 all'interno delle attività di sviluppo del connettore (\texttt{C8-14}), già comprese nel preventivo del periodo. Per non contarlo due volte, il PV cumulato include il suo valore (\texteuro{}~25,00) una sola volta: $\text{PV} = 805{,}00 + 975{,}00 - 25{,}00 = \text{\texteuro{} }1.755{,}00$. Poiché \texttt{C8-14} non è concluso, anche questo valore non è ancora maturato nell'EV.
+
+L'Indice di Gulpease è stato rilevato con lo script di calcolo automatico sull'ultimo commit del ramo \texttt{main} del periodo (07/12/2026, \texttt{9391aef}), che comprende \textit{Analisi dei Requisiti}, \textit{Piano di Progetto} e \textit{Norme di Progetto}. Il \textit{Piano di Qualifica} e la consuntivazione dello Sprint~2 nel \textit{Piano di Progetto} non erano ancora integrati in \texttt{main} alla chiusura del periodo e rientreranno nella rilevazione dello Sprint~3. Restano invece \texttt{N/D} \texttt{MPC-RSI}, poiché la sezione dei requisiti dell'\textit{Analisi dei Requisiti} è redatta ma ancora in revisione, con modifiche richieste dal verificatore, e le metriche di verifica sul codice (\texttt{MPC-TS}, \texttt{MPC-SC}, \texttt{MPC-BC}), poiché il \textit{Proof of Concept} non dispone ancora di test automatizzati.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{|l|X|c|c|}
+    \hline
+    \textbf{Grandezza} & \textbf{Descrizione} & \textbf{Sprint 2} & \textbf{Cumulato} \\
+    \hline
+    \texttt{BAC} & Budget at Completion (preventivo complessivo) & -- & \texteuro{}~12.845,00 \\
+    \hline
+    \texttt{PV} & Planned Value (41 ore nello Sprint~2; nel cumulato il collegamento Shopify rinviato è contato una volta) & \texteuro{}~975,00 & \texteuro{}~1.755,00 \\
+    \hline
+    \texttt{EV} & Earned Value (20/24 attività concluse nello Sprint~2) & \texteuro{}~787,50 & \texteuro{}~1.567,50 \\
+    \hline
+    \texttt{AC} & Actual Cost (39 ore nello Sprint~2, 70 complessive) & \texteuro{}~925,00 & \texteuro{}~1.667,50 \\
+    \hline
+    \texttt{CV} & Cost Variance ($\text{EV} - \text{AC}$) & $-$\texteuro{}~137,50 & $-$\texteuro{}~100,00 \\
+    \hline
+    \texttt{SV} & Schedule Variance ($\text{EV} - \text{PV}$) & $-$\texteuro{}~187,50 & $-$\texteuro{}~187,50 \\
+    \hline
+    \texttt{ETC} & Estimate to Complete ($\text{EAC} - \text{AC}$) & -- & \texteuro{}~11.996,96 \\
+    \hline
+\end{tabularx}
+\caption{Grandezze EVM di base e di supporto rilevate nello Sprint~2 e cumulate dall'avvio del progetto.}
+\label{tab:cruscotto_s2_evm_base}
+\end{table}
+
+\begin{table}[H]
+\centering
+{\small
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|c|c|c|c|}
+    \hline
+    \textbf{Codice} & \textbf{Metrica} & \textbf{Sprint 1} & \textbf{Sprint 2} & \textbf{Soglia acc. / ott.} & \textbf{Esito S2} \\
+    \hline
+    \texttt{MPC-CPI} & Cost Performance Index & 1,05 & 0,94 & $\ge 0{,}95$ / $\ge 1{,}00$ & Non accettabile \\
+    \hline
+    \texttt{MPC-SPI} & Schedule Performance Index & 0,97 & 0,89 & $\ge 0{,}90$ / $\ge 1{,}00$ & Non accettabile \\
+    \hline
+    \texttt{MPC-EAC} & Estimate at Completion & \texteuro{}~12.227,45 & \texteuro{}~13.664,46 & $\le 1{,}05 \cdot \text{BAC}$ / $\le \text{BAC}$ & Non accettabile \\
+    \hline
+    \texttt{MPC-IG} & Indice di Gulpease (aggregato RTB) & 42,8 & 46,5 & $\ge 40$ / $\ge 60$ & Accettabile \\
+    \hline
+    \texttt{MPC-EO} & Errori ortografici & 0 & 0 & $0$ / $0$ & Ottimale \\
+    \hline
+    \texttt{MPC-CI} & Completeness Issue & 95,65\% & 83,33\% & $\ge 80\%$ / $100\%$ & Accettabile \\
+    \hline
+    \texttt{MPC-RI} & Rischi imprevisti & 0 & 0 & $\le 2$ / $0$ & Ottimale \\
+    \hline
+    \texttt{MPC-RSI} & Requirements Stability Index & \texttt{N/D} & \texttt{N/D} & $\ge 75\%$ / $100\%$ & -- \\
+    \hline
+    \texttt{MPC-MS} & Percentuale di metriche soddisfatte & 100\% & 57,14\% & $\ge 80\%$ e bloccanti / $100\%$ & Non accettabile \\
+    \hline
+\end{tabularx}}
+\caption{Rilevazione delle metriche di qualità di processo con soglia -- Sprint~2, a confronto con lo Sprint~1 (indici EVM cumulati, Indice di Gulpease aggregato RTB, errori ortografici sui documenti verificati).}
+\label{tab:cruscotto_s2_processo}
+\end{table}
+
+\subsubsection{Andamento tra gli sprint}
+I grafici seguenti riportano l'andamento delle metriche di processo misurate in entrambi gli sprint. Le grandezze EVM e gli indici sono cumulati dall'avvio del progetto; l'Indice di Gulpease è riportato sia in forma aggregata sia per singolo documento.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[baseline]
+\begin{axis}[
+    width=0.47\textwidth,
+    height=5.6cm,
+    ymin=0, ymax=2000,
+    enlarge x limits=0.2,
+    xtick pos=bottom, ytick pos=left,
+    symbolic x coords={Sprint 1, Sprint 2},
+    xtick=data,
+    ylabel={Valore cumulato (\texteuro{})},
+    title={Valori EVM cumulati},
+    title style={font=\small\bfseries},
+    ylabel style={font=\footnotesize},
+    x tick label style={font=\footnotesize},
+    y tick label style={font=\footnotesize},
+    scaled y ticks=false,
+    ymajorgrids, grid style={gray!25},
+    legend style={font=\scriptsize, at={(0.5,-0.16)}, anchor=north, legend columns=3, draw=none, column sep=6pt},
+    /pgf/number format/use comma,
+    /pgf/number format/1000 sep={.},
+]
+\addplot[primaryDark, thick, mark=*] coordinates {(Sprint 1,805) (Sprint 2,1755)};
+\addplot[primaryDark!60, thick, dashed, mark=square*] coordinates {(Sprint 1,780) (Sprint 2,1567.5)};
+\addplot[orange!85!black, thick, dotted, mark=triangle*] coordinates {(Sprint 1,742.5) (Sprint 2,1667.5)};
+\legend{PV, EV, AC}
+\end{axis}
+\end{tikzpicture}%
+\hfill
+\begin{tikzpicture}[baseline]
+\begin{axis}[
+    width=0.47\textwidth,
+    height=5.6cm,
+    ymin=0.85, ymax=1.10,
+    yticklabel style={/pgf/number format/fixed zerofill, /pgf/number format/precision=2},
+    enlarge x limits=0.2,
+    xtick pos=bottom, ytick pos=left,
+    symbolic x coords={Sprint 1, Sprint 2},
+    xtick=data,
+    ylabel={Indice},
+    title={Andamento di CPI e SPI},
+    title style={font=\small\bfseries},
+    ylabel style={font=\footnotesize},
+    x tick label style={font=\footnotesize},
+    y tick label style={font=\footnotesize},
+    ymajorgrids, grid style={gray!25},
+    legend style={font=\scriptsize, at={(0.5,-0.16)}, anchor=north, legend columns=2, draw=none, column sep=6pt},
+    /pgf/number format/use comma,
+    /pgf/number format/fixed, /pgf/number format/precision=2,
+]
+\addplot[primaryDark, thick, mark=*, nodes near coords, every node near coord/.append style={font=\scriptsize, anchor=south}] coordinates {(Sprint 1,1.0505) (Sprint 2,0.9400)};
+\addplot[primaryDark!60, thick, dashed, mark=square*, nodes near coords, every node near coord/.append style={font=\scriptsize, anchor=north}] coordinates {(Sprint 1,0.9689) (Sprint 2,0.8932)};
+\draw[dashed, green!50!black, thick] ({rel axis cs:0,0}|-{axis cs:Sprint 1,1.00}) -- ({rel axis cs:1,0}|-{axis cs:Sprint 1,1.00});
+\draw[dotted, orange!85!black, thick] ({rel axis cs:0,0}|-{axis cs:Sprint 1,0.95}) -- ({rel axis cs:1,0}|-{axis cs:Sprint 1,0.95});
+\draw[dotted, orange!85!black, thick] ({rel axis cs:0,0}|-{axis cs:Sprint 1,0.90}) -- ({rel axis cs:1,0}|-{axis cs:Sprint 1,0.90});
+\legend{CPI, SPI}
+\end{axis}
+\end{tikzpicture}
+\caption{Andamento cumulato di PV, EV e AC (a sinistra) e degli indici CPI e SPI (a destra, con soglia ottimale $1{,}00$ tratteggiata e soglie accettabili $0{,}95$ per CPI e $0{,}90$ per SPI punteggiate) negli Sprint~1 e~2.}
+\label{fig:evm_andamento}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.75\textwidth,
+    height=6cm,
+    ymin=35, ymax=65,
+    enlarge x limits=0.15,
+    xtick pos=bottom, ytick pos=left,
+    symbolic x coords={Sprint 1, Sprint 2},
+    xtick=data,
+    ylabel={Indice di Gulpease},
+    title={Andamento dell'Indice di Gulpease},
+    title style={font=\small\bfseries},
+    ylabel style={font=\footnotesize},
+    x tick label style={font=\footnotesize},
+    y tick label style={font=\footnotesize},
+    ymajorgrids, grid style={gray!25},
+    legend style={font=\scriptsize, at={(1.03,0.5)}, anchor=west, draw=none},
+    /pgf/number format/use comma,
+]
+\addplot[primaryDark, very thick, mark=*, nodes near coords, every node near coord/.append style={font=\scriptsize, anchor=north west}] coordinates {(Sprint 1,42.8) (Sprint 2,46.5)};
+\addplot[primaryDark!60, thick, dashed, mark=square*] coordinates {(Sprint 1,42.9) (Sprint 2,49.9)};
+\addplot[gray, thick, dashdotted, mark=triangle*] coordinates {(Sprint 1,43.2) (Sprint 2,43.8)};
+\addplot[black!70, thick, dotted, mark=diamond*] coordinates {(Sprint 1,42.5) (Sprint 2,44.3)};
+\draw[dashed, green!50!black, thick] ({rel axis cs:0,0}|-{axis cs:Sprint 1,60}) -- ({rel axis cs:1,0}|-{axis cs:Sprint 1,60});
+\draw[dotted, orange!85!black, thick] ({rel axis cs:0,0}|-{axis cs:Sprint 1,40}) -- ({rel axis cs:1,0}|-{axis cs:Sprint 1,40});
+\legend{Aggregato RTB, \textit{Analisi dei Requisiti}, \textit{Piano di Progetto}, \textit{Norme di Progetto}}
+\end{axis}
+\end{tikzpicture}
+\caption{Andamento dell'Indice di Gulpease aggregato e per documento negli Sprint~1 e~2 (soglia ottimale $60$ tratteggiata, soglia accettabile $40$ punteggiata).}
+\label{fig:gulpease_andamento}
+\end{figure}
+
 \subsection{Andamento delle metriche di prodotto}
 Nel corso dello Sprint~1 le attività tecniche sul repository del \textit{Proof of Concept} hanno riguardato l'impostazione dell'infrastruttura cloud, della pipeline CI e uno \textit{spike} esplorativo sullo stack tecnologico. Di conseguenza, le metriche quantitative di qualità del prodotto (\texttt{MPD-RO}, \texttt{MPD-RD}, \texttt{MPD-FP}, \texttt{MPD-RS}, \texttt{MPD-TR}, \texttt{MPD-CB}, ecc.) non sono ancora applicabili (\texttt{N/D}) e verranno popolate progressivamente a partire dal consolidamento del \textit{Proof of Concept} e dall'avvio della fase PB.
 
-Si registra tuttavia come primo riscontro oggettivo che i controlli statici già attivati nella pipeline \texttt{CI} del \textit{Proof of Concept} (\texttt{pnpm lint}, \texttt{pnpm typecheck} in \textit{strict mode} e \texttt{pnpm build}) si mantengono privi di errori bloccanti (\textbf{0 errori}) su tutte le modifiche integrate nel ramo principale.
+Si registra tuttavia, come primo riscontro oggettivo, che i controlli statici già attivati nella pipeline \texttt{CI} del \textit{Proof of Concept} (\texttt{pnpm lint}, \texttt{pnpm typecheck} in \textit{strict mode} e \texttt{pnpm build}) si mantengono privi di errori bloccanti (\textbf{0 errori}) su tutte le modifiche integrate nel ramo principale.
+
+Nello Sprint~2 lo sviluppo del \textit{Proof of Concept} si è concentrato sul connettore Shopify (client GraphQL per store, gestione del token di accesso e collegamento di un nuovo store), sul ramo \texttt{C8-14-collegamento-shopify}, non ancora integrato in \texttt{main} alla chiusura del periodo. Il ramo principale è quindi rimasto invariato e lo schema del database non contiene ancora tabelle: le metriche di prodotto restano \texttt{N/D}, compresa \texttt{MPD-RLS}, poiché non esistono ancora tabelle multi-tenant. La pipeline \texttt{CI} resta priva di errori sul ramo principale. Sul ramo di sviluppo, invece, gli ultimi commit del periodo (05/12/2026) non superano il controllo \texttt{pnpm lint} a causa di un errore \textit{ESLint} (aggiornamento sincrono dello stato di un componente React all'interno di un \textit{effect}) e riportano 9 avvisi non bloccanti. Il controllo ha svolto la sua funzione, perché il codice non è stato integrato, ma l'errore dovrà essere corretto prima della relativa \textit{Pull Request}. Per lo stesso motivo le attività di \texttt{C8-14} non rispettano la \textit{Definition of Done} e non sono conteggiate nell'EV dello Sprint~2 (Sezione~5.1.2).
 
 \subsection{Valutazione periodica e azioni correttive}
 
@@ -148,6 +321,21 @@ La retrospettiva dello Sprint~1 si è svolta il 24/11/2026, prima della stesura 
     \item \textbf{Andamento economico e temporale}: il costo effettivo (\texteuro{}~742,50) è inferiore sia al pianificato sia al valore completato ($\text{CV}_1 = +\text{\texteuro{} }37{,}50$, $\text{CPI}_1 = 1{,}05$, $\text{EAC}_1 = \text{\texteuro{} }12.227{,}45 < \text{BAC}$), principalmente grazie al minore impiego orario dell'Amministratore ($-2$ ore). Sul fronte temporale si registra un lieve scostamento controllato ($\text{SV}_1 = -\text{\texteuro{} }25{,}00$, $\text{SPI}_1 = 0{,}97$, $\text{CI}_1 = 95{,}65\%$), dovuto al rinvio dell'attività di collegamento allo store Shopify;
     \item \textbf{Gestione dei rischi}: i quattro rischi manifestatisi (\texttt{RT-01}, \texttt{RT-06}, \texttt{RO-02} e \texttt{RC-01}) erano tutti già censiti nel registro del \textit{Piano di Progetto} (\texttt{MPC-RI} $= 0$), confermando la buona copertura dell'analisi preventiva;
     \item \textbf{Leggibilità documentale}: l'Indice di Gulpease aggregato (\texttt{MPC-IG}), rilevato a posteriori sui sorgenti di chiusura dello Sprint~1, vale $42{,}8$: il valore è accettabile ma lontano dalla soglia ottimale ($60$). I tre documenti misurati hanno valori omogenei (\textit{Norme di Progetto} $42{,}5$, \textit{Analisi dei Requisiti} $42{,}9$, \textit{Piano di Progetto} $43{,}2$). Il risultato dipende soprattutto dalla lunghezza delle frasi, in media $22{,}6$ parole, mentre la lunghezza media delle parole ($5{,}95$ lettere) è legata al lessico tecnico e difficilmente riducibile.
+\end{itemize}
+
+\subsubsection{Analisi dello Sprint 2 (25/11/2026 -- 08/12/2026)}
+Lo Sprint~2 si chiude con \texttt{MPC-MS} $= 57{,}14\%$ ($4/7$ metriche entro le soglie di accettabilità; nessuna metrica bloccante applicabile), valore \textbf{non accettabile}. Restano sotto soglia \texttt{MPC-CPI}, \texttt{MPC-SPI} e \texttt{MPC-EAC}, mentre migliora \texttt{MPC-IG} rispetto allo Sprint~1:
+\begin{itemize}
+    \item \textbf{Andamento economico e temporale}: il costo effettivo dello sprint (\texteuro{}~925,00) è inferiore al preventivo di \texteuro{}~50,00, con 2 ore in meno ($-4{,}88\%$) concentrate sugli Analisti ($-1{,}5$ ore) e sui Progettisti ($-0{,}5$ ore). Lo scostamento degli indici non dipende quindi da un eccesso di spesa, ma da 4 attività svolte e non concluse secondo la \textit{Definition of Done} (\texttt{C8-14} e \texttt{SWE-116}, \texteuro{}~187,50 di valore pianificato): le loro ore sono nel costo effettivo, ma il valore non è ancora maturato. Ne risultano $\text{CPI} = 0{,}94$ e $\text{SPI} = 0{,}89$, appena sotto le soglie di accettabilità, e $\text{EAC}_2 = \text{\texteuro{} }13.664{,}46$, oltre il limite di $1{,}05 \cdot \text{BAC}$ (\texteuro{}~13.487,25). Il completamento delle attività rimane accettabile ($\text{CI}_2 = 83{,}33\%$). Il valore delle 4 attività maturerà quando saranno integrate in \texttt{main} nello Sprint~3; per ridurre il lavoro lasciato aperto a fine sprint viene avviata l'iniziativa \texttt{AM-05};
+    \item \textbf{Gestione dei rischi}: i rischi manifestatisi (\texttt{RT-01} e \texttt{RO-01}) erano già censiti nel registro del \textit{Piano di Progetto} (\texttt{MPC-RI} $= 0$);
+    \item \textbf{Leggibilità documentale}: l'Indice di Gulpease aggregato sale da $42{,}8$ a $46{,}5$, restando accettabile ma ancora lontano dalla soglia ottimale. Il miglioramento è dovuto soprattutto all'\textit{Analisi dei Requisiti} ($42{,}9 \rightarrow 49{,}9$), la cui sezione dei casi d'uso è scritta con frasi brevi e strutturate; \textit{Norme di Progetto} ($44{,}3$) e \textit{Piano di Progetto} ($43{,}8$) migliorano di poco e restano vicini alla soglia di accettabilità. La lunghezza media delle frasi scende da $22{,}6$ a $17{,}9$ parole, mentre quella delle parole resta stabile ($5{,}92$ lettere);
+    \item \textbf{Verifica delle iniziative dello Sprint~1}: nessuna delle iniziative \texttt{AM-01}--\texttt{AM-03} ha raggiunto per intero il proprio obiettivo entro la scadenza del 08/12/2026, e tutte sono prorogate alla chiusura dello Sprint~3 (22/12/2026):
+    \begin{itemize}
+        \item \texttt{AM-01}: il \textit{boilerplate} Shopify è stato sviluppato in affiancamento dai due Progettisti (\texttt{C8-14}), ma non è ancora integrato in \texttt{main} e \texttt{MPC-SPI} scende a $0{,}89$; inoltre non risulta svolta una sessione di condivisione dedicata alla configurazione Vercel/GitHub;
+        \item \texttt{AM-02}: le riunioni tra Analisti sono state introdotte e i quesiti sono stati inviati al proponente prima dell'incontro esterno (\texttt{VI\_2026-12-01\_D03}); la sezione dei requisiti dell'\textit{Analisi dei Requisiti} è redatta, ma è ancora in revisione con modifiche richieste dal verificatore, per cui \texttt{MPC-RSI} non è ancora rilevabile;
+        \item \texttt{AM-03}: nello Sprint~2 non sono state create tabelle multi-tenant su Supabase, per cui l'obiettivo non è ancora verificabile;
+    \end{itemize}
+    \item \textbf{Nuove iniziative}: la retrospettiva dello Sprint~2 ha individuato come criticità l'elevato impegno di coordinamento richiesto dalla produzione e dalla revisione dei diagrammi UML, da cui nasce l'iniziativa \texttt{AM-04}. Il mancato raggiungimento delle soglie di \texttt{MPC-CPI}, \texttt{MPC-SPI} e \texttt{MPC-EAC}, rilevato nel cruscotto, dà origine all'iniziativa \texttt{AM-05}.
 \end{itemize}
 
 \newpage
@@ -169,10 +357,14 @@ La retrospettiva dello Sprint~1 si è svolta il 24/11/2026, prima della stesura 
     \caption{Lista delle iniziative di miglioramento avviate dalle retrospettive.}
     \label{tab:todo_miglioramento}
     \endlastfoot
-    \texttt{AM-01} & Retrospettiva Sprint~1 & \texttt{MPC-SPI} $= 0{,}97$ e \texttt{MPC-CI} $= 95{,}65\%$ per rinvio collegamento Shopify; concentrazione competenze tecniche (\texttt{RO-02}) e difficoltà su Vercel (\texttt{RT-01}). & Affiancamento di due Progettisti sul \textit{boilerplate} Shopify e sessione interna di condivisione sulla configurazione Vercel/GitHub. & Progettisti & 08/12/2026 & \textit{Boilerplate} Shopify completato in affiancamento, sessione Vercel/GitHub svolta e \texttt{MPC-SPI} $> 0{,}97$ nello Sprint~2 & Aperta \\
+    \texttt{AM-01} & Retrospettiva Sprint~1 & \texttt{MPC-SPI} $= 0{,}97$ e \texttt{MPC-CI} $= 95{,}65\%$ per rinvio collegamento Shopify; concentrazione competenze tecniche (\texttt{RO-02}) e difficoltà su Vercel (\texttt{RT-01}). & \hspace{0pt}Affiancamento di due Progettisti sul \textit{boilerplate} Shopify e sessione interna di condivisione sulla configurazione Vercel/GitHub. & Progettisti & 22/12/2026 & \textit{Boilerplate} Shopify completato in affiancamento, sessione Vercel/GitHub svolta e \texttt{MPC-SPI} $> 0{,}97$ nello Sprint~2 & Prorogata \\
     \hline
-    \texttt{AM-02} & Retrospettiva Sprint~1 & Dubbi aperti sui requisiti (\texttt{RC-01}) e necessità di sincronizzazione frequente tra gli Analisti. & Introduzione di brevi riunioni settimanali dedicate agli Analisti e invio ordinato dei quesiti al proponente prima dell'incontro esterno. & Analisti & 08/12/2026 & Consolidamento sezione requisiti AdR e abilitazione \texttt{MPC-RSI} & Aperta \\
+    \texttt{AM-02} & Retrospettiva Sprint~1 & Dubbi aperti sui requisiti (\texttt{RC-01}) e necessità di sincronizzazione frequente tra gli Analisti. & Introduzione di brevi riunioni settimanali dedicate agli Analisti e invio ordinato dei quesiti al proponente prima dell'incontro esterno. & Analisti & 22/12/2026 & Consolidamento sezione requisiti AdR e abilitazione \texttt{MPC-RSI} & Prorogata \\
     \hline
-    \texttt{AM-03} & Retrospettiva Sprint~1 & Rischio di omissione delle policy RLS alla creazione delle prime tabelle su Supabase (\texttt{RT-06}). & Definizione contestuale delle policy RLS nello script di creazione di ciascuna tabella e verifica obbligatoria in \textit{Pull Request}. & Progettisti & 08/12/2026 & \texttt{MPD-RLS} $= 100\%$ su tutte le tabelle multi-tenant & Aperta \\
+    \texttt{AM-03} & Retrospettiva Sprint~1 & Rischio di omissione delle policy RLS alla creazione delle prime tabelle su Supabase (\texttt{RT-06}). & Definizione contestuale delle policy RLS nello script di creazione di ciascuna tabella e verifica obbligatoria in \textit{Pull Request}. & Progettisti & 22/12/2026 & \texttt{MPD-RLS} $= 100\%$ su tutte le tabelle multi-tenant & Prorogata \\
+    \hline
+    \texttt{AM-04} & Retrospettiva Sprint~2 & Elevato impegno di coordinamento nella produzione e nella revisione incrociata dei diagrammi UML dei casi d'uso. & Definizione nelle \textit{Norme di Progetto} di linee guida più stringenti per la stesura dei diagrammi UML (struttura, nomenclatura e livello di dettaglio). & Analisti & 22/12/2026 & Linee guida approvate nelle \textit{Norme di Progetto} e applicate a tutti i diagrammi dell'\textit{Analisi dei Requisiti} & Aperta \\
+    \hline
+    \texttt{AM-05} & Cruscotto Sprint~2 & \texttt{MPC-CPI} $= 0{,}94$, \texttt{MPC-SPI} $= 0{,}89$ e \texttt{MPC-EAC} oltre soglia per 4 attività svolte ma non conformi alla \textit{Definition of Done} a fine sprint (\texttt{C8-14}, \texttt{SWE-116}). & Apertura delle \textit{Pull Request} con almeno qualche giorno di anticipo sulla chiusura dello sprint e controllo dello stato rispetto alla \textit{Definition of Done} in retrospettiva, prima di segnare un'attività come completata. & Responsabile & 22/12/2026 & \texttt{MPC-CPI} $\ge 0{,}95$ e \texttt{MPC-SPI} $\ge 0{,}90$ nello Sprint~3 & Aperta \\
     \hline
 \end{xltabular}}
