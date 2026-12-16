@@ -1,0 +1,13 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC4 - Visualizzazione store\ndell'organizzazione" as UC4
+}
+
+AuthUser -- UC4
+@enduml

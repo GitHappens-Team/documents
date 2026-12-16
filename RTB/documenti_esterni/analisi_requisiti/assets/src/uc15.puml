@@ -1,0 +1,29 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC15 - Gestione annotazioni su un'entità" as UC15
+
+    usecase "UC15.1 - Conferma\neliminazione annotazione" as UC15_1
+
+    usecase "UC15.2 - Annotazione su\nentità non più presente" as UC15_2
+
+    UC15_1 ..> UC15 : <<extend>>
+    note on link
+      L'utente sceglie di eliminare
+      un'annotazione esistente
+    end note
+
+    UC15_2 ..> UC15 : <<extend>>
+    note on link
+      Entità annotata non più presente
+      nello snapshot consultato
+    end note
+}
+
+AuthUser -- UC15
+@enduml

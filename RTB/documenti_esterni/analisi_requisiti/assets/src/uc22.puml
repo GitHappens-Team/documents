@@ -1,0 +1,21 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC22 - Confronto tra snapshot" as UC22
+
+    usecase "UC22.1 - Visualizzazione avviso\nconfronto non attendibile" as UC22_1
+
+    UC22_1 ..> UC22 : <<extend>>
+    note on link
+      Almeno uno dei due snapshot
+      con copertura parziale
+    end note
+}
+
+AuthUser -- UC22
+@enduml
