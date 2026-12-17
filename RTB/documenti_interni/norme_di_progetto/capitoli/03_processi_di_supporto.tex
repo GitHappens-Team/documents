@@ -57,19 +57,19 @@ I verbali delle riunioni adottano una struttura mirata a privilegiare la sintesi
         \item \texttt{VI\_AAAA-MM-GG\_Dxx} per i verbali interni;
         \item \texttt{VE\_AAAA-MM-GG\_Dxx} per i verbali esterni;
     \end{itemize}
-    \item \textbf{Tabella delle attività da svolgere (ToDo)}: traduce operativamente le decisioni in compiti assegnati ai singoli membri. La tabella contiene i seguenti campi:
+    \item \textbf{Sezione Attività da svolgere}: traduce operativamente le decisioni in compiti assegnati ai singoli membri. La relativa tabella contiene i seguenti campi:
     \begin{itemize}
         \item \textbf{Codice}: identificativo dell'azione nel formato \texttt{ACT-GG.n} (dove \texttt{GG} è il giorno della riunione e \texttt{n} il progressivo);
         \item \textbf{Riferimento decisione}: codice della decisione correlata (\texttt{Dxx}), garantendo il legame causale tra delibera e azione;
         \item \textbf{Descrizione task}: definizione sintetica e non ambigua dell'attività da compiere;
         \item \textbf{Assegnatario}: nominativo del componente incaricato della presa in carico;
-        \item \textbf{Ticket Jira}: riferimento al relativo ticket di tracciamento sull'Issue Tracker, oppure un trattino (\texttt{-}) per micro-attività organizzative prive di tracciamento;
+        \item \textbf{Ticket Jira}: riferimento al relativo ticket di tracciamento sull'Issue Tracker (o a un intervallo di ticket correlati nel formato \texttt{KEY-N:M}), oppure un trattino (\texttt{-}) per micro-attività organizzative prive di tracciamento;
         \item \textbf{Scadenza}: data limite concordata per il completamento;
         \item \textbf{Stato}: stato iniziale dell'attività (generalmente: \textit{Non iniziato} o \textit{In corso}).
     \end{itemize}
 \end{itemize}
 
-\noindent Tale meccanismo garantisce la \textbf{tracciabilità operativa}: ogni delibera presa durante una riunione trova un corrispettivo operativo nei ticket di Jira, assicurando che gli impegni concordati dal gruppo vengano formalmente presi in carico, monitorati e portati a compimento entro le scadenze stabilite.
+\noindent Tale meccanismo garantisce la \textbf{tracciabilità operativa}: ogni delibera presa durante una riunione trova un corrispettivo operativo nei ticket di Jira, assicurando che gli impegni concordati dal gruppo vengano formalmente presi in carico, monitorati e portati a compimento entro le scadenze stabilite. Per preservare la sintesi e la leggibilità del verbale, per le attività di sviluppo nello spazio Jira \texttt{Sonar} la sezione \textit{Attività da svolgere} riporta esclusivamente le \textbf{task principali}, lasciando su Jira il dettaglio delle eventuali sottotask operative secondo le regole definite nella sezione~\ref{sec:granularita-task}.
 \paragraph{Utilizzo dello strumento Granola}~\\[0.15cm]
 Per la generazione e la strutturazione preliminare dei verbali di riunione (sia interni che esterni con il proponente Halue S.r.l. SB), il team adotta lo strumento di supporto \textbf{Granola}. Tale applicativo consente di trascrivere e sintetizzare i contenuti degli incontri, agevolando la successiva stesura formale e la compilazione dei punti dell'ordine del giorno e delle tabelle delle decisioni, garantendo la totale coerenza con i dati registrati.
 
