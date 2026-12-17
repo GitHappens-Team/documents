@@ -1,0 +1,91 @@
+\newpage
+\vspace{0.8cm}
+
+\section{Ordine del giorno}
+La riunione interna, tenutasi il giorno 15 dicembre 2026, ha avuto come obiettivo principale la discussione delle attività in corso e la pianificazione degli sprint futuri (fino al 2 febbraio) in vista della pausa invernale e della sessione di esami.\\
+\\
+Sono stati discussi i dettagli e i quesiti da porre all'azienda proponente durante l'incontro esterno previsto per il giorno 17 dicembre 2026, con l'obiettivo di chiarire eventuali dubbi e ottenere informazioni aggiuntive per il proseguimento del progetto.\\
+È stato inoltre richiesto un incontro con il professor Cardin per chiarire dei dubbi riguardanti le ultime modifiche all'Analisi dei Requisiti e ai requisiti minimi del PoC, al fine di garantire una comprensione completa delle aspettative e dei requisiti del progetto.\\
+
+\subsection{Stato Avanzamento Lavori (SAL): codifica, architettura PoC e test}
+I programmatori hanno illustrato al team lo stato di avanzamento dei lavori, evidenziando le attività completate e quelle ancora in corso.\\
+Sono stati discussi i dettagli dell'architettura del PoC, con particolare attenzione all'architettura realizzata per il connettore allo store Shopify e l'autenticazione tramite Google OAuth:
+\begin{itemize}
+        \item \textbf{Struttura a package:} la logica applicativa è isolata nei package dedicati, lasciando all'applicazione principale solo gli adattatori e l'interfaccia utente.
+        \item \textbf{Schema Database e sicurezza:} definizione su Supabase delle tabelle \texttt{organizzazione}, \texttt{store}, \texttt{utente} (con \textit{Row-Level Security}) e \texttt{autorizzazioni} (con i tre ruoli di amministratore, tecnico/manager e utente base). Le credenziali degli store (access token, refresh token, scadenze e scopes) sono isolate in uno schema privato.
+        \item \textbf{Flusso OAuth e test:} il flusso di connessione OAuth e la gestione dei refresh token (necessari a causa della deprecazione dei token permanenti Shopify) sono operativi, corredati da uno script per i test.
+\end{itemize}
+A seguito della riunione, è previstauna sessione di test dove vengono coinvolti i programmatori, l'amministratore e il verificatore per testare le funzionalità sviluppate e identificare eventuali problemi da risolvere prima di procedere con le attività successive.\\
+\\
+Per quanto riguarda la scrittura dei test, sono stati predisposti i primi test di unità relativi al login e alle funzionalità iniziali e integrati nella pipeline di \textit{Continuous Integration} i quali verranno integrati in parallelo allo sviluppo di nuove funzionalità.\\
+\\
+Lo studio su GraphQL e Vercel ha fatto emergere una complessità importante, pertanto si è deciso di focalizzare le attività su un'impostazione base della prima scansione dei dati, con l'obiettivo di finalizzare la funzionalità nello sprint successivo.\\
+
+\subsection{Analisi dei Requisiti (AdR) e chiarimenti con il Prof. Cardin}
+La chiusura della precedente Pull Request sull'AdR ha subito un rallentamento a causa dell'elevato numero di sistemazioni emerse, l'attività è stata completata nel corso della settimana precedente.\\
+\\
+Sono stati definiti i nuovi interventi da apportare al documento:
+\begin{itemize}
+    \item \textbf{Nuovo caso d'uso:} a seguito dell'ultima riunione con l'azienda proponente, è emerso un nuovo caso d'uso relativo alla visualizzazione dello storico degli eventi (chi ha avviato una scansione, quando e con quali risultati), il quale andrà aggiunto nella sezione dedicata alla documentazione dello store Shopify.
+    \item \textbf{Gestione degli errori:} nel corso della scorsa settimana, abbiamo ricevuto una comunicazione da parte del Prof. Cardin riguardante la specifica ufficiale di UML 2.5.1 sull'uso degli \textit{<<extends>>};\\
+    questi dovrebbero essere utilizzati per rappresentare scenari alternativi, mentre nel nostro caso erano stati utilizzati per rappresentare scenari di errore. Per questo motivo, è stato deciso di modificare la rappresentazione dei casi d'uso, spostando gli scenari di errore in una sezione dedicata.
+\end{itemize}
+Viste le ingenti modifiche da apportare, si è deciso che il Progettista (G. Gambarro) assumerà temporaneamente il ruolo di Analista per contribuire al completamento dell'AdR.\\
+\\
+In seguito alle ultime modifiche, sono emersi alcuni dubbi. Si è deciso di organizzare un incontro con il professor Cardin per chiarire le nostre perplessità, così da garantire una comprensione completa dei requisiti del progetto.\\
+Durante la riunione è stata redatta la comunicazione e-mail per il Prof. Cardin con i seguenti punti:
+    \begin{itemize}
+        \item Leggibilità dei diagrammi dei casi d'uso nel documento (deroga alla convenzione di posizionamento degli attori esterni a sinistra per migliorare la chiarezza grafica).
+        \item Strutturazione della sezione sulla gestione degli errori nell'AdR (inserimento di una sezione separata con riferimenti puntuali ed eliminazione degli UC dedicati alle estensioni di errore).
+        \item Correttezza della gerarchia di generalizzazione degli attori e dell'uso dell'utente base nei diagrammi (in particolare per gestione e scansione store).
+        \item Obbligatorietà o meno dei test di unità per il PoC e accettazione/collocazione di eventuali diagrammi UML richiesti dall'azienda.
+    \end{itemize}
+
+\subsection{Organizzazione del lavoro e pianificazione sprint futuri}
+\begin{itemize}
+    \item \textbf{Granularità delle task e Pull Request:} è emersa la necessità di suddividere in modo più granulare le attività di programmazione per garantire una migliore qualità del codice sin dalla prima stesura. Nei verbali verranno riportate esclusivamente le task principali, lasciando al Responsabile (insieme a Progettista e Programmatori) la creazione delle sottotask operative. Tale regola verrà formalizzata nelle \textit{Norme di Progetto}.
+    \item \textbf{Diagrammi di Gantt:} Su indicazione relativa alle aspettative del Prof. Vardanega sul monitoraggio dell'avanzamento, verranno inseriti i diagrammi di Gantt nel sito web del progetto. 
+    \item \textbf{Pianificazione Sprint (fino al 02/02/2027):}
+    \begin{itemize}
+        \item \textit{Sprint 3 (fino al 21/12/2026):} prima bozza di scansione delle app, chiusura delle PR aperte e finalizzazione delle modifiche urgenti all'AdR.
+        \item \textit{Sprint 4 (22/12/2026 -- 04/01/2027):} carico ridotto nel periodo festivo; ultimazione dei documenti dell'AdR, completamento della scansione di app, metafield e grafo delle dipendenze.
+        \item \textit{Sprint 5 (05/01/2027 -- 18/01/2027):} sprint antecedente alla sessione d'esami (primi appelli intorno al 20--22 gennaio) con prevalenza di programmazione e verifica: implementazione di due regole di rilevamento e analisi di un tema ridotto con riferimenti a metafield.
+        \item \textit{Sprint 6 (19/01/2027 -- 02/02/2027):} correzione della documentazione e delle attività dello Sprint 5, completamento delle parti residue e preparazione alla consegna. Il rilascio del PoC è previsto nella settimana tra il \textbf{28/01/2027 e il 02/02/2027}.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Preparazione all'incontro esterno con l'azienda proponente}
+In vista dell'incontro esterno fissato per giovedì 17/12/2026 alle ore 18:00 con il referente aziendale (Valentino), il team presenterà l'architettura del connettore Shopify sviluppata e sottoporrà i seguenti quesiti:
+\begin{itemize}
+    \item \textbf{Utilizzo delle API Bulk di Shopify:} possibilità di adottare gli endpoint di esportazione massiva (\textit{Bulk Operations}) previsti dalla documentazione Shopify per aggirare i limiti di frequenza (\textit{rate limit}), semplificando o eliminando la gestione tramite Vercel Workflow prevista dal capitolato.
+    \item \textbf{Diagramma delle classi per il PoC:} chiarimenti su cosa si intenda esattamente per diagramma UML delle classi, proponendo in alternativa la rappresentazione del pattern DTO + funzioni decoratrici adottato in TypeScript.
+    \item \textbf{Conferme tecniche e requisiti:} validazione dell'approccio basato su refresh token per Shopify, necessità dei test di unità nella consegna del PoC e definizione delle soglie numeriche per i requisiti opzionali \texttt{RF-O-49}, \texttt{RQ-O-16} e \texttt{RP-O-02}.
+\end{itemize}
+
+\section{Programmazione prossimo incontro}
+L'incontro esterno con l'azienda proponente Halue è previsto per \textbf{giovedì 17/12/2026 alle ore 18:00}.\\
+\\
+La data per il prossimo incontro interno è fissata per \textbf{martedì 22/12/2026 alle ore 15:00}, mantenendo flessibilità, in base al riscontro del professor Cardin e alle esigenze del team.\\
+
+\section{Tabella decisioni prese}
+\renewcommand{\arraystretch}{1.3}
+\noindent
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Codice} & \textbf{Decisione} \\
+    \hline
+    VI\_2026-12-15\_01 & Riassegnazione temporanea del Progettista (G. Gambarro) al ruolo di Analista per la rimanenza dello sprint corrente. \\
+    \hline
+    VI\_2026-12-15\_02 & Inserimento nell'Analisi dei Requisiti di un nuovo caso d'uso e impostazione della sezione dedicata alla gestione degli errori. \\
+    \hline
+    VI\_2026-12-15\_03 & Invio comunicazione e-mail al Prof. Cardin per chiarimenti su alcuni punti dell'Analisi dei Requisiti. \\
+    \hline
+    VI\_2026-12-15\_04 & Definizione ordine del giorno per l'incontro esterno con l'azienda proponente. \\
+    \hline
+    VI\_2026-12-15\_05 & Adozione di una suddivisione più granulare delle task di programmazione: nei verbali vengono tracciate le task principali. \\
+    \hline
+    VI\_2026-12-15\_06 & Approvazione del piano di lavoro fino a inizio febbraio (Sprint 3--6) e rilascio previsto del PoC nella settimana dal 28/01/2027 al 02/02/2027. \\
+    \hline
+    VI\_2026-12-15\_07 & Inserimento dei diagrammi di Gantt nel sito web del progetto e nel Piano di Progetto per documentare l'avanzamento dei lavori. \\
+    \hline
+\end{tabularx}
