@@ -547,7 +547,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Nessuna notifica presente: il sistema lo indica esplicitamente.
+        \item \textbf{Nessuna notifica presente:} qualora, al momento della consultazione, non siano presenti notifiche né lette né da leggere per l'organizzazione dell'utente, il sistema mostra una vista vuota con un messaggio esplicito che conferma l'assenza di avvisi recenti (es. esiti di scansioni pianificate o segnalazioni relative alle credenziali). L'utente rimane comunque nella sezione notifiche senza che si verifichi alcun errore e può tornare liberamente alla dashboard o alle altre viste del sistema.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio consultare le notifiche delle scansioni pianificate per sapere cosa è cambiato nello store.
 \end{itemize}
@@ -568,9 +568,12 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Un file non è in un formato riconosciuto: il sistema lo scarta indicandone il motivo e prosegue con gli altri;
-        \item Un flusso fa riferimento a entità non presenti nello store: il sistema registra la dipendenza con livello di confidenza ipotizzato e lo segnala all'utente;
-        \item Un flusso con lo stesso identificativo è già stato importato: il sistema sostituisce la versione precedente.
+        \item \textbf{Flusso con identificativo già importato:} qualora uno o più flussi contenuti nei file caricati risultino già presenti tra quelli importati in precedenza per lo store (stesso identificativo), il sistema non interrompe la procedura e sostituisce la versione precedente con quella nuova. L'utente viene informato dell'avvenuto aggiornamento e la nuova definizione del flusso verrà considerata a partire dalla scansione successiva.
+        \item \textbf{Riferimento a entità non presenti nello store:} qualora un flusso riconosciuto contenga riferimenti a entità (ad esempio metafield, eventi o risorse) non rilevate o non presenti nello store, il sistema importa comunque il flusso ma registra la relativa dipendenza con livello di confidenza \emph{ipotizzato}. Al termine, segnala esplicitamente all'utente quali riferimenti non hanno trovato riscontro nello store, affinché possa valutare se si tratti di un refuso, di un'entità non ancora creata o di un effetto di copertura parziale.
+    \end{itemize}
+    \item \textbf{Gestione degli errori:}
+    \begin{itemize}
+        \item \textbf{File in formato non riconosciuto o non valido:} qualora uno o più file caricati non siano in un formato supportato oppure risultino corrotti o non leggibili come esportazione di flussi, il sistema scarta i file non validi e ne indica puntualmente la motivazione all'utente, senza bloccare l'elaborazione degli eventuali altri file validi presenti nel caricamento. Se almeno un file viene riconosciuto, l'importazione prosegue su di esso e l'utente può eventualmente correggere o ricaricare i file scartati; se nessun file è valido, l'importazione non aggiunge alcun flusso e l'utente resta nella schermata di importazione con un messaggio esplicativo per riprovare.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio importare i flussi di automazione dello store per sapere quali eventi e quali campi personalizzati utilizzano.
 \end{itemize}
@@ -602,10 +605,13 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Nessuno \textit{snapshot} disponibile: il sistema indica che è necessaria una scansione e propone di avviarla (\textbf{UC7});
-        \item Nessuna entità soddisfa i criteri di ricerca o di filtro: il sistema lo indica esplicitamente;
-        \item \textit{Snapshot} con copertura parziale: il sistema indica quali famiglie di risorse non sono state acquisite, distinguendo questa situazione dall'assenza di entità;
-        \item L'utente ha selezionato uno \textit{snapshot} precedente (\textbf{UC22}): il sistema mostra le entità di quello \textit{snapshot}, indicandone la data.
+        \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda al catalogo ma per lo store dell'organizzazione non sia stato ancora prodotto alcuno snapshot, il sistema non elenca alcuna entità e informa chiaramente che è necessaria una scansione, proponendo un collegamento diretto per avviarne una (\textbf{UC7}) e lasciando l'utente pronto a generare il primo inventario.
+        \item \textbf{Nessuna entità soddisfa i criteri di ricerca o di filtro:} qualora la combinazione di testo cercato, tipologia, stato o severità selezionata non corrisponda ad alcuna entità nello snapshot consultato, il sistema mostra un elenco vuoto accompagnato da un avviso esplicito che segnala l'assenza di risultati per i filtri impostati. L'utente rimane nel catalogo e può modificare o azzerare facilmente i criteri di ricerca per visualizzare nuovamente le entità disponibili.
+        \item \textbf{Consultazione di uno snapshot precedente:} qualora l'utente abbia selezionato uno snapshot storico tramite la consultazione dello storico (\textbf{UC22}) o un selettore dedicato, il sistema carica e mostra le entità relative a tale snapshot anziché all'ultimo disponibile, evidenziando in modo chiaro la data dello snapshot esaminato affinché l'utente non confonda lo stato storico con quello più recente.
+    \end{itemize}
+    \item \textbf{Gestione degli errori:}
+    \begin{itemize}
+        \item \textbf{Snapshot con copertura parziale:} qualora lo snapshot selezionato presenti una copertura parziale perché una o più famiglie di risorse non sono state acquisite durante la scansione, il sistema espone un avviso dedicato che elenca le parti non acquisite e la relativa motivazione. In questo modo l'utente viene messo in guardia sul fatto che determinate tipologie di entità potrebbero mancare o risultare incomplete per una lacuna di acquisizione, evitando di interpretare tale mancanza come l'effettiva assenza di quelle risorse nello store.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio consultare e filtrare l'elenco di tutto ciò che è presente nello store per trovare rapidamente ciò che mi interessa.
 \end{itemize}
@@ -624,9 +630,9 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
         \item Il sistema mostra le eventuali segnalazioni sull'entità, con la regola che le ha generate e la motivazione, le eventuali annotazioni del gruppo di lavoro (\textbf{UC16}) e l'eventuale descrizione generata, marcata come tale (\textbf{UC15});
         \item L'utente può selezionare un'entità collegata per consultarne il dettaglio, una dipendenza per ispezionarne l'evidenza (\textbf{UC21}), richiedere una descrizione generata (\textbf{UC15}) o stimare l'impatto di una rimozione dell'entità (\textbf{UC17}).
     \end{enumerate}
-    \item \textbf{Estensioni:}
+    \item \textbf{Gestione degli errori:}
     \begin{itemize}
-        \item Alcune informazioni dell'entità non sono state acquisite o analizzate: il sistema lo indica esplicitamente con la relativa motivazione, senza presentarle come assenti.
+        \item \textbf{Informazioni dell'entità non acquisite o non analizzate:} qualora, durante la scansione che ha generato lo snapshot consultato, alcuni attributi, riferimenti o dipendenze relativi all'entità selezionata non siano stati acquisiti o analizzati (ad esempio per permessi mancanti, errori isolati durante l'acquisizione o file del tema non interpretabili), il sistema non interrompe la visualizzazione ma evidenzia puntualmente la lacuna nella scheda di dettaglio. Per ciascuna informazione mancante viene indicata la relativa motivazione, evitando di presentarla come assente nello store. L'utente rimane sulla pagina di dettaglio con una chiara distinzione tra i dati effettivamente rilevati e le parti rimaste non osservabili, così da poter valutare con cognizione di causa eventuali azioni o dipendenze.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere da cosa dipende un'entità e chi la utilizza, distinguendo ciò che è stato letto da ciò che è stato dedotto, per decidere se posso modificarla o rimuoverla.
 \end{itemize}
@@ -648,8 +654,11 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item L'entità dispone già di una descrizione generata: il sistema la mostra e consente all'utente di richiederne una nuova, che sostituisce la precedente;
-        \item Il servizio non è disponibile oppure è stato raggiunto il limite di utilizzo previsto: il sistema informa l'utente e non genera alcuna descrizione, senza effetti sulle altre informazioni dell'entità.
+        \item \textbf{Descrizione generata già presente:} qualora per l'entità selezionata sia già stata generata e salvata in precedenza una descrizione in linguaggio naturale, il sistema la espone comunque nella scheda di dettaglio con l'apposita marcatura e la data di generazione, offrendo all'utente la possibilità di richiederne una nuova. Se l'utente conferma la rigenerazione, il nuovo testo prodotto sostituisce quello precedente senza alterare i dati acquisiti dallo store né le annotazioni manuali.
+    \end{itemize}
+    \item \textbf{Gestione degli errori:}
+    \begin{itemize}
+        \item \textbf{Servizio di generazione non disponibile o limite di utilizzo raggiunto:} qualora il servizio esterno di generazione del linguaggio non sia raggiungibile, restituisca un errore tecnico oppure risulti esaurita la quota o il limite di utilizzo previsto, il sistema interrompe la richiesta e non genera alcuna descrizione. L'utente viene informato tramite un messaggio chiaro e leggibile sulla causa dell'impossibilità di completare la generazione, mentre tutte le altre informazioni dell'entità (attributi, dipendenze, segnalazioni e annotazioni) restano invariate e l'utente può riprovare in un momento successivo.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio leggere una descrizione comprensibile di un'entità per capire rapidamente a cosa serve, sapendo che si tratta di un testo generato.
 \end{itemize}
@@ -670,8 +679,8 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item L'utente sceglie di rimuovere un'annotazione esistente: il sistema chiede conferma e, se confermata, la elimina;
-        \item L'entità annotata non è più presente in uno \textit{snapshot} successivo: il sistema conserva l'annotazione e la mostra come riferita a un'entità non più rilevata.
+        \item \textbf{Rimozione di un'annotazione esistente:} qualora l'utente decida di eliminare una nota già salvata sull'entità, il sistema richiede una conferma esplicita dell'operazione per evitare cancellazioni accidentali. Se l'utente conferma, l'annotazione viene rimossa in modo definitivo e non compare più nella scheda di dettaglio (né negli snapshot futuri), lasciando invariati tutti gli altri dati e le eventuali ulteriori annotazioni; se l'utente annulla, la nota rimane salvata senza modifiche.
+        \item \textbf{Entità annotata assente in uno snapshot successivo:} qualora l'utente consulti uno snapshot in cui l'entità su cui era stata inserita un'annotazione non risulta più presente o rilevata, il sistema conserva comunque l'annotazione nel database e la mostra indicando esplicitamente che fa riferimento a un'entità non più presente in quello snapshot. In questo modo il team non perde le informazioni contestuali annotate in precedenza e può verificare se l'entità sia stata rimossa dallo store o esclusa da una copertura parziale.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio annotare un'entità con informazioni note al gruppo di lavoro per conservarle insieme alla documentazione.
 \end{itemize}
@@ -691,8 +700,11 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Nessuna entità dipende da quella selezionata: il sistema lo indica, precisando che la stima vale solo per le parti dello store acquisite e analizzate;
-        \item Alcune parti dello store non sono state acquisite o analizzate: il sistema indica che la stima è incompleta e quali parti non ha potuto considerare.
+        \item \textbf{Nessuna entità dipende da quella selezionata:} qualora dall'analisi del grafo non emergano entità che dipendono, direttamente o indirettamente, dall'entità selezionata, il sistema lo indica esplicitamente all'utente. Precisa inoltre che l'assenza di dipendenze rilevate è valida limitatamente alle porzioni dello store acquisite e analizzate nello snapshot, così che l'utente possa valutare l'eventuale rimozione manuale sapendo se la verifica è completa o parziale.
+    \end{itemize}
+    \item \textbf{Gestione degli errori:}
+    \begin{itemize}
+        \item \textbf{Alcune parti dello store non sono state acquisite o analizzate:} qualora lo snapshot esaminato presenti una copertura parziale o file/risorse non analizzate (ad esempio per permessi mancanti o errori durante la scansione), il sistema calcola comunque la stima sulle informazioni disponibili ma segnala in modo evidente che la valutazione è incompleta. Specifica quali parti o famiglie di risorse non hanno potuto essere considerate lungo i percorsi di dipendenza, lasciando l'utente consapevole del rischio residuo prima di intervenire manualmente sullo store.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere cosa smetterebbe di funzionare se rimuovessi un'entità, per pianificare la pulizia dello store senza rischi.
 \end{itemize}
@@ -712,7 +724,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Nessuna segnalazione rilevata: il sistema lo indica esplicitamente, precisando la copertura dello \textit{snapshot} su cui sono state applicate le regole.
+        \item \textbf{Nessuna segnalazione rilevata:} qualora, nello snapshot selezionato (o in corrispondenza dei filtri applicati), non risulti alcuna segnalazione di entità orfane, codice morto o dipendenze fragili, il sistema lo indica esplicitamente all'utente. Specifica inoltre la copertura dello snapshot su cui sono state valutate le regole (ad esempio completa o parziale), così che l'utente sappia se l'assenza di segnalazioni riguarda l'intero store oppure solo le porzioni effettivamente acquisite e analizzate, rimanendo libero di modificare i filtri o consultare altre sezioni.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere quali elementi dello store risultano orfani o inutilizzati per poterli ripulire in sicurezza.
 \end{itemize}
@@ -732,10 +744,11 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
         \item Il sistema mostra le indicazioni operative per un eventuale intervento manuale sullo store, che \textbf{Sonar} non esegue;
         \item L'utente può accedere al dettaglio dell'entità coinvolta (\textbf{UC14}).
     \end{enumerate}
-    \item \textbf{Estensioni:}
-    \begin{itemize}
-        \item Le evidenze sono incomplete perché alcune parti dello store non sono state acquisite o analizzate: il sistema lo indica, insieme all'effetto sull'affidabilità della segnalazione.
-    \end{itemize}
+\item \textbf{Gestione degli errori:}
+\begin{itemize}
+    \item \textbf{Evidenze o riferimenti parziali della segnalazione:} qualora lo snapshot su cui è stata rilevata la segnalazione presenti una copertura parziale (ad esempio file del tema non analizzabili o famiglie di risorse non acquisite), il sistema mostra comunque il dettaglio disponibile ma evidenzia chiaramente quali parti non hanno potuto essere verificate. L'utente viene informato dell'incompletezza delle prove a supporto della segnalazione, evitando di trarre conclusioni definitive su elementi non osservabili.
+    \item \textbf{Entità o risorsa collegata non più disponibile:} qualora uno degli elementi richiamati dal dettaglio della segnalazione (ad esempio un'entità correlata o il file di origine) non risulti più accessibile o presente nel contesto dello snapshot consultato, il sistema segnala esplicitamente la mancata disponibilità del collegamento senza interrompere la visualizzazione del resto della scheda, lasciando l'utente in grado di consultare la descrizione e le restanti evidenze.
+\end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere le evidenze di una segnalazione per verificare che sia corretta prima di intervenire sullo store.
 \end{itemize}
 
@@ -755,8 +768,12 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item Nessuno \textit{snapshot} disponibile: il sistema indica che occorre prima eseguire una scansione (\textbf{UC7});
-        \item L'entità selezionata non ha dipendenze: il sistema lo indica esplicitamente.
+        \item \textbf{L'entità selezionata non ha dipendenze:} qualora per l'entità di partenza (o per i filtri e la profondità impostati) non risultino relazioni di dipendenza rilevabili, il sistema lo indica esplicitamente nella vista del grafo, precisando se lo \textit{snapshot} ha copertura completa o parziale. L'utente rimane nella vista del grafo e può selezionare un'altra entità, modificare i filtri o tornare al dettaglio dell'entità (\textbf{UC14}).
+    \end{itemize}
+    \item \textbf{Gestione degli errori:}
+    \begin{itemize}
+        \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda alla vista del grafo ma per lo store dell'organizzazione non sia ancora stato generato alcuno \textit{snapshot}, il sistema non può costruire il grafo e segnala l'assenza di dati analizzati. L'utente viene lasciato in una schermata informativa con un invito esplicito ad avviare una scansione (\textbf{UC7}) per produrre il primo \textit{snapshot}.
+        \item \textbf{Grafo potenzialmente incompleto per copertura parziale:} qualora lo \textit{snapshot} selezionato presenti una copertura parziale (ad esempio una o più famiglie di risorse non acquisite o file del tema non analizzati), il sistema mostra comunque il grafo ricavabile dai dati disponibili ma evidenzia chiaramente le lacune di acquisizione. L'utente rimane nella vista del grafo sapendo che alcuni nodi o archi potrebbero mancare a causa della copertura parziale.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere le dipendenze tra le entità in forma di grafo per capire come sono collegate le parti dello store.
 \end{itemize}
@@ -773,6 +790,10 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
         \item Il sistema mostra l'origine dell'evidenza, ad esempio il riferimento nel codice del tema (file e riga) oppure il dato letto dallo store;
         \item Il sistema mostra il livello di confidenza (accertato, probabile o ipotizzato) e la motivazione che lo giustifica.
     \end{enumerate}
+    \item \textbf{Gestione degli errori:}
+    \begin{itemize}
+        \item \textbf{Origine dell'evidenza non disponibile o non accessibile:} qualora il riferimento associato alla dipendenza selezionata (ad esempio il file del tema, la porzione di codice o il dato letto dallo store) non sia più disponibile o non possa essere mostrato nella vista di dettaglio dello \textit{snapshot} consultato, il sistema segnala esplicitamente la mancata disponibilità dell'evidenza senza interrompere la visualizzazione della dipendenza. L'utente rimane sulla scheda potendo comunque consultare le due entità collegate, il livello di confidenza attribuito e la relativa motivazione.
+    \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere da dove deriva una dipendenza e quanto è affidabile, per non basare le mie decisioni su relazioni solo ipotizzate.
 \end{itemize}
 
