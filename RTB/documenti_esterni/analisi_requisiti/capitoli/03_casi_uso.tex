@@ -820,9 +820,9 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
         \item Il sistema mostra gli \textit{snapshot} in ordine cronologico, con data, modalità di avvio (manuale o pianificata), copertura, numero di entità e numero di segnalazioni;
         \item L'utente seleziona uno \textit{snapshot} per consultarne il catalogo (\textbf{UC13}), le segnalazioni (\textbf{UC18}) o il grafo (\textbf{UC20}).
     \end{enumerate}
-    \item \textbf{Estensioni:}
+    \item \textbf{Gestione degli errori:}
     \begin{itemize}
-        \item Nessuno \textit{snapshot} disponibile: il sistema indica che occorre prima eseguire una scansione (\textbf{UC7}).
+        \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda allo storico degli \textit{snapshot} ma per lo store dell'organizzazione non sia stato ancora prodotto alcuno \textit{snapshot}, il sistema non mostra alcun elenco di esecuzioni passate e segnala esplicitamente l'assenza di \textit{snapshot}. L'utente viene lasciato in una schermata informativa con un invito diretto ad avviare una scansione (\textbf{UC7}) per generare il primo \textit{snapshot}.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio consultare gli \textit{snapshot} passati per conoscere lo stato dello store in un determinato momento.
 \end{itemize}
