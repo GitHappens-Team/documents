@@ -435,7 +435,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \end{enumerate}
     \item \textbf{Gestione degli errori:}
     \begin{itemize}
-        \item \textbf{Scansione dello store già in corso:} qualora l'utente richieda l'avvio di una scansione manuale per uno store su cui risulta già attiva un'altra scansione (avviata manualmente o tramite temporizzatore), il flusso viene esteso tramite \textbf{UC7.2 -- Visualizzazione errore scansione già in corso}. Il sistema impedisce l'avvio di una seconda scansione duplicata per evitare sovraccarichi e inconsistenze sui dati. Nessuna nuova esecuzione viene registrata: l'utente viene informato della scansione già attiva e può accedere direttamente alla vista di monitoraggio (\textbf{UC10}) per seguirne l'avanzamento.
+        \item \textbf{Scansione dello store già in corso:} qualora l'utente richieda l'avvio di una scansione manuale per uno store su cui risulta già attiva un'altra scansione (avviata manualmente o tramite temporizzatore), il flusso viene esteso tramite \textbf{UC7.2 -- Visualizzazione errore scansione già in corso}. Il sistema impedisce l'avvio di una seconda scansione duplicata per evitare sovraccarichi e inconsistenze sui dati. Nessuna nuova esecuzione viene eseguita: l'utente viene informato della scansione già attiva e può accedere direttamente alla vista di monitoraggio (\textbf{UC10}) per seguirne l'avanzamento.
         \item \textbf{Credenziali dello store scadute o revocate:} qualora, al momento della richiesta di avvio, il sistema rilevi che le credenziali registrate per lo store non sono più valide o vengono rifiutate da Shopify, il flusso viene esteso tramite \textbf{UC7.3 -- Visualizzazione errore credenziali scadute o revocate}. La scansione non viene avviata e lo stato delle credenziali dello store viene aggiornato a non valido. L'utente riceve un messaggio esplicativo che indica l'impossibilità di accedere allo store e lo invita ad aggiornare le chiavi API tramite la procedura dedicata (\textbf{UC5}) prima di riprovare.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio avviare una scansione dello store per ottenerne una documentazione aggiornata.
@@ -654,8 +654,8 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \begin{itemize}
         \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda al catalogo ma per lo store dell'organizzazione non sia stato ancora prodotto alcuno \textit{snapshot}, il sistema non elenca alcuna entità e informa chiaramente che è necessaria una scansione, proponendo un collegamento diretto per avviarne una (\textbf{UC7}) e lasciando l'utente pronto a generare il primo inventario.
         \item \textbf{Nessuna entità soddisfa i criteri di ricerca o di filtro:} qualora la combinazione di testo cercato, tipologia, stato o severità selezionata non corrisponda ad alcuna entità nello \textit{snapshot} consultato, il sistema mostra un elenco vuoto accompagnato da un avviso esplicito che segnala l'assenza di risultati per i filtri impostati. L'utente rimane nel catalogo e può modificare o azzerare facilmente i criteri di ricerca per visualizzare nuovamente le entità disponibili.
-        \item \textbf{Snapshot con copertura parziale:} qualora lo \textit{snapshot} selezionato presenti una copertura parziale perché una o più famiglie di risorse non sono state acquisite durante la scansione, il flusso viene esteso tramite \textbf{UC12.1 -- Visualizzazione famiglie di risorse non acquisite}. Il sistema mostra comunque le entità disponibili ma segnala puntualmente le famiglie non acquisite e la relativa motivazione, distinguendole da quelle acquisite ma prive di entità affinché l'utente non scambi una lacuna per l'assenza effettiva di risorse sullo store.
-        \item \textbf{Consultazione di uno snapshot precedente:} qualora l'utente abbia selezionato uno \textit{snapshot} storico tramite la consultazione dello storico (\textbf{UC21}) o un selettore dedicato, il sistema carica e mostra le entità relative a tale \textit{snapshot} anziché all'ultimo disponibile, evidenziando in modo chiaro la data dello \textit{snapshot} esaminato affinché l'utente non confonda lo stato storico con quello più recente.
+        \item \textbf{Snapshot con copertura parziale:} qualora lo \textit{snapshot} selezionato presenti una copertura parziale perché una o più famiglie di risorse non sono state acquisite durante la scansione, il flusso viene esteso tramite \textbf{UC12.1 -- Visualizzazione famiglie di risorse non acquisite}. Il sistema mostra comunque le entità disponibili ma segnala puntualmente le famiglie non acquisite e la relativa motivazione, distinguendole da quelle acquisite ma prive di entità.
+        \item \textbf{Consultazione di uno snapshot precedente:} qualora l'utente abbia selezionato uno \textit{snapshot} storico tramite la consultazione dello storico (\textbf{UC21}) o un selettore dedicato, il sistema carica e mostra le entità relative a tale \textit{snapshot} anziché all'ultimo disponibile, evidenziando in modo chiaro la data dello \textit{snapshot} esaminato.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio consultare e filtrare l'elenco di tutto ciò che è presente nello store per trovare rapidamente ciò che mi interessa.
 \end{itemize}
@@ -944,7 +944,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item \textbf{Evidenze incomplete per copertura parziale:} qualora lo \textit{snapshot} su cui è stata rilevata la segnalazione presenti una copertura parziale (ad esempio file del tema non analizzabili o famiglie di risorse non acquisite), il flusso viene esteso tramite \textbf{UC18.1 -- Visualizzazione avviso evidenze incomplete}. Il sistema mostra comunque i dettagli disponibili ma evidenzia chiaramente quali parti rilevanti non hanno potuto essere verificate e in che modo l'incompletezza incide sull'affidabilità della segnalazione, evitando di trarre conclusioni definitive su elementi non osservabili.
+        \item \textbf{Evidenze incomplete a causa di una copertura parziale:} qualora lo \textit{snapshot} su cui è stata rilevata la segnalazione presenti una copertura parziale (ad esempio file del tema non analizzabili o famiglie di risorse non acquisite), il flusso viene esteso tramite \textbf{UC18.1 -- Visualizzazione avviso evidenze incomplete}. Il sistema mostra comunque i dettagli disponibili ma evidenzia chiaramente quali parti rilevanti non hanno potuto essere verificate e in che modo l'incompletezza incide sull'affidabilità della segnalazione, evitando di trarre conclusioni definitive su elementi non osservabili.
     \end{itemize}
     \item \textbf{Gestione degli errori:}
     \begin{itemize}
@@ -991,7 +991,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Estensioni:}
     \begin{itemize}
         \item \textbf{L'entità selezionata non ha dipendenze:} qualora per l'entità di partenza (oppure in base ai filtri o alla profondità impostati) non risultino relazioni di dipendenza rilevabili, il sistema lo indica esplicitamente nella vista del grafo, precisando se lo \textit{snapshot} ha copertura completa o parziale. L'utente rimane nella vista del grafo e può selezionare un'altra entità, modificare i filtri o tornare al dettaglio dell'entità (\textbf{UC13}).
-        \item \textbf{Grafo potenzialmente incompleto per copertura parziale:} qualora lo \textit{snapshot} selezionato presenti una copertura parziale (ad esempio una o più famiglie di risorse non acquisite o file del tema non analizzati), il sistema mostra comunque il grafo ricavabile dai dati disponibili ma evidenzia chiaramente le lacune di acquisizione. L'utente rimane nella vista del grafo sapendo che alcuni nodi o archi potrebbero mancare a causa della copertura parziale.
+        \item \textbf{Grafo potenzialmente incompleto a causa di una copertura parziale:} qualora lo \textit{snapshot} selezionato presenti una copertura parziale (ad esempio una o più famiglie di risorse non acquisite o file del tema non analizzati), il sistema mostra comunque il grafo ricavabile dai dati disponibili ma evidenzia chiaramente le lacune di acquisizione. L'utente rimane nella vista del grafo sapendo che alcuni nodi o archi potrebbero mancare a causa della copertura parziale.
     \end{itemize}
     \item \textbf{Gestione degli errori:}
     \begin{itemize}
@@ -1055,7 +1055,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
         \item Il sistema mostra gli \textit{snapshot} in ordine cronologico, con data, modalità di avvio (manuale o pianificata), copertura, numero di entità e numero di segnalazioni;
         \item L'utente seleziona uno \textit{snapshot} per consultarne il catalogo (\textbf{UC12}), le segnalazioni (\textbf{UC17}) o il grafo (\textbf{UC19}).
     \end{enumerate}
-    \item \textbf{Estensioni:}
+    \item \textbf{Gestione degli errori:}
     \begin{itemize}
         \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda allo storico degli \textit{snapshot} ma per lo store dell'organizzazione non sia stato ancora prodotto alcuno \textit{snapshot}, il sistema non mostra alcun elenco di esecuzioni passate e segnala esplicitamente l'assenza di \textit{snapshot}. L'utente viene lasciato in una schermata informativa con un invito diretto ad avviare una scansione (\textbf{UC7}) per generare il primo \textit{snapshot}.
     \end{itemize}
@@ -1085,7 +1085,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item \textbf{Uno dei due snapshot ha copertura parziale:} qualora almeno uno dei due \textit{snapshot} selezionati per il confronto presenti una copertura parziale, il flusso viene esteso tramite \textbf{UC22.1 -- Visualizzazione avviso confronto non attendibile}. Il sistema mostra comunque le differenze rilevabili ma indica esplicitamente per quali famiglie di risorse il confronto non è attendibile, senza presentare come rimosse le entità non acquisite affinché l'utente non scambi una lacuna per una rimozione.
+        \item \textbf{Uno dei due snapshot ha copertura parziale:} qualora almeno uno dei due \textit{snapshot} selezionati per il confronto presenti una copertura parziale, il flusso viene esteso tramite \textbf{UC22.1 -- Visualizzazione avviso confronto non attendibile}. Il sistema mostra comunque le differenze rilevabili ma indica esplicitamente per quali famiglie di risorse il confronto non è attendibile, senza presentare come rimosse le entità non acquisite.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio confrontare due \textit{snapshot} per sapere cosa è stato aggiunto, rimosso o modificato nello store.
 \end{itemize}
