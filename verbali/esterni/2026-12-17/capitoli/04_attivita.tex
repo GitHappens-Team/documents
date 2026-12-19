@@ -1,0 +1,74 @@
+\newpage
+\vspace{0.8cm}
+
+\section{Ordine del giorno}
+
+\subsection{Shopify Bulk Operations API e Vercel Workflow}
+Il gruppo ha chiesto se sia possibile adottare le \textbf{Bulk Operations} della Admin GraphQL API di Shopify per l'acquisizione dei dati, riducendo o eliminando l'uso dei \emph{Vercel Workflow}.
+
+Il referente aziendale ha confermato che le Bulk Operations sono uno strumento valido e consigliato: le esportazioni e le operazioni di dimensione maggiore su Shopify vengono effettuate proprio in questo modo. Ha inoltre chiarito che i Vercel Workflow \textbf{non sono prescrittivi}: se il gruppo riesce a garantire le stesse proprietà richieste per la scansione (durabilità, ripresa e rispetto dei limiti di frequenza) senza utilizzarli, la scelta è accettabile.
+
+Il referente ha espresso tuttavia un dubbio: le Bulk Operations potrebbero non consentire di estrarre tutte le entità in un'unica operazione, rendendo comunque necessario un meccanismo che orchestri più operazioni in sequenza. Forme semplici di orchestrazione possono essere realizzate anche direttamente via codice. La valutazione resta a carico del gruppo, che dovrà \textbf{motivare per iscritto} la scelta adottata nella documentazione di progetto.
+
+\subsection{Storage e cifratura delle credenziali Shopify}
+Il gruppo ha illustrato l'impostazione adottata per il salvataggio dei token Shopify: uno schema dedicato nel database, la cifratura gestita in un package isolato e il supporto alla rotazione delle chiavi. L'algoritmo scelto è \textbf{XChaCha20-Poly1305}, preferito ad AES-GCM per la lunghezza maggiore del nonce (192 bit contro 96), che rende sicuro l'uso di nonce generati casualmente. Poiché tutto il codice crittografico è confinato in un unico package, l'algoritmo può essere sostituito con un intervento circoscritto; il gruppo si riserva comunque di approfondire ulteriormente la scelta.
+
+Il referente ha ritenuto l'impostazione adeguata, raccomandando di adottare algoritmi che rappresentino lo standard di settore. Ha inoltre osservato che, alla luce di recenti notizie su possibili debolezze di algoritmi come RSA individuate con l'ausilio di strumenti di intelligenza artificiale, motivare nella documentazione la scelta di un algoritmo robusto costituisce un valore aggiunto, anche nei confronti dei docenti.
+
+\subsection{Diagramma delle classi UML e scrittura in TypeScript}
+Il gruppo ha chiesto se sia necessario produrre un diagramma delle classi UML, considerato che il codice TypeScript del progetto è scritto prevalentemente in stile funzionale, senza classi.
+
+Il referente ha chiarito che la sua richiesta riguarda la documentazione dell'architettura dell'applicativo: se il diagramma delle classi non ha senso nel contesto, non va forzato. L'importante è descrivere in modo efficace l'architettura, seguendo in ogni caso quanto richiesto dai docenti.
+
+Il gruppo ha riferito l'esito del confronto avuto in mattinata con il Prof. R. Cardin: per il POC il diagramma delle classi non è richiesto, mentre per l'MVP sarà obbligatorio. Resta da valutare se introdurre classi nel codice oppure adottare una rappresentazione UML adatta alla struttura attuale.
+
+\subsection{Test di unità nel POC}
+Il referente ha indicato che, dal punto di vista del proponente, i test di unità non sono richiesti per il POC. Il gruppo ha riferito che il Prof. R. Cardin aveva chiesto soltanto lo stretto necessario per dimostrare l'utilizzo della libreria di test scelta.
+
+\subsection{Soglie numeriche per la verificabilità dei requisiti}
+Il gruppo ha chiesto di concordare valori numerici di riferimento per rendere verificabili alcuni requisiti dell'Analisi dei Requisiti. Il referente ha lasciato al gruppo la scelta dei valori esatti, fornendo le seguenti indicazioni:
+\begin{itemize}
+    \item \textbf{RF-O-49} (avanzamento della scansione in tempo reale): l'intervallo di aggiornamento dipende dalla durata dell'operazione e va scelto tra \textbf{1 e 5 secondi}. Per operazioni brevi è opportuno un aggiornamento ogni secondo, mentre per operazioni lunghe (ad esempio di 20 minuti) è sufficiente un aggiornamento ogni 5 secondi;
+    \item \textbf{RP-O-02} (dimensione dello store): la soglia di ``decine di migliaia di prodotti'' può essere ridotta a \textbf{5.000 prodotti};
+    \item \textbf{RP-O-03} (dimensione del tema): la soglia si ottiene contando i file del tema \textbf{Horizon}, il tema di base di Shopify, e moltiplicando il risultato per 2 come margine di sicurezza.
+\end{itemize}
+Il referente ha confermato che controfirmerà il presente verbale, così da formalizzare le soglie concordate.
+
+\subsection{Stato di avanzamento e demo del POC}
+Il gruppo ha presentato una demo del POC, mostrando:
+\begin{itemize}
+    \item il collegamento di uno store tramite il flusso OAuth di Shopify con token offline, richiedendo esclusivamente gli scope di sola lettura concordati (ad esempio \texttt{read\_products} e \texttt{read\_inventory});
+    \item il recupero del nome e del piano dello store tramite la Admin GraphQL API;
+    \item uno script di inizializzazione del database che associa gli utenti presenti a un'organizzazione di test con il ruolo di amministratori, per velocizzare i test;
+    \item la rotazione delle chiavi di cifratura, con nuova cifratura dei dati salvati tramite l'ultima chiave inserita.
+\end{itemize}
+Restano da realizzare il form di creazione delle organizzazioni, la gestione dei permessi e la prima scansione dello store con la visualizzazione delle relative informazioni, attività già in corso.
+
+Il referente ha espresso un riscontro positivo sullo stato di avanzamento.
+
+\section{Programmazione prossimi incontri}
+Sono stati concordati i seguenti incontri:
+\begin{itemize}
+    \item \textbf{giovedì 07/01/2027}, dalle 14:00 alle 15:00. Il referente ha indicato una preferenza generale per le 16:00: il gruppo valuterà lo spostamento dopo aver sentito i membri assenti;
+    \item \textbf{venerdì 15/01/2027}, dalle 12:00 alle 13:00, fissato in via provvisoria e da annullare se non necessario.
+\end{itemize}
+Il gruppo ha inoltre comunicato di aver posticipato la scadenza interna del POC alla settimana del 25/01/2027, dopo la sessione d'esami.
+
+\section{Tabella decisioni prese}
+\renewcommand{\arraystretch}{1.3}
+\noindent
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Codice} & \textbf{Decisione} \\
+    \hline
+    VE\_2026-12-17\_D01 & Valutazione dell'uso delle Bulk Operations API di Shopify per l'acquisizione, con eventuale riduzione o eliminazione dei Vercel Workflow, a condizione di mantenere durabilità, ripresa e rispetto dei limiti di frequenza. La scelta adottata andrà motivata per iscritto. \\
+    \hline
+    VE\_2026-12-17\_D02 & Conferma dell'impostazione per lo storage cifrato delle credenziali Shopify (schema dedicato, package crittografico isolato, rotazione delle chiavi, algoritmo XChaCha20-Poly1305), da motivare nella documentazione. \\
+    \hline
+    VE\_2026-12-17\_D03 & Per il POC non verrà prodotto il diagramma delle classi UML e i test di unità si limiteranno a dimostrare l'uso della libreria di test; la rappresentazione dell'architettura per l'MVP verrà definita successivamente. \\
+    \hline
+    VE\_2026-12-17\_D04 & Adozione delle soglie numeriche concordate: intervallo di aggiornamento tra 1 e 5 secondi per RF-O-49, 5.000 prodotti per RP-O-02, numero di file del tema Horizon moltiplicato per 2 per RP-O-03. \\
+    \hline
+    VE\_2026-12-17\_D05 & Posticipo della scadenza interna del POC alla settimana del 25/01/2027 e programmazione degli incontri del 07/01/2027 e del 15/01/2027 (quest'ultimo provvisorio). \\
+    \hline
+\end{tabularx}
