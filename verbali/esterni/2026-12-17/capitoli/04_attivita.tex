@@ -23,7 +23,7 @@ Il referente ha chiarito che la sua richiesta riguarda la documentazione dell'ar
 Il gruppo ha riferito l'esito del confronto avuto in mattinata con il Prof. R. Cardin: per il POC il diagramma delle classi non è richiesto, mentre per l'MVP sarà obbligatorio. Resta da valutare se introdurre classi nel codice oppure adottare una rappresentazione UML adatta alla struttura attuale.
 
 \subsection{Test di unità nel POC}
-Il referente ha indicato che, dal punto di vista del proponente, i test di unità non sono richiesti per il POC. Il gruppo ha riferito che il Prof. R. Cardin ha chiesto soltanto lo stretto necessario per dimostrare l'utilizzo della libreria di test scelta.
+Il referente ha indicato che, dal punto di vista del proponente, i test di unità non sono richiesti per il POC. Il gruppo ha riferito che il Prof. R. Cardin aveva chiesto soltanto lo stretto necessario per dimostrare l'utilizzo della libreria di test scelta.
 
 \subsection{Soglie numeriche per la verificabilità dei requisiti}
 Il gruppo ha chiesto di concordare valori numerici di riferimento per rendere verificabili alcuni requisiti dell'Analisi dei Requisiti. Il referente ha lasciato al gruppo la scelta dei valori esatti, fornendo le seguenti indicazioni:
@@ -39,7 +39,7 @@ Il gruppo ha presentato una demo del POC, mostrando:
 \begin{itemize}
     \item il collegamento di uno store tramite il flusso OAuth di Shopify con token offline, richiedendo esclusivamente gli scope di sola lettura concordati (ad esempio \texttt{read\_products} e \texttt{read\_inventory});
     \item il recupero del nome e del piano dello store tramite la Admin GraphQL API;
-    \item uno script di inizializzazione del database che associa gli utenti presenti a un'organizzazione di test come amministratori, per velocizzare i test;
+    \item uno script di inizializzazione del database che associa gli utenti presenti a un'organizzazione di test con il ruolo di amministratori, per velocizzare i test;
     \item la rotazione delle chiavi di cifratura, con nuova cifratura dei dati salvati tramite l'ultima chiave inserita.
 \end{itemize}
 Restano da realizzare il form di creazione delle organizzazioni, la gestione dei permessi e la prima scansione dello store con la visualizzazione delle relative informazioni, attività già in corso.
@@ -49,10 +49,10 @@ Il referente ha espresso un riscontro positivo sullo stato di avanzamento.
 \section{Programmazione prossimi incontri}
 Sono stati concordati i seguenti incontri:
 \begin{itemize}
-    \item \textbf{giovedì 07/01/2027}, dalle 14:00 alle 15:00. Il referente ha indicato una preferenza generale per le 16:00: lo spostamento verrà valutato dopo aver sentito i membri assenti;
+    \item \textbf{giovedì 07/01/2027}, dalle 14:00 alle 15:00. Il referente ha indicato una preferenza generale per le 16:00: il gruppo valuterà lo spostamento dopo aver sentito i membri assenti;
     \item \textbf{venerdì 15/01/2027}, dalle 12:00 alle 13:00, fissato in via provvisoria e da annullare se non necessario.
 \end{itemize}
-Il gruppo ha inoltre comunicato di aver posticipato la scadenza interna del POC alla settimana del 25/01/2027, dopo la sessione d'esami, con l'obiettivo di realizzarne le parti già con una qualità adatta all'MVP.
+Il gruppo ha inoltre comunicato di aver posticipato la scadenza interna del POC alla settimana del 25/01/2027, dopo la sessione d'esami.
 
 \section{Tabella decisioni prese}
 \renewcommand{\arraystretch}{1.3}
@@ -65,7 +65,7 @@ Il gruppo ha inoltre comunicato di aver posticipato la scadenza interna del POC 
     \hline
     VE\_2026-12-17\_D02 & Conferma dell'impostazione per lo storage cifrato delle credenziali Shopify (schema dedicato, package crittografico isolato, rotazione delle chiavi, algoritmo XChaCha20-Poly1305), da motivare nella documentazione. \\
     \hline
-    VE\_2026-12-17\_D03 & Nessun diagramma delle classi UML e test di unità limitati allo stretto necessario per il POC; la rappresentazione dell'architettura per l'MVP verrà definita successivamente. \\
+    VE\_2026-12-17\_D03 & Per il POC non verrà prodotto il diagramma delle classi UML e i test di unità si limiteranno a dimostrare l'uso della libreria di test; la rappresentazione dell'architettura per l'MVP verrà definita successivamente. \\
     \hline
     VE\_2026-12-17\_D04 & Adozione delle soglie numeriche concordate: intervallo di aggiornamento tra 1 e 5 secondi per RF-O-49, 5.000 prodotti per RP-O-02, numero di file del tema Horizon moltiplicato per 2 per RP-O-03. \\
     \hline
