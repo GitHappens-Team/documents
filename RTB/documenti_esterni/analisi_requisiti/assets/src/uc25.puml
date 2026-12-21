@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Admin" as Admin
+
+rectangle "Sonar" {
+    usecase "UC25 - Consultazione\nregistro delle azioni" as UC25
+
+    rectangle "Scenari di errore" {
+        usecase "UC25.E1 - Nessuna azione\no nessun risultato" as ERR1
+        usecase "UC25.E2 - Risorsa non più\nconsultabile" as ERR2
+        usecase "UC25.E3 - Errore di accesso\nai dati del registro" as ERR3
+    }
+}
+
+UC25 -[hidden]right- ERR1
+ERR1 -[hidden]down- ERR2
+ERR2 -[hidden]down- ERR3
+
+Admin -- UC25
+@enduml

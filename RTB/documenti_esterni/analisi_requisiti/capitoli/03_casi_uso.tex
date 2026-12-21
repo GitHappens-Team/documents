@@ -1207,6 +1207,38 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \item \textbf{User story associata:} Come utente autenticato voglio essere informato se l'esportazione del grafo non va a buon fine, in modo da poter ripetere l'operazione.
 \end{itemize}
 
+\subsection{Amministrazione e tracciabilità}
+I casi d'uso di quest'area riguardano le funzionalità riservate all'amministratore dell'organizzazione per il monitoraggio e la tracciabilità delle operazioni svolte su \textbf{Sonar}.
+
+\subsubsection{UC25 - Consultazione registro delle azioni}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/uc25.png}
+    \caption{UC25 - Consultazione registro delle azioni}
+    \label{fig:uc25}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Attore principale:} Admin;
+    \item \textbf{Descrizione:} L'amministratore consulta il registro cronologico delle azioni rilevanti eseguite dagli utenti della propria organizzazione (registrazione e rimozione degli store, avvio delle scansioni e gestione delle annotazioni sulle entità);
+    \item \textbf{Precondizioni:} L'utente è autenticato, è associato a un'organizzazione e possiede il ruolo di amministratore;
+    \item \textbf{Postcondizioni:} L'amministratore visualizza l'elenco delle azioni registrate per la propria organizzazione che soddisfano gli eventuali criteri di filtro selezionati;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'amministratore accede alla sezione dedicata al registro delle azioni dell'organizzazione;
+        \item Il sistema mostra le azioni registrate in ordine cronologico inverso, indicando per ciascuna la tipologia di operazione, l'oggetto coinvolto, l'autore e la data e ora di esecuzione;
+        \item L'amministratore filtra il registro per tipologia di azione, per store coinvolto, per autore o per intervallo temporale;
+        \item L'amministratore seleziona una voce del registro per accedere, ove ancora disponibile, al riepilogo dello store (\textbf{UC4}), all'esito della scansione (\textbf{UC10}) o al dettaglio dell'entità annotata (\textbf{UC13}).
+    \end{enumerate}
+    \item \textbf{Scenari di errore:}
+    \begin{itemize}
+        \item Nessuna azione registrata oppure nessun risultato corrisponde ai filtri applicati: il sistema non mostra alcuna voce e comunica esplicitamente l'assenza di risultati;
+        \item L'elemento oggetto dell'azione (ad esempio uno store rimosso o un'entità non più presente) non è più consultabile: il sistema mantiene visibile la voce nel registro, disabilita il collegamento al dettaglio e informa l'utente che la risorsa non è più disponibile;
+        \item Errore di caricamento o di accesso ai dati del registro: il sistema notifica il problema e invita l'amministratore a riprovare.
+    \end{itemize}
+    \item \textbf{User story associata:} Come amministratore voglio consultare il registro delle azioni eseguite nella mia organizzazione, con autore e data, per avere tracciabilità delle operazioni svolte sugli store e sulla documentazione.
+\end{itemize}
+
 % DUBBIO / RICHIESTA OPINIONE SU POSSIBILI ERRORI:
 % 1) In UC10 (scenario principale, punto 4) tra le risorse consumate di una scansione conclusa
 % compaiono anche "le richieste al servizio di generazione del linguaggio", ma in UC7.1 la generazione
