@@ -32,6 +32,29 @@ Il lavoro nello spazio Sonar è organizzato in \textbf{sprint bisettimanali}. Ci
     \item si conclude con la retrospettiva, i cui esiti alimentano la pianificazione dello sprint successivo secondo il ciclo di miglioramento descritto nella sezione~\ref{sec:miglioramento}.
 \end{itemize}
 
+\subsubsection{Granularità delle attività e gestione delle sottotask}
+\label{sec:granularita-task}
+Per garantire una buona qualità del codice fin dalla prima stesura, agevolare l'assegnazione delle responsabilità e favorire il parallelismo operativo tra i membri del team, le attività di programmazione nello spazio Jira \texttt{Sonar} (\texttt{C8}) devono essere scomposte con un livello di granularità adeguato, evitando ticket eccessivamente ampi che accorpino funzionalità eterogenee.
+
+A tal fine, per lo sviluppo software il gruppo distingue due livelli operativi nel tracciamento delle attività:
+\begin{itemize}
+    \item \textbf{Task principali}: rappresentano le unità funzionali di riferimento pianificate per lo sprint e discusse nelle riunioni di gruppo. Ciascuna task principale corrisponde a un obiettivo verificabile e autoconsistente ed è assegnata preferibilmente a un singolo membro (o a un sottogruppo ristretto nei casi di sviluppo coordinato);
+    \item \textbf{Sottotask operative}: rappresentano la scomposizione interna di una task principale in passi tecnici circoscritti e atomici, utili a guidare l'implementazione progressiva, monitorare l'avanzamento intermedio e semplificare il controllo del lavoro svolto.
+\end{itemize}
+Tale suddivisione trova corrispondenza diretta nella gerarchia nativa di Atlassian Jira, dove ciascuna task principale (di tipo \emph{Task}) può raccogliere al proprio interno le relative sottotask operative (di tipo \emph{Subtask}). Per le attività documentali nello spazio \texttt{SWE}, invece, i singoli documenti fungono da task contenitori e ogni intervento di stesura o aggiornamento, benché censito su Jira come \emph{Subtask} del documento, continua a seguire il consueto flusso individuale con voce dedicata nel verbale, branch e \textit{Pull Request} propri.
+
+\needspace{5\baselineskip}
+\paragraph{Responsabilità nella scomposizione}~\\[0.15cm]
+La definizione delle sottotask operative nello spazio \texttt{Sonar} è demandata al \textbf{Responsabile di Progetto}, in coordinamento con il \textbf{Progettista} e i \textbf{Programmatori} coinvolti nell'attività. Tale suddivisione può essere definita in sede di pianificazione dello sprint oppure raffinata in corso d'opera qualora l'analisi tecnica faccia emergere una complessità superiore a quella inizialmente stimata.
+
+\needspace{5\baselineskip}
+\paragraph{Tracciamento nei verbali e gestione delle Pull Request}~\\[0.15cm]
+Per preservare la leggibilità dei documenti di coordinamento e non sovraccaricare il processo di verifica sul codice, valgono le seguenti regole operative:
+\begin{itemize}
+    \item \textbf{Tracciamento nei verbali}: nella sezione \textit{Attività da svolgere} dei verbali interni ed esterni vengono riportate esclusivamente le \textbf{task principali} con i relativi riferimenti Jira, rimandando a Jira il dettaglio delle eventuali sottotask operative;
+    \item \textbf{Branch e Pull Request}: il flusso di lavoro su GitHub resta ancorato alla \textbf{task principale}, per la quale viene aperto un singolo branch e una singola \textit{Pull Request}. Lo svolgimento delle singole sottotask all'interno del branch viene comunque tracciato mediante commit atomici conformi alla convenzione dei messaggi di commit semantici (sezione~\ref{sec:versionamento}), con eventuale riferimento alla chiave della sottotask, così da mantenere la revisione chiara e gestibile per il Verificatore senza moltiplicare inutilmente il numero di PR.
+\end{itemize}
+
 \subsubsection{Definition of Done}
 La \emph{Definition of Done} (DoD) stabilisce l'insieme minimo e oggettivo di criteri che un'attività deve soddisfare prima di poter essere dichiarata conclusa, fusa nel ramo principale \texttt{main} e portata nello stato \emph{Completato} su Jira. \\
 \\
@@ -54,7 +77,7 @@ Un task di sviluppo software è considerato completato quando soddisfa tutti i s
     \item \textbf{Funzionalità e compilazione}: la modifica rispetta le specifiche definite per il task e non introduce errori di compilazione o di esecuzione;
     \item \textbf{Controlli automatici}: risultano superati i controlli previsti dalla pipeline di Continuous Integration configurata sulla repository (build, analisi statica e test ove presenti);
     \item \textbf{Revisione e integrazione}: la Pull Request su GitHub è stata revisionata e approvata dal verificatore designato ed è stata fusa in \texttt{main};
-    \item \textbf{Allineamento}: l'eventuale documentazione tecnica correlata è aggiornata e il relativo ticket su Jira è stato spostato nello stato \emph{Completato}.
+    \item \textbf{Allineamento}: l'eventuale documentazione tecnica correlata è aggiornata, le eventuali sottotask operative associate su Jira risultano completate (o esplicitamente ripianificate) e il ticket principale è stato spostato nello stato \emph{Completato}.
 \end{itemize}
 
 \subsubsection{Ruoli di progetto}
