@@ -13,6 +13,8 @@ ToDo
 # test outcomes (PdQ), requirement classes (NdP), examples in the 2026-12-07 minutes
 RT
 RO
+# requirement codes (RP-O-xx in the AdR and minutes)
+RP
 RC
 TS
 SC
