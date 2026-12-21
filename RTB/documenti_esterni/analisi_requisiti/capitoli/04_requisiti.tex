@@ -1,4 +1,4 @@
-
+\newpage
 \section{Requisiti}
 
 % Tabella dei requisiti: Codice | Descrizione | Fonti | Verifica
@@ -199,7 +199,7 @@ Come indicato nella codifica, questa classe comprende sia gli attributi di quali
     \requisito{RQ-O-01}{Le credenziali di accesso agli store devono essere cifrate a riposo e non devono mai comparire in log, messaggi di errore, risposte delle API o nell'interfaccia, se non mascherate.}{RQS-01; VE 11/11 \S1.3; VE 02/12 D03}{T}
     \requisito{RQ-O-02}{L'isolamento dei dati tra organizzazioni deve risultare efficace anche in presenza di un errore applicativo e deve essere dimostrato da test automatici.}{RQS-02; RFO-18}{T}
     \requisito{RQ-O-03}{I permessi (\textit{scope}) richiesti all'applicazione Shopify devono essere limitati al minimo necessario e documentati, ciascuno con la ragione della richiesta.}{RQS-04; Cap. \S10}{I}
-    \requisito{RQ-O-04}{Il sistema deve mantenere un registro delle azioni, con autore e data, almeno per registrazione e rimozione degli store, avvio delle scansioni e annotazione delle entità.}{RQS-05}{T}
+    \requisito{RQ-O-04}{Il sistema deve mantenere un registro delle azioni, con autore e data, almeno per registrazione e rimozione degli store, avvio delle scansioni e annotazione delle entità.}{RQS-05; UC25}{T}
     \requisito{RQ-O-05}{L'analisi del codice del tema deve avvenire in modo isolato e con limiti di risorse, resistendo a input malformati od ostili senza compromettere il servizio.}{RQS-06; Cap. \S4.3}{T}
     \requisito{RQ-O-06}{Nessun errore relativo a una singola risorsa deve invalidare l'intera scansione.}{RQS-07; Cap. \S4.1}{T}
     \requisito{RQ-O-07}{Rieseguire una scansione sullo stesso stato dello store deve produrre lo stesso grafo.}{Cap. \S5}{T}
@@ -407,6 +407,7 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC23.1 & RF-O-75 \\ \hline
     UC24 & RF-D-14 \\ \hline
     UC24.1 & RF-D-14 \\ \hline
+    UC25 & RQ-O-04 \\ \hline
 \caption{Caso d'uso - Requisiti}\\
 \end{longtable}
 % TRACCIAMENTO-FINE

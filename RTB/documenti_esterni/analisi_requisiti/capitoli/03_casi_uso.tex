@@ -14,7 +14,7 @@ In conformità con quanto stabilito nel documento \textit{Norme di Progetto}, og
     \item \textbf{Postcondizioni:} stato risultante del sistema al termine della corretta esecuzione dello scenario principale;
     \item \textbf{Scenario principale:} sequenza ordinata e numerata delle azioni e risposte che conducono al raggiungimento delle postcondizioni;
     \item \textbf{Estensioni:} comportamenti opzionali o alternativi rispetto allo scenario principale, attivati soltanto al verificarsi di una condizione specifica e che non costituiscono un errore: l'operazione resta valida e prosegue in modo diverso dal caso ordinario (ad esempio un file già importato che viene sostituito, oppure la scelta dell'utente di rimuovere un'annotazione). Per ciascuna estensione sono indicati la condizione che la attiva e il comportamento del sistema;
-    \item \textbf{Gestione degli errori:} situazioni anomale o eccezionali che possono presentarsi durante lo scenario principale e impedirne, in tutto o in parte, il normale completamento. Sono gestite tramite casi d'uso dedicati o descritte puntualmente indicando la condizione che innesca l'errore (ad esempio input non valido, risorsa non raggiungibile, credenziali rifiutate o permessi mancanti), la risposta del sistema e lo stato in cui vengono lasciati l'utente e il sistema;
+    \item \textbf{Scenari di errore:} situazioni anomale o eccezionali che possono presentarsi durante lo scenario principale e impedirne, in tutto o in parte, il normale completamento. Sono gestite tramite casi d'uso dedicati o descritte puntualmente indicando la condizione che innesca l'errore (ad esempio input non valido, risorsa non raggiungibile, credenziali rifiutate o permessi mancanti), la risposta del sistema e lo stato in cui vengono lasciati l'utente e il sistema;
     \item \textbf{User story associata:} formulazione sintetica della funzionalità dal punto di vista dell'utente, volta a chiarirne il contesto e il valore operativo.
 \end{itemize}
 I casi d'uso sono raggruppati per area funzionale. Ogni area si apre con un diagramma generale che ne riporta gli attori e i casi d'uso principali; i casi d'uso che presentano relazioni di inclusione, estensione o generalizzazione sono accompagnati da un diagramma di dettaglio.\\
@@ -85,7 +85,7 @@ I casi d'uso di quest'area riguardano l'accesso alla piattaforma tramite Google,
         \item Il sistema istanzia la sessione di lavoro e verifica l'appartenenza dell'utente a un'organizzazione (\textbf{include UC1.2});
         \item Il sistema reindirizza l'utente alla dashboard principale mostrando esclusivamente gli store associati al suo \textit{tenant}.
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Autenticazione annullata dall'utente o rifiutata dal provider Google:} qualora, durante la fase di autorizzazione esterna (\textbf{UC1.1}), l'utente decida di annullare il consenso oppure Google rifiuti la richiesta o restituisca un errore tecnico, il sistema intercetta il mancato completamento dell'autenticazione ed estende il flusso tramite \textbf{UC1.4 -- Visualizzazione errore autenticazione OAuth}. Nessuna sessione applicativa viene creata: l'utente viene riportato alla schermata di login e lasciato di fronte a un messaggio esplicativo privo di dettagli tecnici sensibili, che gli consente di ripetere liberamente il tentativo di accesso.
         \item \textbf{Account Google valido ma non associato ad alcuna organizzazione:} qualora l'identificazione presso Google vada a buon fine ma, durante la verifica dell'appartenenza al \textit{tenant} (\textbf{UC1.2}), il sistema non rilevi alcuna associazione tra l'account dell'utente e un'organizzazione attiva in Sonar, il flusso viene esteso tramite \textbf{UC1.5 -- Visualizzazione errore utente non autorizzato}. Il sistema provvede immediatamente a invalidare e revocare l'eventuale sessione temporanea generata, impedendo l'accesso a qualsiasi risorsa protetta. L'utente viene reindirizzato alla schermata di login, dove visualizza un avviso di accesso negato che lo invita a richiedere l'abilitazione del proprio account agli amministratori della piattaforma.
@@ -216,7 +216,7 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
         \item Il sistema salva lo store e le relative credenziali associandoli all'organizzazione dell'utente;
         \item Il sistema conferma l'avvenuta registrazione e mostra il riepilogo dello store (\textbf{UC4}).
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Store già registrato dall'organizzazione:} qualora, durante la procedura di registrazione, il sistema rilevi che l'indirizzo dello store indicato risulta già associato all'organizzazione, il flusso viene esteso tramite \textbf{UC3.4 -- Visualizzazione errore store già registrato}. Il sistema interrompe l'operazione senza salvare alcun nuovo record né sovrascrivere i dati e le credenziali esistenti. L'utente viene lasciato di fronte a un messaggio esplicativo che segnala la presenza dello store e rimanda all'elenco degli store già registrati dall'organizzazione (\textbf{UC4}), evitando così la creazione di duplicati.
     \end{itemize}
@@ -241,7 +241,7 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
         \item \textbf{Permessi concessi più ampi del necessario:} qualora l'applicazione personalizzata disponga di permessi eccedenti rispetto a quelli richiesti per la sola lettura (ad esempio permessi di scrittura), il sistema completa regolarmente la verifica e consente il proseguimento dell'operazione. Al termine, mostra un avviso informativo che ricorda la natura di sola lettura di Sonar e invita l'utente a limitare gli scope concessi alla sola lettura, in conformità con il principio del minimo privilegio.
         \item \textbf{Copertura permessi parziale:} qualora l'applicazione personalizzata possieda i permessi minimi per l'accesso allo store ma risultino mancanti uno o più permessi necessari ad acquisire determinate famiglie di risorse, il sistema estende il flusso tramite \textbf{UC3.3 -- Visualizzazione avviso copertura permessi parziale}. La verifica non viene bloccata: il sistema confronta i permessi concessi con quelli richiesti, registra la copertura parziale affinché sia tracciata nel riepilogo dello store e negli \textit{snapshot} futuri, e mostra un avviso che elenca puntualmente i permessi mancanti e le famiglie di risorse escluse dall'analisi, permettendo all'utente di proseguire consapevolmente con la registrazione o l'aggiornamento delle credenziali.
     \end{itemize}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Store inesistente o irraggiungibile, credenziali rifiutate o permessi minimi assenti:} qualora l'indirizzo inserito non corrisponda ad alcuno store Shopify raggiungibile, le chiavi API fornite vengano rifiutate da Shopify oppure l'applicazione personalizzata non disponga nemmeno dei permessi minimi necessari per accedere allo store, il flusso viene esteso tramite \textbf{UC3.2 -- Visualizzazione errore credenziali non valide}. Il sistema interrompe la verifica senza registrare lo store né sovrascrivere eventuali credenziali già salvate. L'utente viene lasciato nella schermata di inserimento di fronte a un messaggio diagnostico che indica la causa del fallimento (senza esporre le credenziali inserite), consentendogli di correggere i dati e ripetere l'operazione.
     \end{itemize}
@@ -343,11 +343,11 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
         \item Il sistema verifica le credenziali presso Shopify (\textbf{include UC3.1});
         \item Il sistema sostituisce le credenziali precedenti con quelle nuove e conferma l'operazione.
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Copertura permessi parziale:} qualora le nuove credenziali consentano l'accesso allo store con i permessi minimi ma manchino uno o più permessi necessari per alcune famiglie di risorse, il flusso viene esteso tramite \textbf{UC3.3 -- Visualizzazione avviso copertura permessi parziale}. L'aggiornamento non viene bloccato: il sistema mostra i permessi mancanti e le risorse escluse, registra la copertura parziale e consente all'utente di completare consapevolmente la sostituzione delle credenziali.
     \end{itemize}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Verifica delle credenziali non superata:} qualora, durante la verifica delle nuove chiavi API (\textbf{UC3.1}), si verifichi un errore bloccante (store inesistente o irraggiungibile, credenziali rifiutate o assenza dei permessi minimi), il sistema attiva \textbf{UC3.2 -- Visualizzazione errore credenziali non valide}. L'aggiornamento viene interrotto e le credenziali precedentemente salvate restano invariate, lasciando l'utente nella schermata di modifica con un messaggio diagnostico (senza esporre i valori inseriti) così da poter riprovare.
     \end{itemize}
@@ -379,7 +379,7 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
     \begin{itemize}
         \item \textbf{L'utente annulla la conferma:} qualora, dopo aver selezionato la rimozione dello store e preso visione dei dati che verrebbero eliminati, l'utente annulli l'operazione o chiuda la richiesta di conferma, il sistema non procede ad alcuna eliminazione. Tutti i dati dello store, le credenziali, gli snapshot e le pianificazioni restano invariati e l'utente viene riportato alla vista dello store o alla dashboard, potendo riprendere normalmente le altre attività.
     \end{itemize}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Scansione in corso sullo store:} qualora l'utente tenti di rimuovere lo store mentre risulta attiva una scansione (avviata manualmente o tramite temporizzatore), il sistema blocca l'operazione di rimozione per preservare l'integrità dell'esecuzione e dei dati associati. Nessun dato viene eliminato e lo store rimane registrato con la scansione in corso: l'utente riceve un messaggio esplicativo che lo invita ad attendere il completamento o l'interruzione della scansione prima di ripetere la richiesta.
     \end{itemize}
@@ -433,7 +433,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
         \item Il sistema esegue la scansione dello store (\textbf{include UC7.1});
         \item L'utente può seguire l'avanzamento della scansione (\textbf{UC10}).
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Scansione dello store già in corso:} qualora l'utente richieda l'avvio di una scansione manuale per uno store su cui risulta già attiva un'altra scansione (avviata manualmente o tramite temporizzatore), il flusso viene esteso tramite \textbf{UC7.2 -- Visualizzazione errore scansione già in corso}. Il sistema impedisce l'avvio di una seconda scansione per evitare sovraccarichi e inconsistenze sui dati; l'utente viene informato della scansione già attiva e può accedere direttamente alla vista di monitoraggio (\textbf{UC10}) per seguirne l'avanzamento.
         \item \textbf{Credenziali dello store scadute o revocate:} qualora, al momento della richiesta di avvio, il sistema rilevi che le credenziali registrate per lo store non sono più valide o vengono rifiutate da Shopify, il flusso viene esteso tramite \textbf{UC7.3 -- Visualizzazione errore credenziali scadute o revocate}. La scansione non viene avviata e lo stato delle credenziali dello store viene aggiornato a non valido. L'utente riceve un messaggio esplicativo che indica l'impossibilità di accedere allo store e lo invita ad aggiornare le chiavi API tramite la procedura dedicata (\textbf{UC5}) prima di riprovare.
@@ -462,7 +462,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \begin{itemize}
         \item \textbf{Raggiunto il limite di richieste imposto da Shopify:} qualora, durante l'interrogazione delle API di Shopify, il sistema raggiunga la soglia massima di chiamate consentite (rate limiting), l'acquisizione viene sospesa temporaneamente senza interrompere l'intero flusso di scansione. Il sistema attende il ripristino del credito API disponibile e riprende automaticamente l'estrazione delle risorse dal punto esatto in cui era stata messa in pausa, preservando integralmente i dati già raccolti.
     \end{itemize}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Scansione interrotta da un errore temporaneo:} qualora un'anomalia transitoria (ad esempio un'interruzione di rete momentanea o un riavvio dell'ambiente di esecuzione) arresti l'avanzamento del processo, il sistema intercetta l'interruzione e ripristina automaticamente la scansione dall'ultimo passo completato con successo, senza ripetere le operazioni già eseguite né perdere i dati parziali acquisiti.
         \item \textbf{Shopify non raggiungibile o non risponde:} qualora i servizi di Shopify risultino temporaneamente non disponibili o non rispondano alle interrogazioni, il sistema effettua ulteriori tentativi automatici di connessione. Se l'impossibilità di comunicare persiste oltre la soglia prevista, la scansione viene interrotta e contrassegnata come fallita con l'indicazione di un errore di connessione; nessuno snapshot incompleto viene salvato come valido e l'utente viene informato dell'esito tramite il monitoraggio (\textbf{UC10}) o le notifiche (\textbf{UC11}).
@@ -524,7 +524,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
         \item Al termine il sistema genera una notifica nell'interfaccia (\textbf{UC11}) con l'esito della scansione e le principali differenze rispetto allo \textit{snapshot} precedente, in particolare le nuove segnalazioni;
         \item Il sistema aggiorna la data della prossima scansione.
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Scansione dello store già in corso:} qualora, al raggiungimento della scadenza prevista, il Temporizzatore attivi l'esecuzione automatica mentre risulta già attiva un'altra scansione sullo stesso store (analogamente a quanto previsto per l'avvio manuale in \textbf{UC7.2}), il sistema non avvia una nuova scansione sovrapposta. L'esecuzione pianificata viene registrata come saltata e l'esito è comunicato ai membri dell'organizzazione tramite il sistema di notifiche (\textbf{UC11}), senza interferire con la scansione in corso né mostrare avvisi a schermo in assenza di un utente attivo.
         \item \textbf{Credenziali dello store scadute o revocate:} qualora le credenziali registrate non consentano più l'accesso allo store e il rinnovo automatico del token non vada a buon fine (analogamente a quanto previsto in \textbf{UC7.3}), il sistema non avvia la scansione pianificata e aggiorna lo stato delle credenziali come non valide. Viene generata una notifica (\textbf{UC11}) che segnala l'anomalia e invita gli utenti dell'organizzazione ad aggiornare le credenziali (\textbf{UC5}) affinché le successive scansioni automatiche possano riprendere regolarmente.
@@ -556,7 +556,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \begin{itemize}
         \item \textbf{Disattivazione della pianificazione:} qualora l'utente scelga di disattivare una pianificazione esistente anziché impostarne o aggiornarne i parametri, il sistema rimuove le scadenze future e interrompe l'attivazione automatica delle scansioni. Lo stato disattivato viene registrato e mostrato nel riepilogo dello store, lasciando l'utente libero di riattivare o riconfigurare la pianificazione in un momento successivo.
     \end{itemize}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Parametri di pianificazione non validi:} qualora l'utente inserisca valori non validi, incompleti o incoerenti per la frequenza oppure per il giorno/orario di esecuzione previsto (ad esempio campi obbligatori mancanti o combinazioni non ammesse), il sistema blocca il salvataggio della configurazione. Nessuna modifica viene applicata alla pianificazione esistente e l'utente rimane nella schermata di configurazione di fronte a messaggi di validazione puntuali che indicano i campi da correggere.
     \end{itemize}
@@ -583,7 +583,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
         \item Per una scansione in corso, il sistema mostra la fase corrente (acquisizione delle risorse, analisi del tema, costruzione del grafo, applicazione delle regole), l'avanzamento per ciascuna famiglia di risorse e i contatori parziali delle entità acquisite;
         \item Per una scansione conclusa, il sistema mostra la durata, il numero di entità acquisite, le risorse consumate (chiamate all'\textit{Admin API}, passi del processo di scansione e richieste al servizio di generazione del linguaggio) e le eventuali lacune con la relativa motivazione.
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Risorse non acquisite o non analizzate durante la scansione:} qualora una o più famiglie di risorse non siano accessibili oppure uno o più file del tema non possano essere analizzati, il sistema non interrompe l'esecuzione ma segnala esplicitamente nella vista di monitoraggio le parti saltate e la relativa motivazione. L'utente viene lasciato sulla schermata di avanzamento o di esito con l'indicazione chiara di copertura parziale, così da comprendere quali dati mancano e perché prima di consultare lo snapshot.
         \item \textbf{Scansione fallita:} qualora la scansione si interrompa a causa di un errore che ne impedisce il completamento (ad esempio errore di connessione persistente, credenziali non valide o errore critico), il sistema aggiorna lo stato della scansione come fallita e mostra in modo chiaro la motivazione dell'interruzione, senza salvare né presentare alcuno snapshot parziale come valido. L'utente viene lasciato nella vista di esito con la possibilità di consultare i dettagli dell'anomalia e avviare una nuova scansione (\textbf{UC7}) una volta risolto il problema.
@@ -695,7 +695,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
         \item Il sistema mostra le eventuali segnalazioni sull'entità, con la regola che le ha generate e la motivazione, le eventuali annotazioni del gruppo di lavoro (\textbf{UC15}) e l'eventuale descrizione generata, marcata come tale (\textbf{UC14});
         \item L'utente può selezionare un'entità collegata per consultarne il dettaglio, una dipendenza per ispezionarne l'evidenza (\textbf{UC20}), richiedere una descrizione generata (\textbf{UC14}) o stimare l'impatto di una rimozione dell'entità (\textbf{UC16}).
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Informazioni dell'entità non acquisite o non analizzate:} qualora, durante la scansione che ha generato lo \textit{snapshot} consultato, alcuni attributi, riferimenti o dipendenze relativi all'entità selezionata non siano stati acquisiti o analizzati (ad esempio per permessi mancanti, errori isolati o file del tema non analizzabili), il flusso viene esteso tramite \textbf{UC13.1 -- Visualizzazione informazioni non acquisite di un'entità}. Il sistema non interrompe la visualizzazione e indica puntualmente nella scheda di dettaglio le informazioni mancanti e la relativa motivazione, senza presentarle come assenti nello store e lasciando l'utente nella pagina di dettaglio con una chiara distinzione tra dati osservati e parti non analizzate.
     \end{itemize}
@@ -739,7 +739,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \begin{itemize}
         \item \textbf{Descrizione generata già presente:} qualora per l'entità selezionata sia già stata generata e salvata in precedenza una descrizione in linguaggio naturale, il flusso viene esteso tramite \textbf{UC14.1 -- Rigenerazione descrizione}. Il sistema espone comunque la descrizione esistente con la marcatura di testo generato e la data di generazione, consentendo all'utente di confermare la rigenerazione (sostituendo il testo precedente senza alterare dati letti dallo store o annotazioni) oppure di annullare lasciandola invariata.
     \end{itemize}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Servizio di generazione non disponibile o limite di utilizzo raggiunto:} qualora il servizio esterno di generazione del linguaggio non sia raggiungibile, restituisca un errore tecnico oppure risulti esaurita la quota o il limite di utilizzo previsto, il flusso viene esteso tramite \textbf{UC14.2 -- Visualizzazione errore servizio di generazione non disponibile}. Il sistema interrompe la generazione senza produrre alcuna descrizione e mostra all'utente un messaggio chiaro sulla causa dell'anomalia, lasciando invariate tutte le altre informazioni dell'entità e consentendogli di riprovare in seguito.
     \end{itemize}
@@ -946,7 +946,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \begin{itemize}
         \item \textbf{Evidenze incomplete a causa di una copertura parziale:} qualora lo \textit{snapshot} su cui è stata rilevata la segnalazione presenti una copertura parziale (ad esempio file del tema non analizzabili o famiglie di risorse non acquisite), il flusso viene esteso tramite \textbf{UC18.1 -- Visualizzazione avviso evidenze incomplete}. Il sistema mostra comunque i dettagli disponibili ma evidenzia chiaramente quali parti rilevanti non hanno potuto essere verificate e in che modo l'incompletezza incide sull'affidabilità della segnalazione, evitando di trarre conclusioni definitive su elementi non osservabili.
     \end{itemize}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Entità o risorsa collegata non più disponibile:} qualora uno degli elementi richiamati dal dettaglio della segnalazione (ad esempio un'entità correlata o il file di origine) non risulti più accessibile o presente nel contesto dello \textit{snapshot} consultato, il sistema segnala esplicitamente la mancata disponibilità del collegamento senza interrompere la visualizzazione del resto della scheda, lasciando l'utente in grado di consultare la motivazione, le restanti evidenze e le indicazioni operative.
     \end{itemize}
@@ -993,7 +993,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
         \item \textbf{L'entità selezionata non ha dipendenze:} qualora per l'entità di partenza (oppure in base ai filtri o alla profondità impostati) non risultino relazioni di dipendenza rilevabili, il sistema lo indica esplicitamente nella vista del grafo, precisando se lo \textit{snapshot} ha copertura completa o parziale. L'utente rimane nella vista del grafo e può selezionare un'altra entità, modificare i filtri o tornare al dettaglio dell'entità (\textbf{UC13}).
         \item \textbf{Grafo potenzialmente incompleto a causa di una copertura parziale:} qualora lo \textit{snapshot} selezionato presenti una copertura parziale (ad esempio una o più famiglie di risorse non acquisite o file del tema non analizzati), il sistema mostra comunque il grafo ricavabile dai dati disponibili ma evidenzia chiaramente le lacune di acquisizione. L'utente rimane nella vista del grafo sapendo che alcuni nodi o archi potrebbero mancare a causa della copertura parziale.
     \end{itemize}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda alla vista del grafo ma per lo store dell'organizzazione non sia ancora stato generato alcuno \textit{snapshot}, il sistema non può costruire il grafo e segnala l'assenza di dati analizzati. L'utente viene lasciato in una schermata informativa con un invito esplicito ad avviare una scansione (\textbf{UC7}) per produrre il primo \textit{snapshot}.
     \end{itemize}
@@ -1019,7 +1019,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
         \item Il sistema mostra l'origine dell'evidenza, ad esempio il riferimento nel codice del tema (file e riga) oppure il dato letto dallo store;
         \item Il sistema mostra il livello di confidenza (accertato, probabile o ipotizzato) e la motivazione che lo giustifica.
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Origine dell'evidenza non disponibile o non accessibile:} qualora il riferimento associato alla dipendenza selezionata (ad esempio il file del tema, la porzione di codice o il dato letto dallo store) non sia più disponibile o non possa essere mostrato nella vista di dettaglio dello \textit{snapshot} consultato, il sistema segnala esplicitamente la mancata disponibilità dell'evidenza senza interrompere la visualizzazione della dipendenza. L'utente rimane sulla scheda potendo comunque consultare le due entità collegate, il livello di confidenza attribuito e la relativa motivazione.
     \end{itemize}
@@ -1055,7 +1055,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
         \item Il sistema mostra gli \textit{snapshot} in ordine cronologico, con data, modalità di avvio (manuale o pianificata), copertura, numero di entità e numero di segnalazioni;
         \item L'utente seleziona uno \textit{snapshot} per consultarne il catalogo (\textbf{UC12}), le segnalazioni (\textbf{UC17}) o il grafo (\textbf{UC19}).
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda allo storico degli \textit{snapshot} ma per lo store dell'organizzazione non sia stato ancora prodotto alcuno \textit{snapshot}, il sistema non mostra alcun elenco di esecuzioni passate e segnala esplicitamente l'assenza di \textit{snapshot}. L'utente viene lasciato in una schermata informativa con un invito diretto ad avviare una scansione (\textbf{UC7}) per generare il primo \textit{snapshot}.
     \end{itemize}
@@ -1145,7 +1145,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
         \item Il sistema genera il pacchetto con il catalogo delle entità, il loro dettaglio, le dipendenze corredate da diagrammi, le segnalazioni e la copertura dello \textit{snapshot};
         \item L'utente scarica il pacchetto generato.
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Generazione del pacchetto non riuscita:} qualora, durante la creazione del pacchetto di documentazione (Markdown o HTML) per lo \textit{snapshot} selezionato, si verifichi un errore che impedisce di completare l'esportazione, il flusso viene esteso tramite \textbf{UC23.1 -- Visualizzazione errore di esportazione}. Il sistema interrompe la generazione senza fornire un archivio incompleto o corrotto e mostra all'utente un messaggio esplicativo che indica l'impossibilità di completare l'operazione, lasciandolo nella schermata di esportazione con la possibilità di ripetere il tentativo.
     \end{itemize}
@@ -1186,7 +1186,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
         \item Il sistema genera il file con le entità, le dipendenze, l'origine delle evidenze e i livelli di confidenza;
         \item L'utente scarica il file generato.
     \end{enumerate}
-    \item \textbf{Gestione degli errori:}
+    \item \textbf{Scenari di errore:}
     \begin{itemize}
         \item \textbf{Generazione del file del grafo non riuscita:} qualora, durante la creazione del file strutturato del grafo (JSON o JSON-LD) per lo \textit{snapshot} selezionato, si verifichi un errore che impedisce di completare l'esportazione, il flusso viene esteso tramite \textbf{UC24.1 -- Visualizzazione errore di esportazione del grafo}. Il sistema interrompe la generazione senza rendere disponibile un file parziale o non valido e mostra all'utente un messaggio esplicativo sull'esito negativo, lasciandolo nella schermata di esportazione per poter riprovare.
     \end{itemize}
@@ -1207,14 +1207,46 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \item \textbf{User story associata:} Come utente autenticato voglio essere informato se l'esportazione del grafo non va a buon fine, in modo da poter ripetere l'operazione.
 \end{itemize}
 
+\subsection{Amministrazione e tracciabilità}
+I casi d'uso di quest'area riguardano le funzionalità riservate all'amministratore dell'organizzazione per il monitoraggio e la tracciabilità delle operazioni svolte su \textbf{Sonar}.
+
+\subsubsection{UC25 - Consultazione registro delle azioni}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/uc25.png}
+    \caption{UC25 - Consultazione registro delle azioni}
+    \label{fig:uc25}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Attore principale:} Admin;
+    \item \textbf{Descrizione:} L'amministratore consulta il registro cronologico delle azioni rilevanti eseguite dagli utenti della propria organizzazione (registrazione e rimozione degli store, avvio delle scansioni e gestione delle annotazioni sulle entità);
+    \item \textbf{Precondizioni:} L'utente è autenticato, è associato a un'organizzazione e possiede il ruolo di amministratore;
+    \item \textbf{Postcondizioni:} L'amministratore visualizza l'elenco delle azioni registrate per la propria organizzazione che soddisfano gli eventuali criteri di filtro selezionati;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'amministratore accede alla sezione dedicata al registro delle azioni dell'organizzazione;
+        \item Il sistema mostra le azioni registrate in ordine cronologico inverso, indicando per ciascuna la tipologia di operazione, l'oggetto coinvolto, l'autore e la data e ora di esecuzione;
+        \item L'amministratore filtra il registro per tipologia di azione, per store coinvolto, per autore o per intervallo temporale;
+        \item L'amministratore seleziona una voce del registro per accedere, ove ancora disponibile, al riepilogo dello store (\textbf{UC4}), all'esito della scansione (\textbf{UC10}) o al dettaglio dell'entità annotata (\textbf{UC13}).
+    \end{enumerate}
+    \item \textbf{Scenari di errore:}
+    \begin{itemize}
+        \item Nessuna azione registrata oppure nessun risultato corrisponde ai filtri applicati: il sistema non mostra alcuna voce e comunica esplicitamente l'assenza di risultati;
+        \item L'elemento oggetto dell'azione (ad esempio uno store rimosso o un'entità non più presente) non è più consultabile: il sistema mantiene visibile la voce nel registro, disabilita il collegamento al dettaglio e informa l'utente che la risorsa non è più disponibile;
+        \item Errore di caricamento o di accesso ai dati del registro: il sistema notifica il problema e invita l'amministratore a riprovare.
+    \end{itemize}
+    \item \textbf{User story associata:} Come amministratore voglio consultare il registro delle azioni eseguite nella mia organizzazione, con autore e data, per avere tracciabilità delle operazioni svolte sugli store e sulla documentazione.
+\end{itemize}
+
 % DUBBIO / RICHIESTA OPINIONE SU POSSIBILI ERRORI:
 % 1) In UC10 (scenario principale, punto 4) tra le risorse consumate di una scansione conclusa
 % compaiono anche "le richieste al servizio di generazione del linguaggio", ma in UC7.1 la generazione
 % in linguaggio naturale non avviene durante la scansione (avviene su richiesta in UC14): e' un
 % errore da rimuovere o e' previsto un consumo/trigger anche in scansione?
-% 2) Alcuni sottocasi attivati da Gestione degli errori o legati a anomalie/blocchi (es. UC1.3, UC1.4,
+% 2) Alcuni sottocasi attivati da Scenari di errore o legati a anomalie/blocchi (es. UC1.3, UC1.4,
 % UC1.5, UC3.2, UC6.1, UC7.2, UC7.3, UC23.1, UC24.1) riportano ancora "Estensione di..." o
 % "Specializzazione di..." nella Descrizione, mentre l'introduzione distingue nettamente Estensioni
-% (varianti non d'errore) e Gestione degli errori: conviene uniformarli o mantenere la dicitura?
-% 3) In UC7.1 "Scansione interrotta da un errore temporaneo" e' in Gestione degli errori ma prevede il
+% (varianti non d'errore) e Scenari di errore: conviene uniformarli o mantenere la dicitura?
+% 3) In UC7.1 "Scansione interrotta da un errore temporaneo" e' in Scenari di errore ma prevede il
 % ripristino automatico dall'ultimo passo senza fallimento: va tenuto qui o spostato in Estensioni?
