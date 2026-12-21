@@ -52,7 +52,7 @@ La definizione delle sottotask operative nello spazio \texttt{Sonar} è demandat
 Per preservare la leggibilità dei documenti di coordinamento e non sovraccaricare il processo di verifica sul codice, valgono le seguenti regole operative:
 \begin{itemize}
     \item \textbf{Tracciamento nei verbali}: nella sezione \textit{Attività da svolgere} dei verbali interni ed esterni vengono riportate esclusivamente le \textbf{task principali} con i relativi riferimenti Jira, rimandando a Jira il dettaglio delle eventuali sottotask operative;
-    \item \textbf{Branch e Pull Request}: il flusso di lavoro su GitHub resta ancorato alla \textbf{task principale}, per la quale viene aperto un singolo branch e una singola \textit{Pull Request}. Lo svolgimento delle singole sottotask all'interno del branch viene comunque tracciato mediante commit atomici e semantici (con eventuale riferimento alla chiave della sottotask), così da mantenere la revisione chiara e gestibile per il Verificatore senza moltiplicare inutilmente il numero di PR.
+    \item \textbf{Branch e Pull Request}: il flusso di lavoro su GitHub resta ancorato alla \textbf{task principale}, per la quale viene aperto un singolo branch e una singola \textit{Pull Request}. Lo svolgimento delle singole sottotask all'interno del branch viene comunque tracciato mediante commit atomici conformi alla convenzione dei messaggi di commit semantici (sezione~\ref{sec:versionamento}), con eventuale riferimento alla chiave della sottotask, così da mantenere la revisione chiara e gestibile per il Verificatore senza moltiplicare inutilmente il numero di PR.
 \end{itemize}
 
 \subsubsection{Definition of Done}
