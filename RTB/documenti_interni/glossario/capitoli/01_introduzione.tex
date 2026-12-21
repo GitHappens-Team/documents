@@ -194,6 +194,8 @@ La \term{Riunione} è un momento di incontro strutturato e pianificato tra i mem
 Il \term{Role-Based Access Control} (RBAC) è un modello di controllo degli accessi in cui i permessi sono associati ai ruoli, e ogni \term{Utente} ottiene quelli del ruolo che ricopre invece di riceverli singolarmente.
 \glossentry{Row Level Security}{RLS}
 La \term{Row Level Security} (RLS) è una funzionalità di sicurezza avanzata dei database relazionali che consente di controllare l'accesso alle singole righe di una tabella in base all'identità o al ruolo dell'utente che esegue la query. Questo meccanismo, introdotto per soddisfare i vincoli di riservatezza emersi dalla descrizione del progetto, garantisce che ciascun utente possa visualizzare o modificare esclusivamente i dati di propria competenza.
+\glossentry{RSA}{}
+\term{RSA} (dalle iniziali dei suoi autori Rivest, Shamir e Adleman) è un algoritmo di crittografia asimmetrica, basato su una coppia di chiavi, una pubblica e una privata, e usato per la cifratura e la firma digitale. Nel progetto non è impiegato: è citato come termine di confronto nella scelta dell'algoritmo di cifratura dei token di accesso (\term{XChaCha20-Poly1305}).
 \glossentry{Ruolo}{ruoli}
 Il \term{Ruolo} definisce l'insieme delle responsabilità, delle competenze e dei compiti assegnati a ciascun membro del \term{Team} all'interno del ciclo di vita del progetto (quali Responsabile, Amministratore, Analista, Progettista, Programmatore e Verificatore). La rotazione periodica dei ruoli garantisce un'equa distribuzione del carico di lavoro e l'acquisizione di competenze trasversali da parte di tutto il gruppo.
 \section{S}
@@ -279,3 +281,6 @@ Il \term{Way of Working} è il modo in cui il gruppo organizza in modo professio
 Un \term{Webhook} è un metodo di comunicazione tra applicazioni basato su eventi, che consente a un sistema di inviare una notifica HTTP automatica (solitamente in formato \term{JavaScript Object Notation}) a un URL specifico di un'altra applicazione non appena si verifica un determinato evento, facilitando l'integrazione continua e i flussi di lavoro automatizzati su piattaforme come \term{GitHub}.
 \glossentry{Workflow}{workflows}
 Un \term{Workflow} è una sequenza di passi eseguiti automaticamente. In Sonar le scansioni sono realizzate con \emph{Vercel Workflows}: lo stato di ogni passo viene salvato, così un'esecuzione interrotta (ad esempio per \term{Rate limiting} o per un errore) riprende dal punto raggiunto invece di ricominciare. Il termine indica anche le automazioni di GitHub Actions usate dal \term{Team} sui repository.
+\section{X}
+\glossentry{XChaCha20-Poly1305}{XChaCha20}
+\term{XChaCha20-Poly1305} è un algoritmo di cifratura autenticata che combina il cifrario XChaCha20 con l'autenticatore Poly1305: oltre a cifrare i dati, permette di rilevarne qualsiasi alterazione. Usa un nonce di 192 bit, abbastanza lungo da poter essere generato in modo casuale a ogni cifratura senza rischi pratici di ripetizione. Nel progetto è usato per cifrare i token di accesso agli store \term{Shopify} salvati nel database.
