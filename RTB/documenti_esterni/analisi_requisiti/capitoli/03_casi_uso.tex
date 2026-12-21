@@ -123,7 +123,7 @@ I casi d'uso di quest'area riguardano l'accesso alla piattaforma tramite Google,
     \end{enumerate}
     \item \textbf{User story associata:} Come utente voglio che il sistema riconosca automaticamente la mia organizzazione al termine dell'accesso per operare nel corretto ambiente di lavoro.
 \end{itemize}
-
+\iffalse Da valutare se accorpare o lasciarli
 \subsubsection{UC1.3 - Visualizzazione errore di autenticazione}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente non autenticato;
@@ -166,7 +166,7 @@ I casi d'uso di quest'area riguardano l'accesso alla piattaforma tramite Google,
     \end{enumerate}
     \item \textbf{User story associata:} Come utente non autorizzato voglio ricevere un avviso esplicito se il mio account Google non è associato ad alcuna organizzazione abilitata.
 \end{itemize}
-
+\fi
 \subsubsection{UC2 - Disconnessione dal sistema (Logout)}
 
 \begin{itemize}
@@ -247,7 +247,7 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
     \end{itemize}
     \item \textbf{User story associata:} Come tecnico voglio che il sistema verifichi subito le credenziali dello store per sapere se il collegamento è andato a buon fine.
 \end{itemize}
-
+\iffalse Da verificare se accorpare
 \subsubsection{UC3.2 - Visualizzazione errore credenziali non valide}
 \begin{itemize}
     \item \textbf{Attore principale:} Tecnico;
@@ -261,7 +261,8 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
     \end{enumerate}
     \item \textbf{User story associata:} Come tecnico voglio sapere se le credenziali o l'indirizzo dello store sono errati per poterli correggere.
 \end{itemize}
-
+\fi
+% UC da valutare se accorpare
 \subsubsection{UC3.3 - Visualizzazione avviso copertura permessi parziale}
 % DA VALIDARE con Halue: permessi minimi e comportamento in caso di permessi mancanti (avviso o blocco)
 \begin{itemize}
@@ -385,7 +386,7 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
     \end{itemize}
     \item \textbf{User story associata:} Come admin voglio rimuovere uno store da Sonar quando non serve più analizzarlo.
 \end{itemize}
-
+\iffalse Da vedere se accorpare
 \subsubsection{UC6.1 - Negazione rimozione store durante scansione}
 \begin{itemize}
     \item \textbf{Attore principale:} Admin;
@@ -399,7 +400,7 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
     \end{enumerate}
     \item \textbf{User story associata:} Come admin voglio che il sistema impedisca la rimozione di uno store quando è in corso una scansione.
 \end{itemize}
-
+\fi
 \subsection{Scansione dello store}
 I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, avviata manualmente dall'utente o automaticamente dal Temporizzatore, e le notifiche sul suo esito. Ogni scansione completata produce uno \textit{snapshot} datato e immutabile.
 
@@ -472,7 +473,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio che la scansione raccolga e analizzi tutte le informazioni disponibili sullo store, segnalando ciò che non è riuscita ad analizzare, per potermi fidare della documentazione prodotta.
 \end{itemize}
-
+\iffalse vedere se accorpare
 \subsubsection{UC7.2 - Visualizzazione errore scansione già in corso}
 % DA VALIDARE con Halue: possibilita' e fattibilita' di interrompere una scansione in corso
 \begin{itemize}
@@ -501,7 +502,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, av
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere se le credenziali dello store non sono più valide per poterle aggiornare.
 \end{itemize}
-
+\fi
 \subsubsection{UC8 - Esecuzione scansione pianificata}
 
 \begin{figure}[htbp]
@@ -659,7 +660,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio consultare e filtrare l'elenco di tutto ciò che è presente nello store per trovare rapidamente ciò che mi interessa.
 \end{itemize}
-
+%Da valutare
 \subsubsection{UC12.1 - Visualizzazione famiglie di risorse non acquisite}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -701,7 +702,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere da cosa dipende un'entità e chi la utilizza, distinguendo ciò che è stato letto da ciò che è stato dedotto, per decidere se posso modificarla o rimuoverla.
 \end{itemize}
-
+%Da valutare
 \subsubsection{UC13.1 - Visualizzazione informazioni non acquisite di un'entità}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -765,7 +766,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio poter rigenerare la descrizione di un'entità quando quella esistente non è più adeguata.
 \end{itemize}
-
+\iffalse
 \subsubsection{UC14.2 - Visualizzazione errore servizio di generazione non disponibile}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -779,7 +780,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere perché non è stato possibile generare una descrizione, per riprovare in un secondo momento.
 \end{itemize}
-
+\fi
 \subsubsection{UC15 - Gestione annotazioni su un'entità}
 \begin{figure}[H]
     \centering
@@ -823,7 +824,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio che il sistema mi chieda conferma prima di eliminare un'annotazione.
 \end{itemize}
-
+%Da valutare
 \subsubsection{UC15.2 - Annotazione su entità non più presente}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -865,7 +866,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere cosa smetterebbe di funzionare se rimuovessi un'entità, per pianificare la pulizia dello store senza rischi.
 \end{itemize}
-
+%Da valutare
 \subsubsection{UC16.1 - Visualizzazione assenza di entità dipendenti}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -879,7 +880,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere se un'entità non è usata da nient'altro, tenendo conto di cosa il sistema non ha potuto analizzare.
 \end{itemize}
-
+%Da valutare
 \subsubsection{UC16.2 - Visualizzazione avviso stima incompleta}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -952,7 +953,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere le evidenze di una segnalazione per verificare che sia corretta prima di intervenire sullo store.
 \end{itemize}
-
+%Da valutare
 \subsubsection{UC18.1 - Visualizzazione avviso evidenze incomplete}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -1089,7 +1090,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio confrontare due \textit{snapshot} per sapere cosa è stato aggiunto, rimosso o modificato nello store.
 \end{itemize}
-
+%Da valutare
 \subsubsection{UC22.1 - Visualizzazione avviso confronto non attendibile}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -1151,7 +1152,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio esportare la documentazione dello store per condividerla con chi non ha accesso a Sonar.
 \end{itemize}
-
+\iffalse
 \subsubsection{UC23.1 - Visualizzazione errore di esportazione}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -1165,7 +1166,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio essere informato se l'esportazione della documentazione non va a buon fine, in modo da poter ripetere l'operazione.
 \end{itemize}
-
+\fi
 \subsubsection{UC24 - Esportazione del grafo}
 \begin{figure}[H]
     \centering
@@ -1192,7 +1193,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio esportare il grafo in un formato strutturato per elaborarlo con altri strumenti.
 \end{itemize}
-
+\iffalse
 \subsubsection{UC24.1 - Visualizzazione errore di esportazione del grafo}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -1206,7 +1207,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio essere informato se l'esportazione del grafo non va a buon fine, in modo da poter ripetere l'operazione.
 \end{itemize}
-
+\fi
 \subsection{Amministrazione e tracciabilità}
 I casi d'uso di quest'area riguardano le funzionalità riservate all'amministratore dell'organizzazione per il monitoraggio e la tracciabilità delle operazioni svolte su \textbf{Sonar}.
 
