@@ -4,7 +4,7 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "Utente non autenticato" as Guest
-actor "Utente autenticato" as AuthUser
+actor "Utente base" as AuthUser
 actor "Google" as Google <<sistema esterno>>
 
 rectangle "Sonar" {

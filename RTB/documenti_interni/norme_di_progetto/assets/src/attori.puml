@@ -1,0 +1,9 @@
+@startuml attore
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+left to right direction
+
+actor "Attore" as UNA
+
+@enduml

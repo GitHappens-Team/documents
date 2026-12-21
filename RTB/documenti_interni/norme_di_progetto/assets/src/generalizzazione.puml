@@ -1,0 +1,6 @@
+@startuml generalizzazione
+skinparam shadowing false
+actor "Attore specifico" as A1
+actor "Attore generico" as A2
+A1 --|> A2
+@enduml

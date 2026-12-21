@@ -1,0 +1,12 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as Base
+actor "Tecnico" as Tecnico
+actor "Admin" as Admin
+
+Tecnico -up-|> Base
+Admin -up-|> Tecnico
+@enduml

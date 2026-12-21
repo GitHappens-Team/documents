@@ -1,0 +1,9 @@
+@startuml associazione
+skinparam shadowing false
+left to right direction
+actor "Attore" as A
+rectangle "Nome sistema" {
+    usecase "UCx - Titolo caso d'uso" as UC
+}
+A -- UC
+@enduml

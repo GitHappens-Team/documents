@@ -1,0 +1,6 @@
+@startuml inclusione
+skinparam shadowing false
+usecase "UCx - Caso d'uso\nincludente" as UC1
+usecase "UCy - Caso d'uso\nincluso" as UC2
+UC1 .> UC2 : <<include>>
+@enduml

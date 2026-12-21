@@ -261,7 +261,7 @@ A sua volta, tale commit scatena il deployment del sito web.
 
 #### Automazioni nel dettaglio
 
-Le automazioni sono definite nel workflow `.github/workflows/build.yml` (nome: _Build documenti_) e nello script `.github/scripts/metadata.py`. Il workflow è composto da due job in sequenza: `build` e `publish`.
+Le automazioni sono definite nel workflow `.github/workflows/build.yml` (nome: _Build documenti_) e negli script `.github/scripts/metadata.py` e `.github/scripts/gulpease.py`. Il workflow è composto da due job in sequenza: `build` e `publish`.
 
 ##### Job `build`
 
@@ -269,12 +269,13 @@ Si attiva ad ogni `push`, ad ogni `pull_request` e manualmente (`workflow_dispat
 
 1. **Checkout con history completa** (`fetch-depth: 0`): serve a `metadata.py` per ricostruire la storia di ogni documento.
 2. **Ricerca dei documenti**: ogni cartella contenente un file `main.tex` (escluso `.latex`, che contiene solo il template) è considerata un documento.
-3. **Compilazione**: ogni documento viene compilato in un container Docker `texlive/texlive:latest` con `latexmk -pdf -halt-on-error`, con la cartella `.latex` aggiunta al percorso di ricerca (`TEXINPUTS`) per trovare `gh.cls` e le immagini del team. **Un errore di compilazione in un solo documento fa fallire l'intera build.** Il risultato è `out/content/<percorso>/<nome_cartella>.pdf`.
-4. **Metadati**: se la cartella contiene un `metadata.json`, `metadata.py` ne produce la versione finale da pubblicare (vedi sotto).
-5. **PDF precompilati**: i PDF già presenti nel repository (e.g. verbali firmati da stakeholder esterni al team) vengono copiati così come sono, con il relativo `metadata.json`. Valgono due regole:
+3. **Indice di Gulpease**: `gulpease.py` calcola la leggibilità di ogni documento e la riporta nel riepilogo dell'esecuzione (vedi sotto). Non fa mai fallire la build.
+4. **Compilazione**: ogni documento viene compilato in un container Docker `texlive/texlive:latest` con `latexmk -pdf -halt-on-error`, con la cartella `.latex` aggiunta al percorso di ricerca (`TEXINPUTS`) per trovare `gh.cls` e le immagini del team. **Un errore di compilazione in un solo documento fa fallire l'intera build.** Il risultato è `out/content/<percorso>/<nome_cartella>.pdf`.
+5. **Metadati**: se la cartella contiene un `metadata.json`, `metadata.py` ne produce la versione finale da pubblicare (vedi sotto).
+6. **PDF precompilati**: i PDF già presenti nel repository (e.g. verbali firmati da stakeholder esterni al team) vengono copiati così come sono, con il relativo `metadata.json`. Valgono due regole:
    - se la cartella contiene anche un `main.tex`, il PDF è ignorato (con un _warning_), perché prevale il sorgente;
    - in ogni cartella è ammesso **un solo** PDF, altrimenti la build fallisce.
-6. **Artifact**: la cartella `out/content` è caricata come _artifact_ `content`, scaricabile dalla pagina dell'esecuzione della _GitHub Action_ (utile per rivedere i PDF di una PR prima del merge).
+7. **Artifact**: la cartella `out/content` è caricata come _artifact_ `content`, scaricabile dalla pagina dell'esecuzione della _GitHub Action_ (utile per rivedere i PDF di una PR prima del merge).
 
 ##### Metadati generati (`metadata.py`)
 
@@ -285,6 +286,39 @@ Lo script parte dal `metadata.json` della cartella e aggiunge, ricavandoli dalla
 
 Le modifiche al solo `metadata.json` e i semplici spostamenti di file non contano come modifiche al documento.
 I campi già presenti nel `metadata.json` scritto a mano (e.g. `version`, `important`) hanno la precedenza: `createdAt` e `approved` non vanno quindi inseriti manualmente, a meno di volerne forzare il valore.
+
+##### Indice di Gulpease (`gulpease.py`)
+
+Lo script calcola l'indice di leggibilità di Gulpease (metrica `MPC-IG` del _Piano di Qualifica_) per ogni documento:
+
+```text
+G = 89 + (300 · frasi − 10 · lettere) / parole
+```
+
+Viene contato solo il testo narrativo, a partire dal primo `\section`: restano fuori intestazione, registro delle modifiche, titoli, didascalie, tabelle, figure, formule, URL e `\texttt`. Degli altri comandi (e.g. `\textbf`, `\term`) si conserva il testo.
+
+- **parola**: sequenza di caratteri senza spazi con almeno una lettera o una cifra (`dell'analisi` è una sola parola);
+- **lettere**: solo i caratteri alfabetici, accentati compresi (le cifre no);
+- **frase**: termina con `.`, `!` o `?`; se la punteggiatura manca, la chiude la fine di una voce di elenco (`\item`) o di un paragrafo. Tabelle, figure e formule su riga propria chiudono il paragrafo. I punti di abbreviazioni (e.g., ecc., Prof., S.r.l.), iniziali (T. Vardanega) e numeri (12.845,00) non chiudono la frase.
+
+Il valore da riportare nel cruscotto è la riga **Aggregato RTB**, che somma frasi, parole e lettere dei documenti in `RTB/` (Glossario escluso, per la sua struttura a voci brevi). Gli altri documenti sono mostrati ma non entrano nell'aggregato.
+
+Uso, dalla root del repository:
+
+```bash
+python3 .github/scripts/gulpease.py                         # tutti i documenti del working tree
+python3 .github/scripts/gulpease.py --chapters <cartella>   # una riga per ogni capitolo
+python3 .github/scripts/gulpease.py --dump <cartella>       # testo contato, un'unità per riga con le sue frasi
+python3 .github/scripts/gulpease.py --rev <commit>          # sorgenti di un commit, senza toccare il working tree
+```
+
+La rilevazione di fine sprint si fa sull'ultimo commit di `main` del periodo, e.g. per lo Sprint 1 (chiuso il 24/11/2026):
+
+```bash
+python3 .github/scripts/gulpease.py --rev "$(git rev-list -1 --first-parent --before='2026-11-25 00:00' origin/main)"
+```
+
+In CI lo step _Indice di Gulpease_ del job `build` scrive la tabella nel riepilogo dell'esecuzione (_Summary_) e segnala con un _warning_ i documenti dell'aggregato sotto la soglia accettabile (40).
 
 ##### Job `publish`
 

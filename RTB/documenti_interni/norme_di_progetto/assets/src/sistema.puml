@@ -1,0 +1,6 @@
+@startuml sistema
+skinparam shadowing false
+rectangle "Nome sistema" {
+    usecase "UCx - Titolo caso d'uso" as UC
+}
+@enduml
