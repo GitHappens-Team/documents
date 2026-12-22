@@ -1,9 +1,9 @@
 {
 	"title": "Norme di progetto",
-	"description": "",
+	"description": "Norme operative, metodologie di lavoro, standard di qualità e strumenti adottati dal gruppo Git Happens per il progetto Sonar.",
 	"important": true,
 	"version": {
-		"version": "0.1.5",
-		"atTimestamp": "2026-12-17T00:00:00Z"
+		"version": "0.1.6",
+		"atTimestamp": "2026-12-21T00:00:00Z"
 	}
 }

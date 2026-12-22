@@ -6,8 +6,8 @@ I processi di supporto includono l'insieme delle attività che sostengono e affi
 
 \subsubsection{Introduzione}
 Il processo di documentazione ha lo scopo primario di formalizzare, strutturare e mantenere tutte le informazioni prodotte dai processi del ciclo di vita del software adottati dal gruppo \textit{Git Happens}. \\
-In conformità con lo standard ISO/IEC 12207:1995, ogni attività svolta dal team deve essere adeguatamente pianificata, tracciata e registrata, al fine di garantire trasparenza, continuità operativa, manutenibilità e supporto al processo di valutazione della qualità. \\
-\\
+In conformità con lo standard ISO/IEC 12207:1995, ogni attività svolta dal team deve essere adeguatamente pianificata, tracciata e registrata, al fine di garantire trasparenza, continuità operativa, manutenibilità e supporto al processo di valutazione della qualità.
+
 \noindent La documentazione costituisce il principale mezzo di comunicazione formale del team, consentendo la piena comprensione delle decisioni e delle soluzioni adottate anche senza richiedere una costante mediazione orale, tracciando un chiaro confine tra creatività progettuale e disciplina metodologica. \\
 Gli obiettivi perseguiti da questo processo comprendono:
 \begin{itemize}
@@ -15,8 +15,8 @@ Gli obiettivi perseguiti da questo processo comprendono:
     \item Raccogliere e formalizzare norme operative condivise che agevolino e guidino i membri del team durante la stesura dei testi;
     \item Garantire la trasparenza e la verificabilità dei processi produttivi, attestando il raggiungimento della qualità attesa.
 \end{itemize}
-\noindent Il gruppo adotta la filosofia \textit{Documentation as Code}, trattando i documenti con il medesimo rigore riservato al codice sorgente. \\
-\\
+\noindent Il gruppo adotta la filosofia \textit{Documentation as Code}, trattando i documenti con il medesimo rigore riservato al codice sorgente.
+
 Tutti i documenti formali vengono redatti mediante il sistema di composizione tipografica \LaTeX{} e versionati all'interno del repository GitHub del team, assicurando rigore stilistico, controllo di versione e pubblicazione automatizzata. \\
 Il ciclo di vita di ciascun documento vede la cooperazione strutturata di tre ruoli distinti: il \textit{Redattore} per la stesura, il \textit{Verificatore} per il controllo di qualità e il \textit{Responsabile} per l'approvazione formale.
 
@@ -84,25 +84,28 @@ La convenzione di naming ufficiale è la seguente:
 \end{center}
 dove:
 \begin{itemize}
-    \item \textbf{KEY}: rappresenta la chiave del progetto Jira di riferimento (ad esempio \texttt{SWE} per l'amministrazione e la documentazione del team);
+    \item \textbf{KEY}: rappresenta la chiave dello spazio Jira di riferimento (\texttt{SWE} per l'amministrazione e la documentazione del team, \texttt{C8} per lo spazio \textit{Sonar} dedicato al prodotto);
     \item \textbf{NUMBER}: è il numero identificativo progressivo della issue su Jira;
     \item \textbf{DESC}: è una descrizione sintetica del task in formato minuscolo, con le parole separate da trattini alti (\texttt{-}).
 \end{itemize}
-\emph{Esempio}: \texttt{SWE-37-bootstrap-del-way-of-working}. \\
-\\
+\emph{Esempio}: \texttt{SWE-37-bootstrap-del-way-of-working}.
+
 L'utilizzo dell'estensione ufficiale di Atlassian per VS Code consente di automatizzare la creazione del branch e la corretta applicazione di questa convenzione direttamente dall'interfaccia di sviluppo.
 
 \paragraph{Struttura della repository e convenzione delle cartelle}~\\[0.15cm]
-La repository ufficiale della documentazione (\url{https://github.com/GitHappens-Team/documents}) adotta una struttura a directory rigidamente normata per separare i materiali di candidatura, i verbali, le norme di gruppo e i manufatti relativi alle milestone di progetto:
+La repository della documentazione (\url{https://github.com/GitHappens-Team/documents}) adotta una struttura a directory normata per separare automazioni, template, verbali e manufatti di progetto:
 \begin{itemize}
-    \item \texttt{candidatura/}: raccoglie la documentazione prodotta nella fase iniziale di valutazione e presentazione dei capitolati;
-    \item \texttt{verbali/}: suddivisa nelle sottocartelle \texttt{esterni} e \texttt{interni}, archivia i verbali ufficiali delle riunioni denominati secondo il formato standard \texttt{AAAA-MM-DD.tex};
-    \item \texttt{RTB/}: cartella dedicata ai documenti formali della fase di \emph{Requirements and Technology Baseline} (Analisi dei Requisiti, Piano di Progetto, Piano di Qualifica, Norme di Progetto e Glossario) sottoposti a verifica e valutazione per le milestone. I relativi contenuti evolvono e vengono integrati all'interno di branch di sviluppo dedicati prima del merge sul ramo principale.
+    \item \texttt{.github/}: workflow su GitHub Actions (\texttt{Build documenti}, \texttt{Glossary PR} e \texttt{Glossary full check}) e script Python di supporto (\texttt{gulpease.py}, \texttt{metadata.py}, \texttt{glossary.py} e \texttt{glossary\_\allowbreak suggestions.py});
+    \item \texttt{.latex/}: classe tipografica di gruppo \texttt{gh.cls}, risorse grafiche comuni e template di base per i verbali;
+    \item \texttt{candidatura/}: documentazione prodotta nella fase iniziale di valutazione dei capitolati e candidatura;
+    \item \texttt{emails/}: archivio delle comunicazioni formali via posta elettronica;
+    \item \texttt{verbali/}: suddivisa nelle sottocartelle \texttt{interni/} ed \texttt{esterni/}, organizza ogni verbale in una cartella dedicata \texttt{AAAA-MM-GG/} contenente i sorgenti \LaTeX{} (\texttt{main.tex}, \texttt{capitoli/}) e \texttt{metadata.json}, oppure il solo PDF firmato (\texttt{VE\_AAAAMMGG.pdf}) e \texttt{metadata.json} per i verbali esterni approvati dal proponente;
+    \item \texttt{RTB/}: documenti formali della fase \emph{Requirements and Technology Baseline}, suddivisi in \texttt{documenti\_interni/} (\textit{Norme di Progetto} e \textit{Glossario}) e \texttt{documenti\_esterni/} (\textit{Analisi dei Requisiti}, \textit{Piano di Progetto} e \textit{Piano di Qualifica}).
 \end{itemize}
 
 \paragraph{Nominazione dei file e struttura della documentazione}~\\[0.15cm]
-La stesura e la pubblicazione della documentazione seguono uno standard organizzativo basato su cartelle dedicate all'interno della repository di progetto (ad esempio, la suddivisione temporale o tipologica per i verbali in \texttt{verbali/esterni/yyyy-mm-dd} o \texttt{verbali/interni/yyyy-mm-dd}). \\
-\\
+La stesura e la pubblicazione della documentazione seguono uno standard organizzativo basato su cartelle dedicate all'interno della repository di progetto (ad esempio \path{verbali/interni/AAAA-MM-GG/} oppure \path{verbali/esterni/AAAA-MM-GG/}).
+
 Per quanto riguarda i file sorgente e gli asset correlati, valgono le seguenti regole:
 \begin{itemize}
     \item \textbf{File principale}: ogni documento deve essere strutturato attorno a un file radice denominato \texttt{main.tex};
@@ -113,8 +116,8 @@ Per quanto riguarda i file sorgente e gli asset correlati, valgono le seguenti r
 
 \subsubsection{Versionamento}
 \label{sec:versionamento}
-Il gruppo \textbf{Git Happens} adotta regole uniformi per la numerazione delle versioni documentali e per i messaggi di commit sul codice sorgente, con l'obiettivo di garantire tracciabilità e coerenza nell'evoluzione dei manufatti di progetto. \\
-\\
+Il gruppo \textbf{Git Happens} adotta regole uniformi per la numerazione delle versioni documentali e per i messaggi di commit sul codice sorgente, con l'obiettivo di garantire tracciabilità e coerenza nell'evoluzione dei manufatti di progetto.
+
 Per il \textbf{Registro delle Modifiche} di tutti i documenti di progetto, i numeri di versione seguono il formato a tre cifre \texttt{X.Y.Z}, attribuendo a ciascun campo un significato univoco:
 \begin{itemize}
     \item \textbf{Cifra \textit{Z} (Bozza e modifiche)}: viene incrementata dal Redattore ad ogni stesura, integrazione di contenuto o modifica del documento;
@@ -122,10 +125,11 @@ Per il \textbf{Registro delle Modifiche} di tutti i documenti di progetto, i num
     \item \textbf{Cifra \textit{X} (Approvazione formale e rilascio)}: viene incrementata esclusivamente dal Responsabile di Progetto nel momento dell'approvazione formale e definitiva del documento pronto per il rilascio.
 \end{itemize}
 
-\noindent Per quanto concerne il codice sorgente e la contribuzione alle repository, il team adotta la convenzione dei \emph{semantic commit messages} (messaggi di commit semantici scritti in lingua inglese). \\
-I messaggi devono esplicitare chiaramente la natura dell'operazione attraverso prefissi standardizzati quali:
+\noindent Per quanto concerne il codice sorgente e la contribuzione alle repository, il team adotta la convenzione dei \emph{semantic commit messages} (messaggi di commit semantici scritti in lingua inglese) nel formato \texttt{tipo(scope): descrizione}, dove lo \texttt{scope} tra parentesi è opzionale e indica il modulo o l'ambito interessato (es. \texttt{fix(web): ...}, \texttt{docs: ...}). \\
+I prefissi standardizzati adottati dal gruppo sono:
 \begin{itemize}
     \item \texttt{feat}: sviluppo o implementazione di una nuova funzionalità del progetto;
+    \item \texttt{fix}: correzione di difetti, bug o anomalie nel codice o nella configurazione;
     \item \texttt{docs}: creazione o aggiornamento della documentazione;
     \item \texttt{chore}: attività di manutenzione, installazione di pacchetti, pulizia o organizzazione delle cartelle;
     \item \texttt{refactor}: modifiche strutturali del codice che non alterano le funzionalità esterne;
@@ -164,9 +168,9 @@ Il controllo sulla copertura terminologica è affidato allo script \texttt{.gith
 \noindent I termini che non devono essere proposti dal sistema (quali sigle societarie, chiavi Jira o intestazioni di tabella) sono registrati, uno per riga, nel file \texttt{RTB/\allowbreak documenti\_interni/\allowbreak glossario/\allowbreak gl-ignore.txt}. Spetta all'Amministratore (o al Responsabile negli sprint in cui tale ruolo non sia assegnato) valutare le segnalazioni prodotte, integrando nel \textit{Glossario} le voci o gli alias effettivamente mancanti e aggiungendo in \texttt{gl-ignore.txt} i falsi positivi ricorrenti.
 
 \subsubsection{Procedura di approvazione}
-L'approvazione è l'atto formale con cui il \textbf{Responsabile di Progetto} autorizza il rilascio di un documento, sancendo il raggiungimento di una \textbf{baseline}. Nel corso del progetto possono esistere molteplici milestone, corrispondenti alle chiusure di sprint, alle revisioni di avanzamento quali RTB e PB, oppure al rilascio ufficiale dei verbali. Ciascuna di esse può essere concretizzata da una baseline, ovvero una versione approvata del prodotto di lavoro.  \\
-\\
-L'approvazione va tenuta nettamente distinta sia dalla \textbf{verifica} sia dalla \textbf{validazione}: la verifica accerta la correttezza tecnica, formale e stilistica dell'artefatto ed è condotta da un Verificatore indipendente dagli autori con consolidamento della cifra \textit{Y}; la validazione accerta che il prodotto finale soddisfi le attese del committente e del proponente; l'approvazione, invece, è un atto gestionale di competenza esclusiva del Responsabile, successivo all'esito positivo della verifica, che porta la versione del documento a \texttt{X.0.0}.
+L'approvazione è l'atto formale con cui il \textbf{Responsabile di Progetto} autorizza il rilascio di un documento, sancendo il raggiungimento di una \textbf{baseline}. Nel corso del progetto possono esistere molteplici milestone, corrispondenti alle chiusure di sprint, alle revisioni di avanzamento quali RTB e PB, oppure al rilascio ufficiale dei verbali. Ciascuna di esse può essere concretizzata da una baseline, ovvero una versione approvata del prodotto di lavoro.
+
+L'approvazione va tenuta nettamente distinta sia dalla \textbf{verifica} sia dalla \textbf{validazione}: la verifica accerta la correttezza tecnica, formale e stilistica dell'artefatto ed è condotta da un Verificatore indipendente dagli autori con consolidamento della cifra \textit{Y}; la validazione accerta che il prodotto finale soddisfi le attese dell'azienda proponente; l'approvazione, invece, è un atto gestionale di competenza esclusiva del Responsabile, successivo all'esito positivo della verifica, che porta la versione del documento a \texttt{X.0.0}.
 
 \paragraph{Iter operativo di approvazione}~\\[0.15cm]
 La procedura di approvazione di un documento nel repository \texttt{documents} si articola nei seguenti passi:
@@ -196,8 +200,8 @@ Per la revisione umana, il gruppo adotta due tecniche di lettura complementari f
 
 \noindent Alla revisione umana si affiancano i controlli automatici eseguiti in Continuous Integration tramite GitHub Actions:
 \begin{itemize}
-    \item nel repository \texttt{documents}, il workflow \texttt{Build documenti} verifica ad ogni push e Pull Request la compilazione \LaTeX{} di tutti i sorgenti tramite \texttt{latexmk} con blocco in caso di errore, mentre il workflow \texttt{Glossary PR} segnala sulle Pull Request che modificano file \texttt{.tex} eventuali termini mancanti;
-    \item nel repository \texttt{PoC}, il workflow \texttt{CI} esegue ad ogni push e Pull Request nel job \texttt{Verify} l'installazione deterministica delle dipendenze con \texttt{pnpm install {-}{-}frozen-lockfile}, il controllo di stile e regole di codifica con \texttt{pnpm lint}, il controllo statico dei tipi con \texttt{pnpm typecheck} e la verifica di compilazione con \texttt{pnpm build}.
+    \item nel repository \texttt{documents}, il workflow \texttt{Build documenti} calcola ad ogni push e Pull Request l'\textit{Indice di Gulpease} sui sorgenti \LaTeX{} tramite \texttt{.github/scripts/gulpease.py} (con segnalazione sotto soglia 40), applica la marcatura automatica del \textit{Glossario} e verifica la compilazione di tutti i documenti tramite \texttt{latexmk} con blocco in caso di errore; il workflow \texttt{Glossary PR} segnala inoltre sulle Pull Request che modificano file \texttt{.tex} eventuali termini mancanti;
+    \item nel repository \texttt{PoC}, il workflow \texttt{CI} esegue ad ogni push e Pull Request nel job \texttt{Verify} l'installazione deterministica delle dipendenze con \texttt{pnpm install {-}{-}frozen-lockfile}, il controllo di stile e regole di codifica con \texttt{pnpm lint}, il controllo statico dei tipi con \texttt{pnpm typecheck}, l'esecuzione della suite di test con \texttt{pnpm test} e la verifica di compilazione con \texttt{pnpm build}; sui push nel ramo \texttt{main}, il job successivo \texttt{Migrate database} applica automaticamente le migrazioni del database con \texttt{pnpm db:migrate}.
 \end{itemize}
 
 \subsubsection{Procedure di verifica per documenti e codice}
@@ -208,33 +212,47 @@ Sul piano operativo, il gruppo differenzia le modalità di verifica in base alla
 \end{itemize}
 
 \subsubsection{Testing}
-L'obiettivo del testing è assicurare il corretto funzionamento delle componenti sviluppate, verificando che producano i risultati attesi. Le attività di test si articolano in:
+L'obiettivo del testing è assicurare il corretto funzionamento delle componenti sviluppate, verificando che producano i risultati attesi. Le attività di prova si articolano in:
 \begin{itemize}
-    \item \textbf{Test di unità}: progettati per verificare singole unità di codice (funzioni, componenti o metodi) in modo isolato. Per separare l'unità dalle dipendenze esterne vengono impiegati oggetti simulati quali \textit{mock} e \textit{stub}. Vige l'obiettivo di massimizzare la copertura strutturale del codice.
-    \item \textbf{Test di integrazione}: mirano a verificare la sinergia e la corretta interazione tra le diverse unità di codice quando vengono combinate.
-    \item \textbf{Test di sistema}: verificano l'intero software rispetto ai requisiti specificati, simulando l'esperienza completa dell'utente attraverso test \textit{End-to-End}.
+    \item \textbf{Test di unità} (\texttt{TU}): progettati per verificare singole unità di codice (funzioni, componenti o moduli) in modo isolato tramite \textit{mock} e \textit{stub}, con l'obiettivo di massimizzare la copertura strutturale del codice;
+    \item \textbf{Test di integrazione} (\texttt{TI}): mirano a verificare la corretta interazione tra più moduli combinati e con i servizi esterni;
+    \item \textbf{Test di sistema} (\texttt{TS}): verificano l'intero sistema rispetto ai requisiti definiti nell'\textit{Analisi dei Requisiti}, includendo prove \textit{End-to-End} sull'interfaccia utente;
+    \item \textbf{Test di accettazione} (\texttt{TA}): attività di collaudo condotta con l'azienda proponente per dimostrare il soddisfacimento dei criteri di accettazione del capitolato;
+    \item \textbf{Test di regressione}: riesecuzione automatica della suite di test in CI ad ogni modifica, per accertare che nuovi interventi non compromettano funzionalità già verificate.
+\end{itemize}
+
+\needspace{5\baselineskip}
+\paragraph{Codifica e stato dei test}~\\[0.15cm]
+Ciascun caso di test documentato nel \textit{Piano di Qualifica} è identificato in modo univoco tramite la sintassi \texttt{T[Categoria]-[Numero]}, dove il prefisso indica la tipologia di prova (\texttt{TU}, \texttt{TI}, \texttt{TS} o \texttt{TA}) e il numero è progressivo a due cifre. Ogni caso è associato a uno dei seguenti stati:
+\begin{itemize}
+    \item \texttt{NI} (\textit{Non implementato}): caso di test specificato ma non ancora implementato o eseguito;
+    \item \texttt{S} (\textit{Superato}): esecuzione terminata con esito conforme al criterio di validazione atteso;
+    \item \texttt{NS} (\textit{Non superato}): esecuzione che ha evidenziato uno scostamento rispetto all'esito atteso.
 \end{itemize}
 
 \subsubsection{Strumenti a supporto}
-Il team adotta framework dedicati (come \textbf{Vitest} per i test di unità e integration, e \textbf{Playwright} per i test E2E), la cui integrazione nella pipeline di Continuous Integration su GitHub Actions viene introdotta progressivamente a supporto dell'esecuzione automatica dei test sulle Pull Request.
+Il team adotta \textbf{Vitest} per i test di unità e di integrazione — già integrato nella pipeline CI del repository \texttt{PoC} tramite il comando \texttt{pnpm test} — affiancato da \textbf{MSW} (\textit{Mock Service Worker}) per la simulazione deterministica delle chiamate verso le API Shopify e da \textbf{Playwright} per i test \textit{End-to-End} di sistema.
+
 \subsection{Validazione}
-La validazione consiste nella dimostrazione oggettiva che il prodotto finale risponda alle esigenze reali del committente e dell'azienda proponente Halue S.r.l. SB. \\
-Tale processo si realizza attraverso sessioni di riscontro periodico (come i SAL bisettimanali) e l'esecuzione di test di accettazione mirati a verificare il soddisfacimento dei requisiti funzionali e di qualità definiti nel Piano di Qualifica.
+In conformità allo standard ISO/IEC 12207:1995, la validazione è il processo di supporto che agisce a fine progetto per confermare, tramite esame ed evidenze oggettive, che il prodotto finale \textbf{Sonar} soddisfi le aspettative dell'azienda proponente Halue S.r.l. SB e gli usi previsti dal capitolato \textbf{C8}.
+
+Nel modello a V, la validazione si colloca al livello più alto a fronte del capitolato d'appalto e si concretizza nell'attività finale di \textbf{collaudo} con il proponente, condotta mediante i \textbf{test di accettazione} (\texttt{TA}) definiti nel \textit{Piano di Qualifica} (avvalendosi di analisi statica, prove dinamiche e dimostrazioni dal vivo). Le attività di verifica svolte lungo le baseline intermedie preparano il successo della validazione finale, riducendo il rischio di difetti in fase di consegna.
 
 \subsection{Gestione della configurazione}
 \subsubsection{Introduzione}
 La gestione della configurazione disciplina il controllo e la tracciabilità di ogni elemento di configurazione (Configuration Item) del progetto. \\
-Le attività di tracciamento operativo si basano sulla sinergia tra l'Issue Tracking System di Jira (fonte di verità per la pianificazione e lo stato dei task) e GitHub (per il controllo di versione del codice e dei documenti). \\
-\\
+Le attività di tracciamento operativo si basano sulla sinergia tra l'Issue Tracking System di Jira (fonte di verità per la pianificazione e lo stato dei task) e GitHub (per il controllo di versione del codice e dei documenti).
+
 La gestione dei flussi di lavoro adotta il modello \emph{GitHub flow}, garantendo che ogni modifica sia isolata in appositi branch, sottoposta a revisione paritaria tramite Pull Request e validata da controlli automatici prima dell'incorporazione nel ramo stabile. \\
 Il coordinamento interno del team \textbf{Git Happens} e le comunicazioni esterne con il proponente completano l'infrastruttura di governo del progetto, i cui indicatori di qualità e le metriche di riferimento trovano riscontro puntuale all'interno del documento \textbf{Piano di Qualifica}.
 
 \subsubsection{Struttura della repository del Proof of Concept (PoC)}
-La repository dedicata allo sviluppo del Proof of Concept (\url{https://github.com/GitHappens-Team/PoC}) adotta una struttura a directory orientata alla modularità per la validazione delle scelte architetturali e tecnologiche del sistema:
+La repository del Proof of Concept (\url{https://github.com/GitHappens-Team/PoC}) è organizzata come un \textit{monorepo} gestito con \textbf{pnpm} (configurato in \texttt{pnpm-workspace.yaml}) e orchestrato tramite \textbf{Turborepo} (\texttt{turbo.json}). Tale struttura separa l'applicazione web dai pacchetti di dominio riutilizzabili per verificare la fattibilità tecnologica e l'integrazione dello stack individuato:
 \begin{itemize}
-    \item \texttt{src/}: raccoglie il codice sorgente dell'applicazione e dei moduli core (acquisizione e normalizzazione);
-    \item \texttt{tests/}: contiene i test automatici di unità e integrazione sviluppati per verificare il prototipo;
-    \item \texttt{supabase/}: raggruppa le migrazioni e le configurazioni del database Supabase protetto da Row Level Security (RLS);
-    \item \texttt{config/}: file di configurazione e impostazioni per i servizi di supporto;
-    \item \texttt{Dockerfile} e \texttt{docker-compose.yml}: file per la containerizzazione e l'esecuzione isolata dell'ambiente di test.
+    \item \texttt{apps/web/}: applicazione web sviluppata in \textbf{Next.js} (landing, flusso di autenticazione OAuth, pannello applicativo e route API);
+    \item \texttt{packages/}: moduli interni TypeScript condivisi dal workspace, tra cui \texttt{auth} (client Supabase SSR), \texttt{db} (schema \textbf{Drizzle ORM}, migrazioni SQL, helper \texttt{withRls} per la \textit{Row Level Security} e seed di sviluppo), \texttt{user}, \texttt{organization} (gestione tenant e ruoli), \texttt{store}, \texttt{shopify} (client GraphQL e flusso OAuth di installazione), \texttt{crypto} (cifratura a riposo con XChaCha20-Poly1305) e \texttt{brand};
+    \item \texttt{supabase/}: configurazione dello stack Supabase locale (\texttt{config.toml}) e template delle variabili d'ambiente per l'esecuzione in sviluppo tramite Docker;
+    \item \texttt{scripts/}: script di supporto per l'inizializzazione e la configurazione del workspace;
+    \item \texttt{.github/workflows/}: pipeline di integrazione continua e applicazione automatica delle migrazioni su GitHub Actions.
 \end{itemize}
+I test automatici (scritti con \textbf{Vitest}) sono collocati all'interno dei singoli pacchetti (ad esempio \texttt{packages/crypto} e \texttt{packages/shopify}) accanto al codice che verificano, mentre i file di configurazione dell'ambiente contenenti segreti (\texttt{.env}, \texttt{.env.local}) sono esclusi dal controllo di versione tramite \texttt{.gitignore}.
