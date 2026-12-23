@@ -4,7 +4,8 @@
 
 La qualità di prodotto misura le caratteristiche intrinseche del software \textbf{Sonar} realizzato dal gruppo \textbf{Git Happens} e la sua rispondenza ai requisiti definiti nell'\textit{Analisi dei Requisiti}. In conformità con la famiglia di standard \textbf{ISO/IEC 25000 (SQuaRE)} e con il modello \textbf{ISO/IEC 25010}, la qualità del software è articolata nelle tre dimensioni della \textbf{qualità interna} (attributi strutturali e statici del codice), della \textbf{qualità esterna} (comportamento del sistema durante l'esecuzione) e della \textbf{qualità in uso} (efficacia, efficienza e soddisfazione degli utenti nel contesto operativo).
 
-Le metriche di prodotto (identificate dal prefisso \texttt{MPD}) coprono tutte le otto caratteristiche del modello \textbf{ISO/IEC 25010}: adeguatezza funzionale, affidabilità, usabilità, efficienza prestazionale, compatibilità, sicurezza, manutenibilità e portabilità. Le soglie qui fissate definiscono gli obiettivi quantitativi del prodotto, la cui misurazione sistematica avverrà progressivamente durante lo sviluppo del \textit{Proof of Concept} e nella fase di realizzazione (PB).
+Le metriche di prodotto (identificate dal prefisso \texttt{MPD}) coprono tutte le otto caratteristiche del modello \textbf{ISO/IEC 25010}: adeguatezza funzionale, affidabilità, usabilità, efficienza prestazionale, compatibilità, sicurezza, manutenibilità e portabilità. Le soglie qui fissate definiscono gli obiettivi quantitativi del prodotto, la cui misurazione sistematica avverrà progressivamente durante lo sviluppo del \textit{Proof of Concept} e nella fase di realizzazione (PB). \\
+Nella fase corrente di \textbf{RTB}, il progetto è focalizzato su analisi, documentazione e \textit{Proof of Concept}: le metriche \texttt{MPD} risultano quindi in stato \texttt{N/D} (non ancora applicabili per assenza di baseline applicativa consolidata, schema multi-tenant o suite E2E completa) e entrano a regime in \textbf{PB}, ad eccezione dei controlli statici già attivi in CI sul codice integrato.
 
 \subsection{Adeguatezza funzionale}
 Le metriche di adeguatezza funzionale valutano sia la \textbf{completezza} con cui il prodotto soddisfa i requisiti individuati nell'\textit{Analisi dei Requisiti} -- che, in attesa della stesura della sezione dei requisiti dell'\textit{Analisi dei Requisiti}, sono identificati dai codici del capitolato \textbf{C8} (\texttt{RFO} funzionali obbligatori, \texttt{RFD} desiderabili, \texttt{RFOp} opzionali, \texttt{RQS} di qualità e sicurezza, \texttt{RNF} non funzionali) e dai casi d'uso \texttt{UC} dell'\textit{Analisi dei Requisiti} -- sia la \textbf{correttezza funzionale} delle rilevazioni di \textbf{Sonar}.
@@ -53,7 +54,8 @@ Le metriche di affidabilità valutano la capacità del sistema di operare senza 
     \[
         \text{RS} = \frac{S_{\text{completate con errori isolati}}}{S_{\text{eseguite con guasti simulati}}} \times 100
     \]
-    La misura si effettua su $10$ scansioni di prova in ambiente di test, con le risposte di Shopify simulate tramite \textit{MSW}. In ciascuna scansione si inietta almeno un guasto tra: errore del server su una famiglia di risorse, serie di risposte di \textit{rate limiting} (\texttt{HTTP 429} o credito di richieste esaurito) e \textit{timeout}. Una scansione conta come completata se produce lo \textit{snapshot} e registra la lacuna come copertura parziale.
+    La misura si effettua su $10$ scansioni di prova in ambiente di test, con le risposte di Shopify simulate tramite \textit{MSW}. In ciascuna scansione si inietta almeno un guasto tra: errore del server su una famiglia di risorse, serie di risposte di \textit{rate limiting} (\texttt{HTTP 429} o credito di richieste esaurito) e \textit{timeout}. Una scansione conta come completata se produce lo \textit{snapshot} e registra la lacuna come copertura parziale. \\
+    La rilevazione sistematica è prevista in fase \textbf{PB} sul connettore consolidato; in \textbf{RTB} resta \texttt{N/D} (eventuali prove sul PoC hanno valore solo esplorativo).
 \end{itemize}
 
 \begin{table}[H]
@@ -74,8 +76,9 @@ Le metriche di affidabilità valutano la capacità del sistema di operare senza 
 Le metriche di usabilità valutano la semplicità e la rapidità con cui gli utenti tecnici di riferimento (sviluppatori Shopify, architetti software e project manager tecnici) riescono a raggiungere e completare le \textbf{funzionalità primarie} di \textbf{Sonar}: avvio di una scansione, consultazione del grafo di dipendenze di un'entità o di un \textit{metafield}, ispezione delle segnalazioni attive ed esportazione del \textit{bundle} documentale.
 
 \begin{itemize}
-    \item \textbf{MPD-PMN (\textit{Profondità massima di navigazione})}: numero massimo di interazioni (\textit{click}) necessarie all'utente, a partire dalla dashboard principale, per raggiungere ed eseguire una funzionalità primaria sull'interfaccia web.
-    \item \textbf{MPD-TT (\textit{Time on Task})}: tempo medio impiegato da un utente tecnico per completare una funzionalità primaria a partire dalla dashboard principale. È rilevato una sola volta, durante la preparazione della dimostrazione del prodotto finale (PB), da almeno due componenti del gruppo che non hanno realizzato l'interfaccia: ciascuno cronometra l'esecuzione di ogni funzionalità primaria e il valore riportato è la media per funzionalità.
+    \item \textbf{MPD-PMN (\textit{Profondità massima di navigazione})}: numero massimo di interazioni (\textit{click}) necessarie all'utente, a partire dalla dashboard principale, per raggiungere ed eseguire una funzionalità primaria sull'interfaccia web.\\
+    In \textbf{RTB} è \texttt{N/D}; la misura formale si attiva in \textbf{PB} sull'interfaccia completa (eventuali riscontri su bozze/PoC sono solo informativi).
+    \item \textbf{MPD-TT (\textit{Time on Task})}: tempo medio impiegato da un utente tecnico per completare una funzionalità primaria a partire dalla dashboard principale. È rilevato una sola volta, durante la preparazione della dimostrazione del prodotto finale (PB), da almeno due componenti del gruppo che non hanno realizzato l'interfaccia: ciascuno cronometra l'esecuzione di ogni funzionalità primaria e il valore riportato è la media per funzionalità. In \textbf{RTB} risulta \texttt{N/D}.
 \end{itemize}
 
 \begin{table}[H]
@@ -99,12 +102,14 @@ Le metriche di usabilità valutano la semplicità e la rapidità con cui gli ute
 Le metriche di efficienza prestazionale monitorano sia la reattività dell'applicazione web nelle operazioni interattive sia il rispetto delle quote dei piani gratuiti dell'infrastruttura cloud (capitolato \textbf{C8}, Sezione~12 \textit{Il presidio dei consumi}, e rischio \texttt{RT-02}).
 
 \begin{itemize}
-    \item \textbf{MPD-TR (\textit{Tempo medio di risposta})}: tempo medio intercorrente tra l'invio di una richiesta sincrona dell'utente alle viste o alle API interne di Next.js e la restituzione della risposta, misurato tramite \textit{Playwright} al netto delle scansioni asincrone orchestrate mediante Vercel Workflows e di eventuali \textit{cold start} iniziali del piano \textit{Vercel Hobby}. Poiché il capitolato non fissa soglie numeriche per l'interfaccia, i valori in tabella rappresentano un obiettivo interno di qualità.
+    \item \textbf{MPD-TR (\textit{Tempo medio di risposta})}: tempo medio intercorrente tra l'invio di una richiesta sincrona dell'utente alle viste o alle API interne di Next.js e la restituzione della risposta, misurato tramite \textit{Playwright} al netto delle scansioni asincrone orchestrate mediante Vercel Workflows e di eventuali \textit{cold start} iniziali del piano \textit{Vercel Hobby}. Poiché il capitolato non fissa soglie numeriche per l'interfaccia, i valori in tabella rappresentano un obiettivo interno di qualità. \\
+    In \textbf{RTB} è \texttt{N/D}; la misura formale parte in \textbf{PB} su ambiente di staging/preview o equivalente locale a produzione.
     \item \textbf{MPD-RC (\textit{Utilizzo delle quote cloud gratuite})}: percentuale massima di consumo mensile rilevata sui limiti dei servizi gratuiti adottati (spazio e richieste database Supabase \textit{Free}, esecuzioni e step Vercel Workflows su piano \textit{Hobby}, chiamate \textit{Vercel AI Gateway} e \textit{cost budget} delle \textit{Shopify Admin GraphQL API}):
     \[
         \text{RC} = \max_{k} \left(\frac{U_k}{L_k} \times 100\right)
     \]
     dove $U_k$ è il consumo rilevato per la risorsa $k$ e $L_k$ il relativo limite del piano gratuito censito nel foglio condiviso di progetto.
+    La rilevazione mensile è attiva dal censimento delle quote sul foglio condiviso, ma l'indicatore \texttt{MPD-RC} come metrica di prodotto consolidata entra a regime in \textbf{PB} (in \textbf{RTB} resta \texttt{N/D} per i flussi completi).
 \end{itemize}
 
 \begin{table}[H]
@@ -131,6 +136,7 @@ Le metriche di compatibilità valutano l'interoperabilità del sistema con i ser
     \[
         \text{INT} = \frac{T_{\text{int, superati}}}{T_{\text{int, eseguiti}}} \times 100
     \]
+    In \textbf{RTB} è \texttt{N/D}; si attiva in \textbf{PB} con la suite di test di integrazione (\texttt{TI}) verso gli ambienti di test dei servizi esterni (con \textit{MSW} per i casi deterministici/di errore).
 \end{itemize}
 
 \begin{table}[H]
@@ -152,12 +158,15 @@ Le metriche di compatibilità valutano l'interoperabilità del sistema con i ser
 In coerenza con la caratteristica \textit{Sicurezza} dello standard \textbf{ISO/IEC 25010} e con i vincoli architetturali e di dominio di \textbf{Sonar} -- isolamento multi-tenant su Supabase, controllo degli accessi interno basato sui ruoli (\textbf{RBAC} a tre ruoli \textit{Admin}, \textit{Tecnico} e \textit{Utente base} concordato in \texttt{VE\_2026-12-02\_D04}), cifratura dei token Shopify e operatività in sola lettura -- il gruppo definisce le seguenti metriche di sicurezza.
 
 \begin{itemize}
-    \item \textbf{MPD-VC (\textit{Vulnerabilità critiche o alte})}: numero di vulnerabilità di severità critica o alta rilevate nelle dipendenze software del progetto tramite controllo automatico (\texttt{pnpm audit}) nella pipeline di CI (requisito \texttt{RNF-06}).
+    \item \textbf{MPD-VC (\textit{Vulnerabilità critiche o alte})}: numero di vulnerabilità di severità critica o alta rilevate nelle dipendenze software del progetto tramite controllo automatico (\texttt{pnpm audit}) nella pipeline di CI (requisito \texttt{RNF-06}). \\
+    In \textbf{RTB} la verifica \texttt{pnpm audit} è informativa o di presidio sul PoC; diventa vincolo/bloccante in CI a partire dalla \textbf{PB}.
     \item \textbf{MPD-RLS (\textit{Copertura delle policy RLS})}: percentuale di tabelle multi-tenant presenti nel database Supabase (PostgreSQL) protette da policy di Row Level Security attive e verificate da test automatici cross-tenant, in accordo con i requisiti \texttt{RQS-02} e \texttt{RFO-18} e le misure di mitigazione del rischio \texttt{RT-06}:
     \[
         \text{RLS} = \frac{T_{\text{protette}}}{T_{\text{multi-tenant}}} \times 100
     \]
-    \item \textbf{MPD-SL (\textit{Conformità alla sola lettura verso Shopify})}: verifica congiunta che (i) la configurazione documentata della \textit{custom app} richieda esclusivamente permessi (\textit{access scope}) di tipo \texttt{read\_*} secondo il principio di minimo privilegio (\texttt{RQS-04}) e (ii) il $100\%$ delle richieste inviate dal client verso le \textit{Shopify Admin GraphQL API} sia costituito da operazioni \texttt{query} in sola lettura, con totale assenza di operazioni \texttt{mutation} (capitolato \textbf{C8}, Sezione~8).
+    In \textbf{RTB} è \texttt{N/D} finché non sono presenti tabelle multi-tenant nello schema del database (coerentemente con quanto riportato nella Sezione~5.2).
+    \item \textbf{MPD-SL (\textit{Conformità alla sola lettura verso Shopify})}: verifica congiunta che (i) la configurazione documentata della \textit{custom app} richieda esclusivamente permessi (\textit{access scope}) di tipo \texttt{read\_*} secondo il principio di minimo privilegio (\texttt{RQS-04}) e (ii) il $100\%$ delle richieste inviate dal client verso le \textit{Shopify Admin GraphQL API} sia costituito da operazioni \texttt{query} in sola lettura, con totale assenza di operazioni \texttt{mutation} (capitolato \textbf{C8}, Sezione~8). \\
+    In \textbf{RTB} è \texttt{N/D} a livello di metrica di prodotto; la verifica formale avviene in \textbf{PB} su configurazione della \textit{custom app} e test di integrazione/sistema.
 \end{itemize}
 
 \begin{table}[H]
@@ -196,6 +205,7 @@ La separazione tra gli strati di acquisizione, normalizzazione, analisi, rilevam
     \item \textbf{MPD-DC (\textit{Dipendenze circolari})}: numero di cicli nel grafo delle importazioni tra moduli;
     \item \textbf{MPD-FO (\textit{Fan-out})}: numero massimo di moduli interni distinti importati da un singolo modulo (accoppiamento efferente). Un \textit{fan-out} elevato indica un modulo che dipende da troppe parti del sistema ed è quindi più difficile da verificare e da modificare in isolamento.
 \end{itemize}
+In \textbf{RTB} restano \texttt{N/D} come soglie di prodotto sul codice finale (mentre su \texttt{main} restano attivi i controlli statici di base già configurati in CI); l'applicazione sistematica delle soglie e delle regole \textit{dependency-cruiser} parte in \textbf{PB}.
 
 \begin{table}[H]
 \centering
@@ -228,6 +238,7 @@ Le metriche di portabilità accertano il corretto funzionamento dell'applicazion
         \text{CB} = \frac{T_{\text{E2E superati sui motori target}}}{T_{\text{E2E eseguiti sui motori target}}} \times 100
     \]
 \end{itemize}
+In \textbf{RTB} è \texttt{N/D}; entra in vigore in \textbf{PB} quando la suite E2E con \textit{Playwright} copre i flussi critici sui tre motori.
 
 \begin{table}[H]
 \centering
