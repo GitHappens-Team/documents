@@ -1,0 +1,96 @@
+\newpage
+\vspace{0.8cm}
+
+\section{Ordine del giorno}
+La riunione interna del 22 dicembre 2026 ha avuto come obiettivo la definizione della rotazione dei ruoli per lo Sprint 4 (22/12/2026 - 04/01/2027), la verifica dello stato di avanzamento del \textit{Proof of Concept} (PoC) e la pianificazione delle attività tecniche e documentali del nuovo ciclo di lavoro.
+
+\subsection{Assegnazione dei ruoli per lo Sprint 4}
+Per lo Sprint 4 è stata concordata la seguente ripartizione dei ruoli tra i componenti del gruppo:
+
+\vspace{0.3cm}
+\renewcommand{\arraystretch}{1.3}
+\noindent
+\begin{tabularx}{\textwidth}{|X|X|}
+    \hline
+    \textbf{Membro} & \textbf{Ruolo} \\
+    \hline
+    T. Caon & Responsabile \\
+    \hline
+    D. Grosselle & Verificatore \\
+    \hline
+    G. Gambarro & Verificatore \\
+    \hline
+    F. Lissandrin & Analista \\
+    \hline
+    G. Grinovero & Analista \\
+    \hline
+    A. Tang & Programmatore \\
+    \hline
+    C. Antoniazzo & Programmatore \\
+    \hline
+\end{tabularx}
+
+\vspace{0.3cm}
+I ruoli di \textit{Amministratore} e \textit{Progettista} non vengono formalmente assegnati per lo sprint corrente, in quanto ritenuti non prioritari in questa fase del progetto. L'aggiornamento dei ruoli sul sito web del team è delegato al Responsabile (T. Caon), mentre la redazione del presente verbale interno è affidata a G. Grinovero.
+
+La presenza di due verificatori consente di presidiare in parallelo la revisione dell'\textit{Analisi dei Requisiti} (D. Grosselle) e l'aggiornamento del \textit{Piano di Qualifica} (G. Gambarro), mentre due analisti si dedicheranno al consolidamento dell'\textit{Analisi dei Requisiti}.
+
+\subsection{Stato Avanzamento Lavori (SAL) del PoC e attività di sviluppo}
+È stato illustrato lo stato di avanzamento delle funzionalità di scansione dello store Shopify nel PoC:
+\begin{itemize}
+    \item \textbf{Workflow di scansione e persistenza:} è stata implementata la scansione dello store Shopify tramite Vercel Workflow, corredata da interfaccia web di monitoraggio (\texttt{pnpm dlx workflow-web}) e salvataggio su Supabase di identificativo di scansione, store, run ID, stato e nodi (con tipo e contenuto).
+    \item \textbf{Paginazione e gestione del throttling:} la paginazione è gestita con un massimo di 250 elementi per pagina; gli step del workflow operano per singola pagina, così che un eventuale fallimento non imponga la riesecuzione dall'inizio. È inoltre gestito il \textit{throttling} delle API Shopify sfruttando i crediti rimanenti e i tempi di attesa restituiti dalle risposte.
+    \item \textbf{Modalità di scansione implementate:} sono state predisposte quattro modalità di esecuzione: \textit{Normal scan} (dati reali dallo store), \textit{Stress scan} (verifica del \textit{rate limiting} Shopify), \textit{Flaky scan} (simulazione di fallimenti casuali per testare la resilienza) e \textit{Mock scan} (dati fittizi per testare workflow e riavvii del server).
+    \item \textbf{Rimozione store e grafo:} è stato confermato il funzionamento in \textit{cascade} della rimozione dello store (che elimina anche le scansioni associate). La visualizzazione del grafo delle dipendenze viene rinviata allo sprint successivo.
+    \item \textbf{Limiti sulla scansione delle app:} è emerso che tramite le API disponibili non è possibile elencare tutte le app attive nello store, ma soltanto rilevare i riferimenti presenti nei temi o nei componenti.
+\end{itemize}
+
+Per lo Sprint 4 sono state pianificate le seguenti attività per i programmatori (A. Tang, C. Antoniazzo):
+\begin{itemize}
+    \item \textbf{Analisi del tema e parser Liquid:} verifica di fattibilità e sperimentazione del parser Liquid fornito da \texttt{@shopify/theme-tools} (valutando anche \textit{theme graph}) per accertare la copertura dei campi necessari prima dell'adozione definitiva; tale attività va affrontata prima o in parallelo alla costruzione del grafo.
+    \item \textbf{Scansione webhook e grafo:} implementazione della scansione dei webhook Shopify e del relativo inserimento nel grafo delle dipendenze.
+    \item \textbf{Bulk Operations:} valutazione e implementazione delle \textit{bulk actions} (\textit{Bulk Operations} di Shopify).
+    \item \textbf{Regole di rilevamento:} individuazione di due regole di rilevamento da implementare nel PoC, da valutare anche insieme a F. Lissandrin. Tra le regole emerse come fattibili figurano asset nel tema mai referenziati, sezioni o snippet non referenziati, metafield non valorizzati e webhook sovrapposti, mentre risultano escluse le regole sulle app per limiti dei permessi API.
+\end{itemize}
+
+\subsection{Analisi dei Requisiti (AdR)}
+Gli analisti (F. Lissandrin, G. Grinovero) svolgeranno una call di allineamento con D. Grosselle nella mattina del 23/12/2026 per recepire integralmente le indicazioni del Prof. R. Cardin e procedere con i seguenti interventi sul documento:
+\begin{itemize}
+    \item \textbf{Diagramma degli attori e relazioni \texttt{<<include>>}:} aggiornamento del diagramma degli attori includendoli tutti e revisione della definizione di \texttt{<<include>>}, rimuovendo dai casi d'uso le azioni non direttamente disponibili all'utente (ad esempio il controllo delle credenziali e i casi d'uso con temporizzatore con i relativi sottocasi).
+    \item \textbf{Rimozione dei casi d'uso di errore:} eliminazione dei casi d'uso dedicati agli scenari di errore e conseguente aggiornamento dei diagrammi UML.
+    \item \textbf{Ampliamento dei casi d'uso:} valutazione di come estendere i casi d'uso applicando correttamente le relazioni \texttt{<<include>>} ed \texttt{<<extend>>}.
+    \item \textbf{Soglie numeriche concordate con Halue:} inserimento nell'AdR dei valori numerici definiti con l'azienda proponente nell'incontro del 17/12/2026 (\texttt{VE\_2026-12-17\_D04}).
+\end{itemize}
+
+\subsection{Aggiornamento della documentazione di progetto}
+Oltre agli interventi sull'\textit{Analisi dei Requisiti}, per lo Sprint 4 sono stati pianificati i seguenti aggiornamenti documentali:
+\begin{itemize}
+    \item \textbf{Norme di Progetto (NdP):} completamento dell'allineamento generale del documento a cura di G. Grinovero e successivo aggiornamento con la sezione relativa alla gestione degli errori nell'AdR e la regola sull'inserimento delle date di inizio e scadenza (\textit{start date} ed \textit{end date}) nei ticket Jira, a cura di T. Caon.
+    \item \textbf{Piano di Progetto (PdP) e Piano di Qualifica (PdQ):} aggiornamento di entrambi i documenti con i dati e i risultati dello Sprint 3, affidati rispettivamente a T. Caon (PdP) e a G. Gambarro (PdQ).
+\end{itemize}
+
+\section{Programmazione prossimo incontro}
+La prossima riunione interna del gruppo è fissata per \textbf{martedì 29/12/2026 dalle ore 15:00 alle ore 17:00} su Discord.
+
+È inoltre confermata la call di allineamento sull'\textit{Analisi dei Requisiti} tra gli analisti e D. Grosselle per la mattina di \textbf{mercoledì 23/12/2026}.
+
+Il prossimo incontro esterno con il referente dell'azienda proponente Halue è previsto per \textbf{giovedì 07/01/2027} (come stabilito in \texttt{VE\_2026-12-17\_D05}).
+
+\section{Tabella decisioni prese}
+\renewcommand{\arraystretch}{1.3}
+\noindent
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Codice} & \textbf{Decisione} \\
+    \hline
+    VI\_2026-12-22\_D01 & Approvazione della rotazione dei ruoli per lo Sprint 4 (22/12/2026 -- 04/01/2027), senza assegnazione formale di Amministratore e Progettista; delega al Responsabile per l'aggiornamento dei ruoli sul sito e assegnazione della stesura del verbale a G. Grinovero. \\
+    \hline
+    VI\_2026-12-22\_D02 & Completamento dell'allineamento generale delle Norme di Progetto (G. Grinovero) e successivo aggiornamento con la sezione sulla gestione degli errori dell'AdR e l'obbligo di inserimento di \textit{start date} ed \textit{end date} nei ticket Jira (T. Caon). \\
+    \hline
+    VI\_2026-12-22\_D03 & Aggiornamento del Piano di Progetto e del Piano di Qualifica con la consuntivazione e le metriche dello Sprint 3. \\
+    \hline
+    VI\_2026-12-22\_D04 & Pianificazione delle attività PoC per lo Sprint 4: analisi del tema tramite parser Liquid (\texttt{@shopify/theme-tools}) prima o in parallelo alla costruzione del grafo, scansione dei webhook con inserimento a grafo, gestione delle \textit{Bulk Operations} e individuazione di due regole di rilevamento da implementare. \\
+    \hline
+    VI\_2026-12-22\_D05 & Revisione dell'Analisi dei Requisiti secondo le indicazioni del Prof. Cardin (diagramma attori completo, revisione dell'uso di \texttt{<<include>>} ed \texttt{<<extend>>}, rimozione dei casi d'uso di errore) e integrazione delle soglie numeriche concordate con Halue. \\
+    \hline
+\end{tabularx}
