@@ -1,38 +1,33 @@
 @startuml
+left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "Tecnico" as Tecnico
-actor "Shopify" as Shopify <<sistema esterno>>
 
 rectangle "Sonar" {
+    rectangle "Scenari di errore" {
+        usecase "UC3.E1 - Visualizzazione errore\ncredenziali non valide" as UC3_E1
+        usecase "UC3.E2 - Visualizzazione errore\nstore già registrato" as UC3_E2
+    }
+
     usecase "UC3 - Registrazione\nstore Shopify" as UC3
-    usecase "UC5 - Aggiornamento\ncredenziali store" as UC5
-    usecase "UC3.1 - Verifica delle\ncredenziali dello store" as UC3_1
-    usecase "UC3.2 - Visualizzazione errore\ncredenziali non valide" as UC3_2
-    usecase "UC3.3 - Visualizzazione avviso\ncopertura permessi parziale" as UC3_3
-    usecase "UC3.4 - Visualizzazione errore\nstore già registrato" as UC3_4
+    usecase "UC3.2 - Visualizzazione avviso\ncopertura permessi parziale" as UC3_2
+    usecase "UC3.1 - Inserimento\ndominio store" as UC3_1
 
     UC3 ..> UC3_1 : <<include>>
-    UC5 ..> UC3_1 : <<include>>
-    UC3_2 ..> UC3_1 : <<extend>>
-    note on link
-      Store irraggiungibile, credenziali
-      rifiutate o permessi minimi assenti
-    end note
-    UC3_3 ..> UC3_1 : <<extend>>
-    note on link
+    UC3 <.. UC3_2 : <<extend>>
+    note bottom on link
       Permessi mancanti per
       alcune famiglie di risorse
     end note
-    UC3_4 ..> UC3 : <<extend>>
-    note on link
-      Store già registrato
-      dall'organizzazione
-    end note
 }
 
+actor "Shopify" as Shopify <<sistema esterno>>
+
 Tecnico -- UC3
-Tecnico -- UC5
-UC3_1 -- Shopify
+Tecnico -- UC3_E1
+Tecnico -- UC3_E2
+UC3_1 -[hidden]-- Shopify
+UC3 --- Shopify
 @enduml

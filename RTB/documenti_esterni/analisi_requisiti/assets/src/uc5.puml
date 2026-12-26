@@ -4,16 +4,28 @@ skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "Tecnico" as Tecnico
-actor "Shopify" as Shopify <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC5 - Aggiornamento credenziali store" as UC5
+    rectangle "Scenari di errore" {
+        usecase "UC5.E1 - Visualizzazione errore\ncredenziali non valide" as UC5_E1
+    }
 
-    usecase "UC3.1 - Verifica delle\ncredenziali dello store" as UC3_1
+    usecase "UC5 - Aggiornamento\ncredenziali store" as UC5
+    usecase "UC3.2 - Visualizzazione avviso\ncopertura permessi parziale" as UC3_2
+    usecase "UC3.1 - Inserimento\ndominio store" as UC3_1
 
     UC5 ..> UC3_1 : <<include>>
+    UC5 <.. UC3_2 : <<extend>>
+    note bottom on link
+      Permessi mancanti per
+      alcune famiglie di risorse
+    end note
 }
 
+actor "Shopify" as Shopify <<sistema esterno>>
+
 Tecnico -- UC5
-UC3_1 -- Shopify
+Tecnico -- UC5_E1
+UC3_1 -[hidden]-- Shopify
+UC5 --- Shopify
 @enduml

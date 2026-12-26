@@ -13,7 +13,7 @@ Admin -up-|> Tecnico
 
 rectangle "Sonar" {
     usecase "UC3 - Registrazione\nstore Shopify" as UC3
-    usecase "UC4 - Visualizzazione store\ndell'organizzazione" as UC4
+    usecase "UC4 - Visualizzazione\ndashboard degli store" as UC4
     usecase "UC5 - Aggiornamento\ncredenziali store" as UC5
     usecase "UC6 - Rimozione store" as UC6
 }

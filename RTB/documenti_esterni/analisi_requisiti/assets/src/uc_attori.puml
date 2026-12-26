@@ -3,10 +3,25 @@ top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Utente base" as Base
-actor "Tecnico" as Tecnico
-actor "Admin" as Admin
+package "Attori primari" as P {
+    actor "Utente non autenticato" as Guest
+    actor "Utente base" as Base
+    actor "Tecnico" as Tecnico
+    actor "Admin" as Admin
 
-Tecnico -up-|> Base
-Admin -up-|> Tecnico
+    Tecnico -up-|> Base
+    Admin -up-|> Tecnico
+    Guest -[hidden]right- Base
+}
+
+package "Attori secondari" as S {
+    actor "Google" as Google <<sistema esterno>>
+    actor "Shopify" as Shopify <<sistema esterno>>
+    actor "Servizio di generazione\ndel linguaggio" as LLM <<sistema esterno>>
+
+    Google -[hidden]down- Shopify
+    Shopify -[hidden]down- LLM
+}
+
+P -[hidden]right- S
 @enduml

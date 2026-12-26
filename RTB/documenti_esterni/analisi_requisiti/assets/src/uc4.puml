@@ -6,7 +6,33 @@ skinparam shadowing false
 actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC4 - Visualizzazione store\ndell'organizzazione" as UC4
+    usecase "UC4 - Visualizzazione\ndashboard degli store" as UC4
+    usecase "UC4.2 - Visualizzazione dashboard\nsenza store registrati" as UC4_2
+    usecase "UC4.1 - Visualizzazione dashboard\ncon store registrati" as UC4_1
+    usecase "UC4.3 - Visualizzazione\nsingolo store" as UC4_3
+
+    usecase "UC4.9 - Visualizzazione riepilogo\nultimo snapshot" as UC4_9
+    usecase "UC4.8 - Visualizzazione prossima\nscansione pianificata" as UC4_8
+    usecase "UC4.7 - Visualizzazione stato\nultima scansione" as UC4_7
+    usecase "UC4.6 - Visualizzazione stato\ncredenziali e permessi" as UC4_6
+    usecase "UC4.5 - Visualizzazione\nindirizzo web store" as UC4_5
+    usecase "UC4.4 - Visualizzazione\nnome store" as UC4_4
+
+    UC4 <|-- UC4_1
+    UC4 <|-- UC4_2
+
+    UC4_1 ..> UC4_3 : <<include>>
+
+    UC4_3 ..> UC4_4 : <<include>>
+    UC4_3 ..> UC4_5 : <<include>>
+    UC4_3 ..> UC4_6 : <<include>>
+    UC4_3 ..> UC4_7 : <<include>>
+    UC4_3 ..> UC4_8 : <<include>>
+    UC4_3 <.. UC4_9 : <<extend>>
+    note bottom on link
+      Esiste almeno uno snapshot
+      per lo store
+    end note
 }
 
 AuthUser -- UC4

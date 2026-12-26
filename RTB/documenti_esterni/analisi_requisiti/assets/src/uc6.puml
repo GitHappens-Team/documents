@@ -6,15 +6,15 @@ skinparam shadowing false
 actor "Admin" as Admin
 
 rectangle "Sonar" {
-    usecase "UC6 - Rimozione store" as UC6
+    rectangle " " #line:transparent {
+        usecase "UC6 - Rimozione store" as UC6
+    }
 
-    usecase "UC6.1 - Negazione rimozione\nstore durante scansione" as UC6_1
-
-    UC6_1 ..> UC6 : <<extend>>
-    note on link
-      Scansione dello store in corso
-    end note
+    rectangle "Scenari di errore" {
+        usecase "UC6.E1 - Negazione rimozione\nstore durante scansione" as UC6_E1
+    }
 }
 
 Admin -- UC6
+Admin -- UC6_E1
 @enduml

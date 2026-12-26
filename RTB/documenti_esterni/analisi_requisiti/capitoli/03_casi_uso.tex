@@ -4,7 +4,7 @@
 Questa sezione illustra i casi d'uso delineati a seguito dell'analisi del capitolato d'appalto, del confronto continuo con l'azienda proponente \textit{Halue S.r.l. SB} e delle attività di analisi interne condotte dal gruppo \textit{Git Happens}. \\
 \\
 Ciascun caso d'uso fornisce una descrizione dettagliata delle funzionalità del sistema dal punto di vista degli utenti e delle entità esterne, illustrando come la piattaforma risponde a determinate azioni o scenari operativi. \\
-In conformità con quanto stabilito nel documento \textit{Norme di Progetto}, ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt{UC[Numero caso d'uso].[Numero sottocaso d'uso] - [Titolo]} ed è accompagnato dai diagrammi UML di riferimento e da una scheda testuale strutturata nei seguenti campi:
+In conformità con quanto stabilito nel documento \textit{Norme di Progetto}, ogni caso d'uso è identificato da un codice univoco secondo la sintassi \texttt{UC[Numero caso d'uso].[Numero sottocaso d'uso] - [Titolo]} (mentre i casi d'uso dedicati agli scenari di errore adottano la codifica \texttt{UC[Numero caso d'uso].E[Numero errore] - [Titolo]}) ed è accompagnato dai diagrammi UML di riferimento e da una scheda testuale strutturata nei seguenti campi:
 \begin{itemize}
     \item \textbf{Identificativo e Titolo:} codice univoco e descrizione sintetica dell'obiettivo funzionale;
     \item \textbf{Attore principale:} entità esterna che avvia e guida attivamente l'interazione con il sistema per soddisfare una propria necessità;
@@ -13,15 +13,15 @@ In conformità con quanto stabilito nel documento \textit{Norme di Progetto}, og
     \item \textbf{Precondizioni:} stato in cui deve trovarsi il sistema affinché l'interazione possa avere inizio;
     \item \textbf{Postcondizioni:} stato risultante del sistema al termine della corretta esecuzione dello scenario principale;
     \item \textbf{Scenario principale:} sequenza ordinata e numerata delle azioni e risposte che conducono al raggiungimento delle postcondizioni;
-    \item \textbf{Estensioni:} comportamenti opzionali o alternativi rispetto allo scenario principale, attivati soltanto al verificarsi di una condizione specifica e che non costituiscono un errore: l'operazione resta valida e prosegue in modo diverso dal caso ordinario (ad esempio un file già importato che viene sostituito, oppure la scelta dell'utente di rimuovere un'annotazione). Per ciascuna estensione sono indicati la condizione che la attiva e il comportamento del sistema;
-    \item \textbf{Scenari di errore:} situazioni anomale o eccezionali che possono presentarsi durante lo scenario principale e impedirne, in tutto o in parte, il normale completamento. Sono gestite tramite casi d'uso dedicati o descritte puntualmente indicando la condizione che innesca l'errore (ad esempio input non valido, risorsa non raggiungibile, credenziali rifiutate o permessi mancanti), la risposta del sistema e lo stato in cui vengono lasciati l'utente e il sistema;
+    \item \textbf{Estensioni:} comportamenti opzionali o alternativi rispetto allo scenario principale, attivati soltanto al verificarsi di una condizione specifica, che non costituiscono un errore e riconducono sempre alle postcondizioni dello scenario principale (ad esempio l'applicazione di filtri di ricerca nel catalogo o la visualizzazione di un avviso di copertura parziale dei permessi). Per ciascuna estensione sono indicati la condizione che la attiva e il comportamento del sistema;
+    \item \textbf{Scenari di errore:} situazioni anomale, eccezionali o di annullamento volontario che possono presentarsi durante lo scenario principale e impedirne o sovrascriverne le postcondizioni. In conformità con la specifica UML 2.5.1, tali scenari non sono modellati tramite relazioni \texttt{<<extend>>}: sono descritti in questa sezione indicando la condizione scatenante (ad esempio input non valido, risorsa non raggiungibile, credenziali rifiutate, permessi mancanti o annullamento della conferma), la risposta del sistema, lo stato risultante e il riferimento agli eventuali casi d'uso dedicati che li rappresentano nel diagramma;
     \item \textbf{User story associata:} formulazione sintetica della funzionalità dal punto di vista dell'utente, volta a chiarirne il contesto e il valore operativo.
 \end{itemize}
-I casi d'uso sono raggruppati per area funzionale. Ogni area si apre con un diagramma generale che ne riporta gli attori e i casi d'uso principali; i casi d'uso che presentano relazioni di inclusione, estensione o generalizzazione sono accompagnati da un diagramma di dettaglio.\\
+I casi d'uso sono raggruppati per area funzionale. Ogni area si apre con un diagramma generale che ne riporta gli attori e i casi d'uso principali; i casi d'uso che presentano relazioni di inclusione, estensione, generalizzazione o scenari di errore dedicati sono accompagnati da un diagramma di dettaglio.\\
 I casi d'uso relativi a requisiti desiderabili del capitolato sono indicati come tali nella descrizione.
 
 \subsection{Attori}
-Gli attori rappresentano le entità esterne (utenti umani, sistemi software o componenti temporali) che interagiscono con il sistema \textbf{Sonar}.\\
+Gli attori rappresentano le entità esterne (utenti umani o sistemi esterni) che interagiscono con il sistema \textbf{Sonar}.\\
 \\
 Gli attori si distinguono in primari e secondari:
 \begin{itemize}
@@ -34,17 +34,9 @@ Gli attori si distinguono in primari e secondari:
     \item \textbf{Utente non autenticato:} soggetto che accede all'interfaccia web di \textbf{Sonar} senza disporre ancora di una sessione attiva, la cui interazione è limitata alla procedura di autenticazione tramite provider esterno;
     \item \textbf{Utente base:} utente tecnico (sviluppatore, architetto software o \textit{Tech Lead}) che ha completato con successo l'accesso ed è associato a una specifica organizzazione (\textit{tenant}). Può avviare e seguire le scansioni degli store dell'organizzazione e consultare, confrontare ed esportare la documentazione prodotta;
     \item \textbf{Tecnico:} specializzazione dell'Utente base che, oltre alle stesse funzionalità, gestisce gli store dell'organizzazione (registrazione e aggiornamento delle credenziali) e configura le scansioni pianificate;
-    \item \textbf{Admin:} specializzazione del Tecnico con accesso completo alle funzionalità dell'organizzazione; in aggiunta a quanto consentito al Tecnico, può rimuovere uno store;
-    \item \textbf{Temporizzatore (Scheduler):} entità temporale che avvia automaticamente, al raggiungimento delle scadenze pianificate, le scansioni periodiche sugli store configurati.
+    \item \textbf{Admin:} specializzazione del Tecnico con accesso completo alle funzionalità dell'organizzazione; in aggiunta a quanto consentito al Tecnico, può rimuovere uno store e consultare il registro delle azioni.
 \end{itemize}
 I tre ruoli dell'utente autenticato (Utente base, Tecnico e Admin) sono stati concordati con la proponente (VE 02/12 D04) e sono legati da una relazione di generalizzazione tra attori: il Tecnico partecipa a tutti i casi d'uso dell'Utente base e l'Admin a tutti quelli del Tecnico. Per questo ogni caso d'uso indica come attore principale il ruolo meno privilegiato che può svolgerlo, e i diagrammi riportano solo quel ruolo. Nel testo, \textit{utente autenticato} indica un utente con uno qualsiasi dei tre ruoli.
-
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[height=0.3\textheight]{assets/uc_attori.png}
-    \caption{Generalizzazione tra gli attori}
-    \label{fig:uc_attori}
-\end{figure}
 
 \subsubsection*{Attori secondari}
 \begin{itemize}
@@ -53,18 +45,26 @@ I tre ruoli dell'utente autenticato (Utente base, Tecnico e Admin) sono stati co
     \item \textbf{Servizio di generazione del linguaggio:} sistema esterno basato su un modello linguistico, utilizzato esclusivamente per generare descrizioni testuali delle entità. Interviene come attore secondario nel caso d'uso relativo alle descrizioni generate e non partecipa in alcun modo alla rilevazione delle entità orfane.
 \end{itemize}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[height=0.35\textheight]{assets/uc_attori.png}
+    \caption{Attori del sistema e gerarchia di generalizzazione}
+    \label{fig:uc_attori}
+\end{figure}
+
 \subsection{Accesso e organizzazione}
 I casi d'uso di quest'area riguardano l'accesso alla piattaforma tramite Google, e la disconnessione. Le organizzazioni (\textit{tenant}), l'associazione degli utenti alle organizzazioni e l'assegnazione dei ruoli sono gestite dagli amministratori della piattaforma e non da funzionalità dell'applicazione. Ogni utente appartiene a una sola organizzazione e visualizza esclusivamente i dati di quest'ultima.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{assets/uc_area_accesso.png}
     \caption{Accesso e organizzazione - diagramma generale}
     \label{fig:uc_area_accesso}
 \end{figure}
 
+\newpage
 \subsubsection{UC1 - Autenticazione}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{assets/uc1.png}
     \caption{UC1 - Autenticazione: dettaglio}
@@ -74,95 +74,53 @@ I casi d'uso di quest'area riguardano l'accesso alla piattaforma tramite Google,
 \begin{itemize}
     \item \textbf{Attore principale:} Utente non autenticato;
     \item \textbf{Attore secondario:} Google;
-    \item \textbf{Descrizione:} L'utente effettua l'accesso alla piattaforma \textbf{Sonar} utilizzando il proprio account Google tramite il servizio di autenticazione integrato;
+    \item \textbf{Descrizione:} L'utente effettua l'accesso alla piattaforma \textbf{Sonar} utilizzando esclusivamente il proprio account Google, senza credenziali locali né registrazione tramite password;
     \item \textbf{Precondizioni:} Il sistema è operativo e raggiungibile; l'utente non dispone di una sessione attiva;
-    \item \textbf{Postcondizioni:} L'utente è autenticato, associato alla propria organizzazione (\textit{tenant}) e visualizza la dashboard degli store di competenza;
+    \item \textbf{Postcondizioni:} L'utente è autenticato, associato alla propria organizzazione (\textit{tenant}) e può accedere alle risorse della piattaforma di sua competenza;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente accede alla schermata di login del sistema (direttamente oppure a seguito di reindirizzamento automatico da una pagina protetta);
         \item L'utente avvia la procedura selezionando l'opzione di accesso tramite Google;
-        \item L'utente completa la verifica dell'identità presso il provider esterno (\textbf{include UC1.1});
-        \item Il sistema istanzia la sessione di lavoro e verifica l'appartenenza dell'utente a un'organizzazione (\textbf{include UC1.2});
-        \item Il sistema reindirizza l'utente alla dashboard principale mostrando esclusivamente gli store associati al suo \textit{tenant}.
+        \item Il sistema indirizza l'utente alla pagina di autenticazione di Google;
+        \item L'utente seleziona il proprio account Google e concede il consenso all'accesso;
+        \item Google conferma l'identità dell'utente e lo riporta su \textbf{Sonar};
+        \item Il sistema valida l'identità ricevuta, verifica l'appartenenza dell'utente a un'organizzazione (\textit{tenant}) abilitata e avvia la sessione applicativa;
+        \item Il sistema consente l'accesso alla piattaforma mostrando esclusivamente i dati associati al \textit{tenant} dell'utente.
     \end{enumerate}
     \item \textbf{Scenari di errore:}
     \begin{itemize}
-        \item \textbf{Autenticazione annullata dall'utente o rifiutata dal provider Google:} qualora, durante la fase di autorizzazione esterna (\textbf{UC1.1}), l'utente decida di annullare il consenso oppure Google rifiuti la richiesta o restituisca un errore tecnico, il sistema intercetta il mancato completamento dell'autenticazione ed estende il flusso tramite \textbf{UC1.4 -- Visualizzazione errore autenticazione OAuth}. Nessuna sessione applicativa viene creata: l'utente viene riportato alla schermata di login e lasciato di fronte a un messaggio esplicativo privo di dettagli tecnici sensibili, che gli consente di ripetere liberamente il tentativo di accesso.
-        \item \textbf{Account Google valido ma non associato ad alcuna organizzazione:} qualora l'identificazione presso Google vada a buon fine ma, durante la verifica dell'appartenenza al \textit{tenant} (\textbf{UC1.2}), il sistema non rilevi alcuna associazione tra l'account dell'utente e un'organizzazione attiva in Sonar, il flusso viene esteso tramite \textbf{UC1.5 -- Visualizzazione errore utente non autorizzato}. Il sistema provvede immediatamente a invalidare e revocare l'eventuale sessione temporanea generata, impedendo l'accesso a qualsiasi risorsa protetta. L'utente viene reindirizzato alla schermata di login, dove visualizza un avviso di accesso negato che lo invita a richiedere l'abilitazione del proprio account agli amministratori della piattaforma.
+        \item \textbf{Autenticazione annullata dall'utente o rifiutata da Google (\textbf{UC1.E1}):} qualora l'utente annulli il consenso oppure Google rifiuti la richiesta o restituisca un errore, nessuna sessione viene creata e il sistema presenta l'errore descritto in \textbf{UC1.E1};
+        \item \textbf{Account Google non associato ad alcuna organizzazione (\textbf{UC1.E2}):} qualora l'identificazione presso Google vada a buon fine ma l'account non risulti associato ad alcuna organizzazione attiva in \textbf{Sonar}, il sistema revoca l'eventuale sessione temporanea e presenta l'errore descritto in \textbf{UC1.E2}.
     \end{itemize}
     \item \textbf{User story associata:} Come utente non autenticato voglio accedere al sistema tramite il mio account Google per consultare e gestire in sicurezza gli store della mia organizzazione.
 \end{itemize}
 
-\subsubsection{UC1.1 - Autorizzazione tramite provider esterno}
+\subsubsection{UC1.E1 - Visualizzazione errore autenticazione con Google}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente non autenticato;
-    \item \textbf{Attore secondario:} Google;
-    \item \textbf{Descrizione:} L'utente interagisce con la schermata di consenso del provider OAuth (Google) per autorizzare l'identificazione verso \textbf{Sonar};
-    \item \textbf{Precondizioni:} L'utente ha avviato \textbf{UC1} selezionando l'accesso tramite Google;
-    \item \textbf{Postcondizioni:} Il provider esterno conferma al sistema l'identità dell'utente;
+    \item \textbf{Descrizione:} Scenario di errore associato a \textbf{UC1}, relativo all'annullamento, al rifiuto o al fallimento tecnico della procedura di accesso tramite Google;
+    \item \textbf{Precondizioni:} Durante \textbf{UC1} l'utente ha annullato il consenso oppure Google non ha confermato l'identità;
+    \item \textbf{Postcondizioni:} Nessuna sessione applicativa viene attivata e l'utente viene riportato alla schermata di login con un messaggio esplicativo;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema indirizza l'utente verso la pagina di autenticazione di Google;
-        \item L'utente seleziona il proprio account Google e concede il consenso all'accesso;
-        \item Google riporta l'utente a \textbf{Sonar} confermandone l'identità.
-    \end{enumerate}
-    \item \textbf{User story associata:} Come utente non autenticato voglio autorizzare Sonar tramite il mio account Google senza dover creare nuove credenziali dedicate.
-\end{itemize}
-
-\subsubsection{UC1.2 - Creazione sessione e verifica appartenenza organizzazione}
-\begin{itemize}
-    \item \textbf{Attore principale:} Utente non autenticato;
-    \item \textbf{Descrizione:} Il sistema valida l'identità ricevuta, avvia la sessione applicativa e associa l'utente al rispettivo \textit{tenant};
-    \item \textbf{Precondizioni:} Il flusso \textbf{UC1.1} si è concluso con successo;
-    \item \textbf{Postcondizioni:} La sessione dell'utente è attiva e il contesto organizzativo è stato determinato;
-    \item \textbf{Scenario principale:}
-    \begin{enumerate}
-        \item Il sistema verifica la validità dell'identità confermata dal provider;
-        \item Il sistema individua l'organizzazione (\textit{tenant}) associata all'identità dell'utente;
-        \item Il sistema avvia la sessione di lavoro dell'utente.
-    \end{enumerate}
-    \item \textbf{User story associata:} Come utente voglio che il sistema riconosca automaticamente la mia organizzazione al termine dell'accesso per operare nel corretto ambiente di lavoro.
-\end{itemize}
-
-\subsubsection{UC1.3 - Visualizzazione errore di autenticazione}
-\begin{itemize}
-    \item \textbf{Attore principale:} Utente non autenticato;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC1} che gestisce il mancato completamento della procedura di accesso notificando l'anomalia all'utente. È specializzata da \textbf{UC1.4} e \textbf{UC1.5}, che ne precisano il messaggio;
-    \item \textbf{Precondizioni:} È stato avviato \textbf{UC1}, ma si è verificata un'anomalia durante l'autorizzazione o la verifica organizzativa;
-    \item \textbf{Postcondizioni:} Nessuna sessione viene attivata e l'utente visualizza un messaggio diagnostico nella schermata di login;
-    \item \textbf{Scenario principale:}
-    \begin{enumerate}
-        \item Il sistema intercetta l'interruzione o il fallimento della procedura di accesso;
-        \item Il sistema impedisce l'accesso alle risorse protette e visualizza un messaggio esplicativo privo di dettagli tecnici sensibili.
-    \end{enumerate}
-    \item \textbf{User story associata:} Come utente non autenticato voglio essere informato in modo chiaro qualora il tentativo di accesso non vada a buon fine.
-\end{itemize}
-
-\subsubsection{UC1.4 - Visualizzazione errore autenticazione OAuth}
-\begin{itemize}
-    \item \textbf{Attore principale:} Utente non autenticato;
-    \item \textbf{Descrizione:} Specializzazione di \textbf{UC1.3} relativa al rifiuto, all'annullamento o al fallimento tecnico del flusso di autenticazione presso Google;
-    \item \textbf{Precondizioni:} Durante \textbf{UC1.1} l'utente ha annullato il consenso oppure il provider ha restituito un errore di autenticazione;
-    \item \textbf{Postcondizioni:} L'utente viene riportato alla pagina di login con un avviso che invita a ripetere l'accesso;
-    \item \textbf{Scenario principale:}
-    \begin{enumerate}
-        \item Il sistema rileva che Google non ha confermato l'identità dell'utente;
-        \item Il sistema mostra un messaggio che notifica il mancato completamento dell'autenticazione con Google.
+        \item Il sistema rileva che l'autenticazione tramite Google non è stata completata;
+        \item Il sistema impedisce l'accesso alle risorse protette e riporta l'utente alla schermata di login;
+        \item Il sistema mostra un messaggio esplicativo, privo di dettagli tecnici sensibili, che invita a ripetere il tentativo di accesso.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente non autenticato voglio sapere se l'accesso con Google è stato annullato o non è riuscito per poter riprovare.
 \end{itemize}
 
-\subsubsection{UC1.5 - Visualizzazione errore utente non autorizzato}
+\subsubsection{UC1.E2 - Visualizzazione errore utente non autorizzato}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente non autenticato;
-    \item \textbf{Descrizione:} Specializzazione di \textbf{UC1.3} relativa al caso in cui l'account Google sia valido, ma non risulti associato ad alcuna organizzazione in \textbf{Sonar};
-    \item \textbf{Precondizioni:} Il flusso \textbf{UC1.1} ha avuto esito positivo, ma durante \textbf{UC1.2} non viene trovata alcuna associazione a un \textit{tenant};
-    \item \textbf{Postcondizioni:} L'eventuale sessione temporanea viene invalidata e l'utente visualizza un messaggio di accesso negato;
+    \item \textbf{Descrizione:} Scenario di errore associato a \textbf{UC1}, relativo al caso in cui l'account Google sia valido ma non risulti associato ad alcuna organizzazione abilitata in \textbf{Sonar};
+    \item \textbf{Precondizioni:} Durante \textbf{UC1} Google ha confermato l'identità dell'utente, ma il sistema non rileva alcuna associazione a un'organizzazione attiva;
+    \item \textbf{Postcondizioni:} L'eventuale sessione temporanea è invalidata e l'utente visualizza un messaggio di accesso negato nella schermata di login;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema rileva che l'utente autenticato non appartiene ad alcun \textit{tenant} attivo;
-        \item Il sistema revoca la sessione appena creata e reindirizza alla schermata di login;
-        \item Il sistema visualizza un messaggio che informa l'utente che il proprio account non è abilitato ad accedere alla piattaforma e che può richiederne l'abilitazione agli amministratori della piattaforma.
+        \item Il sistema rileva che l'account autenticato non appartiene ad alcun \textit{tenant} attivo;
+        \item Il sistema invalida immediatamente l'eventuale sessione temporanea e reindirizza l'utente alla schermata di login;
+        \item Il sistema visualizza un messaggio che informa l'utente che il proprio account non è abilitato e lo invita a richiederne l'abilitazione agli amministratori della piattaforma.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente non autorizzato voglio ricevere un avviso esplicito se il mio account Google non è associato ad alcuna organizzazione abilitata.
 \end{itemize}
@@ -205,127 +163,256 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
 \begin{itemize}
     \item \textbf{Attore principale:} Tecnico;
     \item \textbf{Attore secondario:} Shopify;
-    \item \textbf{Descrizione:} L'utente collega a \textbf{Sonar} uno store Shopify della propria organizzazione fornendone l'indirizzo (dominio \texttt{.myshopify.com}) e le credenziali di accesso dell'applicazione personalizzata (\textit{custom app}) installata sullo store, affinché il sistema possa analizzarlo;
-    \item \textbf{Precondizioni:} L'utente è autenticato (\textbf{UC1}); sullo store è installata un'applicazione personalizzata con permessi di sola lettura;
-    \item \textbf{Postcondizioni:} Lo store è registrato e associato all'organizzazione dell'utente, le credenziali sono conservate in forma protetta e lo store è pronto per la prima scansione;
+    \item \textbf{Descrizione:} L'utente collega a \textbf{Sonar} uno store Shopify della propria organizzazione fornendone il dominio (\texttt{.myshopify.com}) e autorizzando l'accesso in sola lettura tramite l'applicazione dedicata sullo store, affinché il sistema possa analizzarlo;
+    \item \textbf{Precondizioni:} L'utente è autenticato come Tecnico (\textbf{UC1}); sullo store Shopify è configurabile l'accesso tramite applicazione dedicata;
+    \item \textbf{Postcondizioni:} Lo store è registrato e associato all'organizzazione dell'utente, le credenziali di accesso sono conservate in forma protetta e lo store è pronto per la prima scansione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente seleziona il comando ``Registra store'' dalla dashboard;
-        \item L'utente inserisce l'indirizzo dello store e le credenziali di accesso dell'applicazione personalizzata;
-        \item Il sistema verifica le credenziali presso Shopify (\textbf{include UC3.1});
-        \item Il sistema salva lo store e le relative credenziali associandoli all'organizzazione dell'utente;
-        \item Il sistema conferma l'avvenuta registrazione e mostra il riepilogo dello store (\textbf{UC4}).
+        \item L'utente inserisce il dominio dello store Shopify (\textbf{include UC3.1});
+        \item L'utente fornisce o autorizza le credenziali di accesso in sola lettura dello store verso Shopify;
+        \item Il sistema verifica presso Shopify la raggiungibilità dello store, la validità delle credenziali e i permessi concessi (punto di estensione per \textbf{UC3.2});
+        \item Il sistema salva lo store e le relative credenziali in forma protetta associandoli all'organizzazione dell'utente;
+        \item Il sistema conferma l'avvenuta registrazione dello store.
     \end{enumerate}
+    \item \textbf{Estensioni:}
+    \begin{itemize}
+        \item \textbf{Copertura permessi parziale (\textbf{UC3.2}):} qualora lo store sia accessibile con i permessi minimi ma manchino uno o più permessi necessari ad acquisire determinate famiglie di risorse, il flusso viene esteso tramite \textbf{UC3.2 -- Visualizzazione avviso copertura permessi parziale}. Il sistema elenca i permessi mancanti e le risorse escluse, registra la copertura parziale e consente comunque il completamento della registrazione dello store (mantenendo le postcondizioni dello scenario principale).
+        % DA VALIDARE con Halue: se gli scope di sola lettura sono richiesti automaticamente dal flusso OAuth, il caso di permessi eccedenti potrebbe non presentarsi
+        \item \textbf{Permessi concessi più ampi del necessario:} qualora l'applicazione disponga di permessi eccedenti rispetto alla sola lettura (ad esempio permessi di scrittura), il sistema completa regolarmente la registrazione e mostra un avviso informativo che invita l'utente a limitare i permessi concessi alla sola lettura, in conformità con il principio del minimo privilegio.
+    \end{itemize}
     \item \textbf{Scenari di errore:}
     \begin{itemize}
-        \item \textbf{Store già registrato dall'organizzazione:} qualora, durante la procedura di registrazione, il sistema rilevi che l'indirizzo dello store indicato risulta già associato all'organizzazione, il flusso viene esteso tramite \textbf{UC3.4 -- Visualizzazione errore store già registrato}. Il sistema interrompe l'operazione senza salvare alcun nuovo record né sovrascrivere i dati e le credenziali esistenti. L'utente viene lasciato di fronte a un messaggio esplicativo che segnala la presenza dello store e rimanda all'elenco degli store già registrati dall'organizzazione (\textbf{UC4}), evitando così la creazione di duplicati.
+        \item \textbf{Credenziali non valide o store irraggiungibile (\textbf{UC3.E1}):} qualora il dominio inserito non corrisponda ad alcuno store raggiungibile, le credenziali vengano rifiutate da Shopify oppure manchino i permessi minimi necessari per accedere allo store, la registrazione viene interrotta senza salvare alcun dato e il sistema presenta l'errore descritto in \textbf{UC3.E1};
+        \item \textbf{Store già registrato dall'organizzazione (\textbf{UC3.E2}):} qualora il dominio indicato risulti già associato all'organizzazione dell'utente, la registrazione viene interrotta senza creare duplicati né sovrascrivere i dati esistenti e il sistema presenta l'errore descritto in \textbf{UC3.E2}.
     \end{itemize}
     \item \textbf{User story associata:} Come tecnico voglio registrare uno store Shopify della mia organizzazione per poterne ottenere la documentazione.
 \end{itemize}
 
-\subsubsection{UC3.1 - Verifica delle credenziali dello store}
+\subsubsection{UC3.1 - Inserimento dominio store}
 \begin{itemize}
     \item \textbf{Attore principale:} Tecnico;
-    \item \textbf{Attore secondario:} Shopify;
-    \item \textbf{Descrizione:} Il sistema verifica presso Shopify che le credenziali fornite consentano l'accesso allo store e che i permessi concessi siano sufficienti per l'analisi. Il comportamento è condiviso dalla registrazione (\textbf{UC3}) e dall'aggiornamento delle credenziali (\textbf{UC5});
-    \item \textbf{Precondizioni:} L'utente ha fornito l'indirizzo dello store e le credenziali durante \textbf{UC3} o \textbf{UC5};
-    \item \textbf{Postcondizioni:} Le credenziali risultano valide e il sistema conosce i permessi concessi, quindi le famiglie di risorse che potrà acquisire;
+    \item \textbf{Descrizione:} L'utente specifica il dominio dello store Shopify (\texttt{.myshopify.com}) su cui intende operare;
+    \item \textbf{Precondizioni:} L'utente è autenticato come Tecnico e ha aperto un'operazione che richiede l'identificazione di uno store Shopify;
+    \item \textbf{Postcondizioni:} Il dominio dello store inserito è acquisito e sintatticamente valido;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema richiede a Shopify l'accesso allo store indicato utilizzando le credenziali fornite;
-        \item Shopify conferma l'accesso e comunica i permessi concessi all'applicazione;
-        \item Il sistema verifica che i permessi concessi includano tutti quelli necessari all'analisi.
+        \item Il sistema mostra il campo dedicato all'inserimento del dominio dello store;
+        \item L'utente inserisce l'indirizzo \texttt{.myshopify.com} dello store;
+        \item Il sistema verifica che il formato del dominio inserito sia valido e lo acquisisce.
     \end{enumerate}
-    \item \textbf{Estensioni:}
-    \begin{itemize}
-        \item \textbf{Permessi concessi più ampi del necessario:} qualora l'applicazione personalizzata disponga di permessi eccedenti rispetto a quelli richiesti per la sola lettura (ad esempio permessi di scrittura), il sistema completa regolarmente la verifica e consente il proseguimento dell'operazione. Al termine, mostra un avviso informativo che ricorda la natura di sola lettura di Sonar e invita l'utente a limitare gli scope concessi alla sola lettura, in conformità con il principio del minimo privilegio.
-        \item \textbf{Copertura permessi parziale:} qualora l'applicazione personalizzata possieda i permessi minimi per l'accesso allo store ma risultino mancanti uno o più permessi necessari ad acquisire determinate famiglie di risorse, il sistema estende il flusso tramite \textbf{UC3.3 -- Visualizzazione avviso copertura permessi parziale}. La verifica non viene bloccata: il sistema confronta i permessi concessi con quelli richiesti, registra la copertura parziale affinché sia tracciata nel riepilogo dello store e negli \textit{snapshot} futuri, e mostra un avviso che elenca puntualmente i permessi mancanti e le famiglie di risorse escluse dall'analisi, permettendo all'utente di proseguire consapevolmente con la registrazione o l'aggiornamento delle credenziali.
-    \end{itemize}
     \item \textbf{Scenari di errore:}
     \begin{itemize}
-        \item \textbf{Store inesistente o irraggiungibile, credenziali rifiutate o permessi minimi assenti:} qualora l'indirizzo inserito non corrisponda ad alcuno store Shopify raggiungibile, le chiavi API fornite vengano rifiutate da Shopify oppure l'applicazione personalizzata non disponga nemmeno dei permessi minimi necessari per accedere allo store, il flusso viene esteso tramite \textbf{UC3.2 -- Visualizzazione errore credenziali non valide}. Il sistema interrompe la verifica senza registrare lo store né sovrascrivere eventuali credenziali già salvate. L'utente viene lasciato nella schermata di inserimento di fronte a un messaggio diagnostico che indica la causa del fallimento (senza esporre le credenziali inserite), consentendogli di correggere i dati e ripetere l'operazione.
+        \item \textbf{Formato dominio non valido:} qualora l'indirizzo inserito sia vuoto o non rispetti il formato atteso per un dominio Shopify (\texttt{.myshopify.com}), il sistema impedisce di proseguire e mostra un messaggio di validazione che invita l'utente a correggere il dominio inserito.
     \end{itemize}
-    \item \textbf{User story associata:} Come tecnico voglio che il sistema verifichi subito le credenziali dello store per sapere se il collegamento è andato a buon fine.
+    \item \textbf{User story associata:} Come tecnico voglio inserire il dominio dello store Shopify per identificare univocamente il negozio su cui operare.
 \end{itemize}
 
-\subsubsection{UC3.2 - Visualizzazione errore credenziali non valide}
-\begin{itemize}
-    \item \textbf{Attore principale:} Tecnico;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC3.1} relativa al caso in cui non sia possibile accedere allo store;
-    \item \textbf{Precondizioni:} Durante \textbf{UC3.1} l'indirizzo indicato non corrisponde ad alcuno store raggiungibile, Shopify ha rifiutato le credenziali oppure l'applicazione non dispone dei permessi minimi per accedere allo store;
-    \item \textbf{Postcondizioni:} Lo store non viene registrato e le eventuali credenziali già salvate restano invariate; l'utente può correggere i dati inseriti;
-    \item \textbf{Scenario principale:}
-    \begin{enumerate}
-        \item Il sistema rileva l'impossibilità di accedere allo store;
-        \item Il sistema mostra un messaggio che indica la causa (store non raggiungibile, credenziali rifiutate o permessi minimi assenti), senza riportare le credenziali inserite.
-    \end{enumerate}
-    \item \textbf{User story associata:} Come tecnico voglio sapere se le credenziali o l'indirizzo dello store sono errati per poterli correggere.
-\end{itemize}
-
-\subsubsection{UC3.3 - Visualizzazione avviso copertura permessi parziale}
+\subsubsection{UC3.2 - Visualizzazione avviso copertura permessi parziale}
 % DA VALIDARE con Halue: permessi minimi e comportamento in caso di permessi mancanti (avviso o blocco)
 \begin{itemize}
     \item \textbf{Attore principale:} Tecnico;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC3.1} relativa al caso in cui l'applicazione personalizzata disponga dei permessi minimi per accedere allo store, ma non di tutti quelli necessari ad acquisire ogni famiglia di risorse. Lo store può comunque essere registrato e analizzato con copertura parziale;
-    \item \textbf{Precondizioni:} Durante \textbf{UC3.1} il sistema ha rilevato che mancano uno o più permessi necessari all'acquisizione di alcune famiglie di risorse;
-    \item \textbf{Postcondizioni:} L'utente conosce i permessi mancanti e le famiglie di risorse che non verranno acquisite; la registrazione (o l'aggiornamento delle credenziali) prosegue;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC3} e \textbf{UC5} relativa al caso in cui l'applicazione disponga dei permessi minimi per accedere allo store, ma non di tutti quelli necessari ad acquisire ogni famiglia di risorse. La registrazione o l'aggiornamento delle credenziali prosegue comunque con copertura parziale;
+    \item \textbf{Precondizioni:} Durante la verifica dei permessi in \textbf{UC3} o \textbf{UC5}, il sistema ha rilevato che mancano uno o più permessi necessari all'acquisizione di alcune famiglie di risorse;
+    \item \textbf{Postcondizioni:} L'utente conosce i permessi mancanti e le famiglie di risorse escluse dall'analisi; la registrazione dello store o l'aggiornamento delle credenziali prosegue e si conclude regolarmente;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema confronta i permessi concessi con quelli necessari;
-        \item Il sistema mostra un avviso con l'elenco dei permessi mancanti e delle famiglie di risorse che, senza di essi, non potranno essere acquisite;
-        \item Il sistema registra la copertura parziale, che verrà indicata nel riepilogo dello store e negli \textit{snapshot} successivi.
+        \item Il sistema individua l'elenco dei permessi mancanti e delle corrispondenti famiglie di risorse che non potranno essere acquisite;
+        \item Il sistema mostra all'utente un avviso con i dettagli dei permessi mancanti e delle risorse escluse dall'analisi;
+        \item Il sistema registra la copertura parziale, che verrà segnalata nel riepilogo dello store e negli \textit{snapshot} successivi.
     \end{enumerate}
     \item \textbf{User story associata:} Come tecnico voglio sapere quali permessi mancano all'applicazione e cosa non verrà analizzato, per decidere se integrarli.
 \end{itemize}
 
-\subsubsection{UC3.4 - Visualizzazione errore store già registrato}
+\subsubsection{UC3.E1 - Visualizzazione errore credenziali non valide}
+\begin{itemize}
+    \item \textbf{Attore principale:} Tecnico;
+    \item \textbf{Descrizione:} Scenario di errore associato a \textbf{UC3} relativo al caso in cui non sia possibile accedere allo store Shopify;
+    \item \textbf{Precondizioni:} Durante \textbf{UC3} il dominio indicato non corrisponde ad alcuno store raggiungibile, Shopify ha rifiutato le credenziali oppure mancano i permessi minimi di accesso;
+    \item \textbf{Postcondizioni:} Lo store non viene registrato e nessun dato viene salvato; l'utente può correggere i dati inseriti e riprovare;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema rileva l'impossibilità di accedere allo store con i dati forniti;
+        \item Il sistema interrompe la registrazione senza salvare credenziali;
+        \item Il sistema mostra un messaggio diagnostico che indica la causa del fallimento (store irraggiungibile, credenziali rifiutate o permessi minimi assenti), senza esporre le credenziali inserite.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come tecnico voglio sapere se le credenziali o l'indirizzo dello store sono errati per poterli correggere.
+\end{itemize}
+
+\subsubsection{UC3.E2 - Visualizzazione errore store già registrato}
 % DA VALIDARE con Halue: lo stesso store puo' essere registrato da organizzazioni diverse?
 \begin{itemize}
     \item \textbf{Attore principale:} Tecnico;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC3} relativa al caso in cui lo store indicato sia già registrato dall'organizzazione;
-    \item \textbf{Precondizioni:} L'utente ha avviato \textbf{UC3} e lo store indicato risulta già registrato dalla sua organizzazione;
-    \item \textbf{Postcondizioni:} Nessun nuovo store viene registrato;
+    \item \textbf{Descrizione:} Scenario di errore associato a \textbf{UC3} relativo al caso in cui lo store indicato sia già registrato dall'organizzazione;
+    \item \textbf{Precondizioni:} L'utente ha avviato \textbf{UC3} e il dominio indicato risulta già associato alla sua organizzazione;
+    \item \textbf{Postcondizioni:} Nessun nuovo store viene registrato e i dati esistenti restano invariati;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema rileva che lo store è già registrato;
-        \item Il sistema mostra un messaggio che lo indica e rimanda all'elenco degli store dell'organizzazione (\textbf{UC4}).
+        \item Il sistema rileva che lo store è già registrato per l'organizzazione;
+        \item Il sistema interrompe la procedura senza creare duplicati;
+        \item Il sistema mostra un messaggio esplicativo che segnala la presenza dello store e rimanda all'elenco degli store dell'organizzazione (\textbf{UC4}).
     \end{enumerate}
     \item \textbf{User story associata:} Come tecnico voglio sapere se lo store che sto registrando è già presente, per non creare duplicati.
 \end{itemize}
 
-\subsubsection{UC4 - Visualizzazione store dell'organizzazione}
+\subsubsection{UC4 - Visualizzazione dashboard degli store}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{assets/uc4.png}
-    \caption{UC4 - Visualizzazione store dell'organizzazione: dettaglio}
+    \includegraphics[width=1\textwidth]{assets/uc4.png}
+    \caption{UC4 - Visualizzazione dashboard degli store: dettaglio}
     \label{fig:uc4}
 \end{figure}
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} L'utente consulta nella dashboard l'elenco degli store registrati dalla propria organizzazione e, per ciascuno, lo stato. La dashboard è minimale e dà priorità all'esito dell'ultima scansione e alle segnalazioni attive (VE 02/12 D06);
-    \item \textbf{Precondizioni:} L'utente è autenticato;
-    \item \textbf{Postcondizioni:} L'utente visualizza lo stato aggiornato degli store della propria organizzazione;
+    \item \textbf{Descrizione:} L'utente accede alla dashboard della propria organizzazione per consultare lo stato degli store Shopify associati al proprio \textit{tenant}. La dashboard è minimale e dà priorità all'esito dell'ultima scansione e alle segnalazioni attive (VE 02/12 D06);
+    \item \textbf{Precondizioni:} L'utente è autenticato (\textbf{UC1});
+    \item \textbf{Postcondizioni:} L'utente visualizza la dashboard aggiornata degli store della propria organizzazione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente accede alla dashboard;
-        \item Il sistema mostra, per ogni store registrato, il nome e l'indirizzo, lo stato delle credenziali e dei permessi, la data e l'esito dell'ultima scansione e la prossima scansione pianificata;
-        \item Il sistema mostra un riepilogo dell'ultimo \textit{snapshot}: numero di entità per tipologia, numero di segnalazioni per severità ed eventuali famiglie di risorse non acquisite;
-        \item Dalla dashboard l'utente può accedere alla scansione (\textbf{UC7}), al catalogo delle entità (\textbf{UC12}) e alle segnalazioni (\textbf{UC17}).
+        \item L'utente accede alla dashboard della piattaforma;
+        \item Il sistema recupera le informazioni sugli store associati all'organizzazione (\textit{tenant}) dell'utente;
+        \item Il sistema mostra la dashboard aggiornata dell'organizzazione.
     \end{enumerate}
-    \item \textbf{Estensioni:}
-    \begin{itemize}
-        \item \textbf{Nessuno store registrato:} qualora l'organizzazione dell'utente non abbia ancora alcun store collegato a Sonar, il sistema non mostra alcun riquadro di riepilogo operativo ma presenta un invito esplicito a procedere con la registrazione (\textbf{UC3}), lasciando l'utente nella dashboard pronto ad avviare il collegamento del primo store.
-        \item \textbf{Store registrato ma mai scansionato:} qualora lo store risulti regolarmente registrato ma non sia ancora stato prodotto alcuno snapshot, il sistema mostra i dati identificativi dello store e lo stato delle credenziali/permessi, segnalando in modo chiaro che non è ancora disponibile alcuna analisi e proponendo all'utente l'avvio della prima scansione (\textbf{UC7}), in modo che possa generare subito la baseline documentale.
-    \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere a colpo d'occhio lo stato degli store della mia organizzazione per capire se la documentazione è aggiornata e se ci sono problemi.
 \end{itemize}
 
+\subsubsection{UC4.1 - Visualizzazione dashboard con store registrati}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Specializzazione di \textbf{UC4} relativa al caso in cui l'organizzazione dell'utente disponga di almeno uno store registrato in \textbf{Sonar};
+    \item \textbf{Precondizioni:} L'utente è autenticato e l'organizzazione ha almeno uno store registrato;
+    \item \textbf{Postcondizioni:} L'utente visualizza l'elenco degli store registrati dalla propria organizzazione con il relativo riepilogo di stato;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente accede alla dashboard;
+        \item Il sistema recupera e mostra l'elenco degli store associati all'organizzazione;
+        \item Per ciascuno store presente in elenco, il sistema mostra il riepilogo del singolo store (\textbf{include UC4.3});
+        \item Dalla dashboard l'utente può selezionare uno store per accedere alle relative funzionalità operative (come avvio scansione, consultazione del catalogo entità e consultazione delle segnalazioni).
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio visualizzare l'elenco degli store collegati alla mia organizzazione per monitorarne rapidamente lo stato.
+\end{itemize}
+
+\subsubsection{UC4.2 - Visualizzazione dashboard senza store registrati}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Specializzazione di \textbf{UC4} relativa al caso in cui l'organizzazione dell'utente non abbia ancora collegato alcuno store Shopify a \textbf{Sonar};
+    \item \textbf{Precondizioni:} L'utente è autenticato e l'organizzazione non ha alcuno store registrato;
+    \item \textbf{Postcondizioni:} L'utente viene informato dell'assenza di store registrati per la propria organizzazione;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente accede alla dashboard;
+        \item Il sistema rileva che non esistono store associati all'organizzazione;
+        \item Il sistema mostra una vista vuota con un messaggio esplicito che segnala l'assenza di store collegati (proponendo l'accesso diretto a \textbf{UC3} agli utenti con ruolo di Tecnico o Admin, oppure invitando l'Utente base a richiederne la registrazione a un Tecnico dell'organizzazione).
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio essere avvisato in modo chiaro se la mia organizzazione non ha ancora collegato alcuno store, sapendo come procedere in base al mio ruolo.
+\end{itemize}
+
+\subsubsection{UC4.3 - Visualizzazione singolo store}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} L'utente consulta il riepilogo informativo di un singolo store registrato dalla propria organizzazione;
+    \item \textbf{Precondizioni:} L'utente è autenticato e l'organizzazione dispone di almeno uno store registrato da mostrare;
+    \item \textbf{Postcondizioni:} L'utente visualizza le informazioni principali di stato del singolo store;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema visualizza il nome dello store (\textbf{include UC4.4});
+        \item Il sistema visualizza l'indirizzo web dello store (\textbf{include UC4.5});
+        \item Il sistema visualizza lo stato delle credenziali e dei permessi (\textbf{include UC4.6});
+        \item Il sistema visualizza lo stato dell'ultima scansione (\textbf{include UC4.7});
+        \item Il sistema visualizza la data della prossima scansione pianificata (\textbf{include UC4.8}) (punto di estensione per \textbf{UC4.9}).
+    \end{enumerate}
+    \item \textbf{Estensioni:}
+    \begin{itemize}
+        \item \textbf{Presenza di almeno uno snapshot dello store (\textbf{UC4.9}):} qualora sia già stato prodotto almeno uno \textit{snapshot} per lo store, il flusso viene esteso tramite \textbf{UC4.9 -- Visualizzazione riepilogo ultimo snapshot}, arricchendo la scheda dello store con i contatori delle entità, le segnalazioni attive per severità e le eventuali risorse non acquisite.
+    \end{itemize}
+    \item \textbf{User story associata:} Come utente autenticato voglio consultare le informazioni essenziali di ciascuno store registrato per verificarne subito operatività e aggiornamento.
+\end{itemize}
+
+\subsubsection{UC4.4 - Visualizzazione nome store}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} L'utente visualizza il nome identificativo di uno store registrato dalla propria organizzazione;
+    \item \textbf{Precondizioni:} L'utente è autenticato e sta consultando i dati di uno store dell'organizzazione;
+    \item \textbf{Postcondizioni:} Il nome dello store è visibile all'utente;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema recupera il nome dello store associato all'organizzazione e lo mostra nella vista dello store.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio vedere il nome dello store per distinguerlo immediatamente dagli altri store dell'organizzazione.
+\end{itemize}
+
+\subsubsection{UC4.5 - Visualizzazione indirizzo web store}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} L'utente visualizza il dominio (\texttt{.myshopify.com}) di uno store registrato dalla propria organizzazione;
+    \item \textbf{Precondizioni:} L'utente è autenticato e sta consultando i dati di uno store dell'organizzazione;
+    \item \textbf{Postcondizioni:} L'indirizzo web dello store è visibile all'utente;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema recupera l'indirizzo web dello store e lo mostra nella vista dello store.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio vedere l'indirizzo web dello store per verificarne con certezza il dominio Shopify collegato.
+\end{itemize}
+
+\subsubsection{UC4.6 - Visualizzazione stato credenziali e permessi}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} L'utente visualizza la validità delle credenziali di accesso allo store e l'eventuale copertura parziale dei permessi concessi;
+    \item \textbf{Precondizioni:} L'utente è autenticato e sta consultando i dati di uno store dell'organizzazione;
+    \item \textbf{Postcondizioni:} L'utente conosce lo stato attuale delle credenziali e della copertura dei permessi dello store;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema mostra se le credenziali risultano valide o scadute/revocate e indica l'eventuale copertura parziale dei permessi di accesso allo store.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio vedere lo stato delle credenziali e dei permessi dello store per sapere subito se occorre aggiornarli.
+\end{itemize}
+
+\subsubsection{UC4.7 - Visualizzazione stato ultima scansione}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} L'utente visualizza la data e l'esito dell'ultima scansione eseguita sullo store, oppure l'indicazione che non è ancora stata eseguita alcuna scansione;
+    \item \textbf{Precondizioni:} L'utente è autenticato e sta consultando i dati di uno store dell'organizzazione;
+    \item \textbf{Postcondizioni:} L'utente conosce la data e l'esito dell'ultima scansione dello store, oppure sa che lo store non è ancora stato scansionato;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema verifica la presenza di scansioni per lo store e mostra la data e l'esito dell'ultima scansione eseguita (oppure segnala che nessuna analisi è ancora disponibile, proponendo l'avvio della prima scansione tramite \textbf{UC7}).
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio vedere data ed esito dell'ultima scansione (o sapere se lo store non è mai stato scansionato) per capire quanto è aggiornata la documentazione.
+\end{itemize}
+
+\subsubsection{UC4.8 - Visualizzazione prossima scansione pianificata}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} L'utente visualizza la data prevista per la successiva scansione automatica configurata sullo store, oppure l'indicazione che la pianificazione non è attiva;
+    \item \textbf{Precondizioni:} L'utente è autenticato e sta consultando i dati di uno store dell'organizzazione;
+    \item \textbf{Postcondizioni:} L'utente conosce la data della prossima scansione pianificata o lo stato di pianificazione disattivata;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema recupera l'eventuale pianificazione attiva per lo store e mostra la data della prossima esecuzione prevista (o indica che nessuna scansione periodica è attiva).
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio vedere quando è prevista la prossima scansione automatica dello store per pianificare eventuali verifiche.
+\end{itemize}
+
+\subsubsection{UC4.9 - Visualizzazione riepilogo ultimo snapshot}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC4.3} che mostra il riepilogo sintetico dell'ultimo \textit{snapshot} disponibile per lo store, comprensivo del numero di entità per tipologia, del numero di segnalazioni attive per severità e delle eventuali famiglie di risorse non acquisite;
+    \item \textbf{Precondizioni:} Durante \textbf{UC4.3}, per lo store esaminato esiste almeno uno \textit{snapshot} completato;
+    \item \textbf{Postcondizioni:} L'utente visualizza il riepilogo aggiornato dell'ultimo \textit{snapshot} all'interno della vista dello store;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema recupera i dati aggregati dell'ultimo \textit{snapshot} dello store;
+        \item Il sistema mostra il numero di entità rilevate suddivise per tipologia, il numero di segnalazioni attive suddivise per severità e le eventuali famiglie di risorse non acquisite.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio vedere nella scheda dello store un riepilogo immediato di entità, segnalazioni attive ed eventuali lacune dell'ultimo snapshot per valutare subito lo stato dello store.
+\end{itemize}
+
 \subsubsection{UC5 - Aggiornamento credenziali store}
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.9\textwidth]{assets/uc5.png}
+    \includegraphics[width=0.95\textwidth]{assets/uc5.png}
     \caption{UC5 - Aggiornamento credenziali store: dettaglio}
     \label{fig:uc5}
 \end{figure}
@@ -334,29 +421,47 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
     \item \textbf{Attore principale:} Tecnico;
     \item \textbf{Attore secondario:} Shopify;
     \item \textbf{Descrizione:} L'utente sostituisce le credenziali di accesso di uno store già registrato, ad esempio quando sono state rigenerate o revocate su Shopify;
-    \item \textbf{Precondizioni:} L'utente è autenticato e la sua organizzazione ha registrato lo store;
+    \item \textbf{Precondizioni:} L'utente è autenticato come Tecnico (\textbf{UC1}) e la sua organizzazione ha registrato lo store;
     \item \textbf{Postcondizioni:} Le nuove credenziali sono verificate e conservate in forma protetta al posto delle precedenti, che vengono eliminate;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente seleziona il comando di aggiornamento delle credenziali dal riepilogo dello store;
-        \item L'utente inserisce le nuove credenziali di accesso;
-        \item Il sistema verifica le credenziali presso Shopify (\textbf{include UC3.1});
+        \item L'utente conferma o reinserisce il dominio dello store selezionato (\textbf{include UC3.1}), che deve corrispondere allo store di cui si stanno aggiornando le credenziali;
+        \item L'utente fornisce o autorizza le nuove credenziali di accesso in sola lettura verso Shopify;
+        \item Il sistema verifica presso Shopify la raggiungibilità dello store, la validità delle nuove credenziali e i permessi concessi (punto di estensione per \textbf{UC3.2});
         \item Il sistema sostituisce le credenziali precedenti con quelle nuove e conferma l'operazione.
     \end{enumerate}
-    \item \textbf{Scenari di errore:}
+    \item \textbf{Estensioni:}
     \begin{itemize}
-        \item \textbf{Copertura permessi parziale:} qualora le nuove credenziali consentano l'accesso allo store con i permessi minimi ma manchino uno o più permessi necessari per alcune famiglie di risorse, il flusso viene esteso tramite \textbf{UC3.3 -- Visualizzazione avviso copertura permessi parziale}. L'aggiornamento non viene bloccato: il sistema mostra i permessi mancanti e le risorse escluse, registra la copertura parziale e consente all'utente di completare consapevolmente la sostituzione delle credenziali.
+        \item \textbf{Copertura permessi parziale (\textbf{UC3.2}):} qualora le nuove credenziali consentano l'accesso allo store con i permessi minimi ma manchino uno o più permessi necessari per alcune famiglie di risorse, il flusso viene esteso tramite \textbf{UC3.2 -- Visualizzazione avviso copertura permessi parziale}. L'aggiornamento non viene bloccato: il sistema mostra i permessi mancanti e le risorse escluse, registra la copertura parziale e completa regolarmente la sostituzione delle credenziali;
+        % DA VALIDARE con Halue: se gli scope di sola lettura sono richiesti automaticamente dal flusso OAuth, il caso di permessi eccedenti potrebbe non presentarsi
+        \item \textbf{Permessi concessi più ampi del necessario:} qualora le nuove credenziali includano permessi eccedenti rispetto alla sola lettura, il sistema completa regolarmente l'aggiornamento e mostra un avviso informativo che invita a limitare i permessi alla sola lettura.
     \end{itemize}
     \item \textbf{Scenari di errore:}
     \begin{itemize}
-        \item \textbf{Verifica delle credenziali non superata:} qualora, durante la verifica delle nuove chiavi API (\textbf{UC3.1}), si verifichi un errore bloccante (store inesistente o irraggiungibile, credenziali rifiutate o assenza dei permessi minimi), il sistema attiva \textbf{UC3.2 -- Visualizzazione errore credenziali non valide}. L'aggiornamento viene interrotto e le credenziali precedentemente salvate restano invariate, lasciando l'utente nella schermata di modifica con un messaggio diagnostico (senza esporre i valori inseriti) così da poter riprovare.
+        \item \textbf{Credenziali non valide o store irraggiungibile (\textbf{UC5.E1}):} qualora lo store risulti irraggiungibile, le nuove credenziali vengano rifiutate da Shopify oppure manchino i permessi minimi di accesso, l'aggiornamento viene interrotto lasciando invariate le credenziali salvate in precedenza e il sistema presenta l'errore descritto in \textbf{UC5.E1}.
     \end{itemize}
     \item \textbf{User story associata:} Come tecnico voglio aggiornare le credenziali dello store per continuare ad analizzarlo dopo averle rigenerate.
 \end{itemize}
 
+\subsubsection{UC5.E1 - Visualizzazione errore credenziali non valide}
+\begin{itemize}
+    \item \textbf{Attore principale:} Tecnico;
+    \item \textbf{Descrizione:} Scenario di errore associato a \textbf{UC5}, relativo al fallimento della verifica delle nuove credenziali inserite per uno store già registrato;
+    \item \textbf{Precondizioni:} Durante \textbf{UC5} lo store risulta irraggiungibile, Shopify ha rifiutato le nuove credenziali oppure mancano i permessi minimi necessari;
+    \item \textbf{Postcondizioni:} Le credenziali precedentemente salvate restano invariate e l'utente può correggere i dati inseriti e riprovare;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema rileva l'impossibilità di accedere allo store con le nuove credenziali;
+        \item Il sistema interrompe l'aggiornamento mantenendo intatte le credenziali precedenti;
+        \item Il sistema mostra un messaggio diagnostico che indica la causa del fallimento (store irraggiungibile, credenziali rifiutate o permessi minimi assenti), senza esporre le credenziali inserite.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come tecnico voglio essere informato se le nuove credenziali inserite non sono valide, senza perdere la configurazione precedente, per poterle correggere.
+\end{itemize}
+
 \subsubsection{UC6 - Rimozione store}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{assets/uc6.png}
     \caption{UC6 - Rimozione store: dettaglio}
@@ -365,37 +470,35 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
 \begin{itemize}
     \item \textbf{Attore principale:} Admin;
     \item \textbf{Descrizione:} L'utente rimuove da \textbf{Sonar} uno store registrato dalla propria organizzazione. La rimozione è definitiva (VE 02/12 D04) e riguarda esclusivamente i dati conservati da \textbf{Sonar}: lo store su Shopify non viene modificato in alcun modo;
-    \item \textbf{Precondizioni:} L'utente è autenticato, la sua organizzazione ha registrato lo store e non è in corso alcuna scansione;
+    \item \textbf{Precondizioni:} L'utente è autenticato come Admin (\textbf{UC1}) e la sua organizzazione ha registrato lo store;
     \item \textbf{Postcondizioni:} Lo store, le relative credenziali, gli \textit{snapshot} e le scansioni pianificate sono eliminati definitivamente da \textbf{Sonar}, senza possibilità di recupero;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente seleziona il comando di rimozione dal riepilogo dello store;
+        \item Il sistema verifica che non sia in corso alcuna scansione sullo store;
         \item Il sistema chiede conferma indicando quali dati verranno eliminati e che l'operazione non è reversibile;
         \item L'utente conferma la rimozione;
-        \item Il sistema elimina i dati dello store e annulla le scansioni pianificate;
-        \item Il sistema riporta l'utente alla dashboard.
+        \item Il sistema elimina i dati dello store e annulla le eventuali scansioni pianificate;
+        \item Il sistema riporta l'utente alla dashboard (\textbf{UC4}).
     \end{enumerate}
-    \item \textbf{Estensioni:}
-    \begin{itemize}
-        \item \textbf{L'utente annulla la conferma:} qualora, dopo aver selezionato la rimozione dello store e preso visione dei dati che verrebbero eliminati, l'utente annulli l'operazione o chiuda la richiesta di conferma, il sistema non procede ad alcuna eliminazione. Tutti i dati dello store, le credenziali, gli snapshot e le pianificazioni restano invariati e l'utente viene riportato alla vista dello store o alla dashboard, potendo riprendere normalmente le altre attività.
-    \end{itemize}
     \item \textbf{Scenari di errore:}
     \begin{itemize}
-        \item \textbf{Scansione in corso sullo store:} qualora l'utente tenti di rimuovere lo store mentre risulta attiva una scansione (avviata manualmente o tramite temporizzatore), il sistema blocca l'operazione di rimozione per preservare l'integrità dell'esecuzione e dei dati associati. Nessun dato viene eliminato e lo store rimane registrato con la scansione in corso: l'utente riceve un messaggio esplicativo che lo invita ad attendere il completamento o l'interruzione della scansione prima di ripetere la richiesta.
+        \item \textbf{Scansione in corso sullo store (\textbf{UC6.E1}):} qualora l'utente tenti di rimuovere lo store mentre risulta attiva una scansione (avviata manualmente o secondo pianificazione), il sistema blocca l'operazione senza eliminare alcun dato e presenta l'errore descritto in \textbf{UC6.E1};
+        \item \textbf{Annullamento della conferma da parte dell'utente:} qualora, dopo aver preso visione dei dati che verrebbero eliminati, l'utente annulli l'operazione o chiuda la richiesta di conferma, il sistema interrompe la procedura senza eliminare alcun dato; lo store, le credenziali, gli \textit{snapshot} e le pianificazioni restano invariati e l'utente torna alla vista dello store o alla dashboard.
     \end{itemize}
     \item \textbf{User story associata:} Come admin voglio rimuovere uno store da Sonar quando non serve più analizzarlo.
 \end{itemize}
 
-\subsubsection{UC6.1 - Negazione rimozione store durante scansione}
+\subsubsection{UC6.E1 - Negazione rimozione store durante scansione}
 \begin{itemize}
     \item \textbf{Attore principale:} Admin;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC6} relativa al caso in cui sia in corso una scansione dello store da rimuovere;
-    \item \textbf{Precondizioni:} L'utente ha avviato \textbf{UC6} mentre è in corso una scansione dello store, avviata manualmente (\textbf{UC7}) o dal Temporizzatore (\textbf{UC8});
-    \item \textbf{Postcondizioni:} Nessun dato dello store viene eliminato;
+    \item \textbf{Descrizione:} Scenario di errore associato a \textbf{UC6}, relativo al tentativo di rimuovere uno store mentre è in corso una scansione;
+    \item \textbf{Precondizioni:} L'utente ha avviato \textbf{UC6} mentre è attiva una scansione sullo store (avviata manualmente o secondo la pianificazione configurata);
+    \item \textbf{Postcondizioni:} Nessun dato dello store viene eliminato e la scansione in corso prosegue regolarmente;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema rileva la scansione in corso e impedisce la rimozione;
-        \item Il sistema mostra un messaggio che invita a ripetere l'operazione al termine della scansione.
+        \item Il sistema rileva che è in corso una scansione sullo store e blocca la rimozione;
+        \item Il sistema mostra un messaggio esplicativo che invita l'utente ad attendere il completamento della scansione prima di ripetere l'operazione.
     \end{enumerate}
     \item \textbf{User story associata:} Come admin voglio che il sistema impedisca la rimozione di uno store quando è in corso una scansione.
 \end{itemize}
