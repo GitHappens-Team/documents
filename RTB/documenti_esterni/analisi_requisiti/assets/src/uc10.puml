@@ -6,7 +6,14 @@ skinparam shadowing false
 actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC10 - Monitoraggio della scansione" as UC10
+    usecase "UC10 - Consultazione\nnotifiche" as UC10
+    usecase "UC10.2 - Consultazione elenco\nsenza notifiche" as UC10_2
+    usecase "UC10.1 - Consultazione elenco\ncon presenza notifiche" as UC10_1
+    usecase "UC10.3 - Visualizzazione\nsingola notifica" as UC10_3
+
+    UC10 <|-- UC10_2
+    UC10 <|-- UC10_1
+    UC10_1 ..> UC10_3 : <<include>>
 }
 
 AuthUser -- UC10

@@ -1,19 +1,35 @@
 @startuml
-top to bottom direction
+left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC12 - Consultazione catalogo entità" as UC12
+    usecase "UC12 - Visualizzazione\ndettaglio entità" as UC12
 
-    usecase "UC12.1 - Visualizzazione famiglie\ndi risorse non acquisite" as UC12_1
+    usecase "UC12.5 - Visualizzazione informazioni\nnon acquisite di un'entità" as UC12_5
+    usecase "UC12.4 - Visualizzazione statistiche\nutilizzo metafield" as UC12_4
 
-    UC12_1 ..> UC12 : <<extend>>
-    note on link
-      Snapshot con copertura parziale
+    usecase "UC12.3 - Visualizzazione segnalazioni,\nannotazioni e descrizione" as UC12_3
+    usecase "UC12.2 - Visualizzazione\ndipendenze entità" as UC12_2
+    usecase "UC12.1 - Visualizzazione\nattributi entità" as UC12_1
+
+    UC12 <.. UC12_5 : <<extend>>
+    note bottom on link
+      Informazioni dell'entità
+      non acquisite o non analizzate
     end note
+
+    UC12 <.. UC12_4 : <<extend>>
+    note bottom on link
+      L'entità è una definizione
+      di metafield
+    end note
+
+    UC12 ..> UC12_3 : <<include>>
+    UC12 ..> UC12_2 : <<include>>
+    UC12 ..> UC12_1 : <<include>>
 }
 
 AuthUser -- UC12

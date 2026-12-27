@@ -1,0 +1,25 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Tecnico" as Tecnico
+
+rectangle "Sonar" {
+    rectangle " " #line:transparent {
+        usecase "UC8 - Configurazione\nscansione pianificata" as UC8
+        usecase "UC8.2 - Disattivazione\nscansione pianificata" as UC8_2
+        usecase "UC8.1 - Impostazione\nfrequenza scansione" as UC8_1
+
+        UC8 <|-- UC8_2
+        UC8 <|-- UC8_1
+    }
+
+    rectangle "Scenari di errore" {
+        usecase "UC8.E1 - Visualizzazione errore\nparametri di pianificazione non validi" as UC8_E1
+    }
+}
+
+Tecnico -- UC8
+Tecnico -- UC8_E1
+@enduml

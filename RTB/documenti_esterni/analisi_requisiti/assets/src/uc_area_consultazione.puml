@@ -7,8 +7,8 @@ actor "Utente base" as AuthUser
 actor "Servizio di generazione\ndel linguaggio" as LLM <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC12 - Consultazione\ncatalogo entità" as UC12
-    usecase "UC13 - Visualizzazione\ndettaglio entità" as UC13
+    usecase "UC11 - Consultazione\ncatalogo entità" as UC11
+    usecase "UC12 - Visualizzazione\ndettaglio entità" as UC12
     usecase "UC14 - Generazione descrizione\nin linguaggio naturale" as UC14
     usecase "UC15 - Gestione annotazioni\nsu un'entità" as UC15
     usecase "UC16 - Stima dell'impatto della\nrimozione di un'entità" as UC16
@@ -18,8 +18,8 @@ rectangle "Sonar" {
     usecase "UC20 - Ispezione evidenza\ndi una dipendenza" as UC20
 }
 
+AuthUser -- UC11
 AuthUser -- UC12
-AuthUser -- UC13
 AuthUser -- UC14
 AuthUser -- UC15
 AuthUser -- UC16

@@ -6,7 +6,35 @@ skinparam shadowing false
 actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC11 - Consultazione notifiche" as UC11
+    usecase "UC11 - Consultazione\ncatalogo entità" as UC11
+
+    usecase "UC11.2 - Visualizzazione assenza\nsnapshot disponibili" as UC11_2
+
+    usecase "UC11.1 - Consultazione catalogo\ncon snapshot disponibile" as UC11_1
+    usecase "UC11.5 - Visualizzazione famiglie\ndi risorse non acquisite" as UC11_5
+    usecase "UC11.4 - Consultazione catalogo\ndi uno snapshot precedente" as UC11_4
+    usecase "UC11.3 - Ricerca, filtro\ne ordinamento entità" as UC11_3
+
+    UC11 <|-- UC11_2
+    UC11 <|-- UC11_1
+
+    UC11_1 <.. UC11_5 : <<extend>>
+    note bottom on link
+      Snapshot con
+      copertura parziale
+    end note
+
+    UC11_1 <.. UC11_4 : <<extend>>
+    note bottom on link
+      Selezione di uno
+      snapshot storico
+    end note
+
+    UC11_1 <.. UC11_3 : <<extend>>
+    note top on link
+      Applicazione ricerca,
+      filtri o ordinamento
+    end note
 }
 
 AuthUser -- UC11

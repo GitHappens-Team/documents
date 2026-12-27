@@ -5,24 +5,20 @@ skinparam shadowing false
 
 actor "Utente base" as AuthUser
 actor "Tecnico" as Tecnico
-actor "Temporizzatore" as Scheduler
 actor "Shopify" as Shopify <<sistema esterno>>
 
-Tecnico -up-|> AuthUser
+Tecnico -left-|> AuthUser
 
 rectangle "Sonar" {
     usecase "UC7 - Avvio\nscansione manuale" as UC7
-    usecase "UC8 - Esecuzione\nscansione pianificata" as UC8
-    usecase "UC9 - Configurazione\nscansione pianificata" as UC9
-    usecase "UC10 - Monitoraggio\ndella scansione" as UC10
-    usecase "UC11 - Consultazione\nnotifiche" as UC11
+    usecase "UC9 - Monitoraggio\ndella scansione" as UC9
+    usecase "UC10 - Consultazione\nnotifiche" as UC10
+    usecase "UC8 - Configurazione\nscansione pianificata" as UC8
 }
 
 AuthUser -- UC7
-AuthUser -- UC10
-AuthUser -- UC11
-Tecnico -- UC9
-Scheduler -- UC8
 UC7 -- Shopify
-UC8 -- Shopify
+AuthUser -- UC9
+AuthUser -- UC10
+Tecnico -- UC8
 @enduml

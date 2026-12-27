@@ -3,11 +3,46 @@ left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
-actor "Tecnico" as Tecnico
+actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC9 - Configurazione scansione pianificata" as UC9
+    usecase "UC9 - Monitoraggio\ndella scansione" as UC9
+
+    usecase "UC9.3 - Visualizzazione esito\nscansione fallita" as UC9_3
+
+    usecase "UC9.2 - Visualizzazione esito\nscansione conclusa" as UC9_2
+    usecase "UC9.9 - Visualizzazione\nrisorse consumate" as UC9_9
+    usecase "UC9.8 - Visualizzazione\nnumero entità acquisite" as UC9_8
+    usecase "UC9.7 - Visualizzazione\ndurata scansione" as UC9_7
+
+    usecase "UC9.10 - Visualizzazione\nrisorse non acquisite" as UC9_10
+
+    usecase "UC9.1 - Monitoraggio\nscansione in corso" as UC9_1
+    usecase "UC9.6 - Visualizzazione contatori\nparziali entità acquisite" as UC9_6
+    usecase "UC9.5 - Visualizzazione avanzamento\nper famiglia di risorse" as UC9_5
+    usecase "UC9.4 - Visualizzazione\nfase corrente" as UC9_4
+
+    UC9 <|-- UC9_3
+    UC9 <|-- UC9_2
+    UC9 <|-- UC9_1
+
+    UC9_2 ..> UC9_9 : <<include>>
+    UC9_2 ..> UC9_8 : <<include>>
+    UC9_2 ..> UC9_7 : <<include>>
+
+    UC9_2 <.. UC9_10 : <<extend>>
+    UC9_1 <.. UC9_10 : <<extend>>
+
+    note right of UC9_10
+      Condizione:
+      Presenza di risorse non acquisite
+      o file non analizzati
+    end note
+
+    UC9_1 ..> UC9_6 : <<include>>
+    UC9_1 ..> UC9_5 : <<include>>
+    UC9_1 ..> UC9_4 : <<include>>
 }
 
-Tecnico -- UC9
+AuthUser -- UC9
 @enduml
