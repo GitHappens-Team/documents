@@ -757,7 +757,8 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 % - "Gestione annotazioni" diviso in quattro casi d'uso separati, perche' univa obiettivi diversi
 %   dell'utente: inserimento (UC15), modifica (UC26-TMP), rimozione (UC27-TMP) e marcatura come
 %   intenzionale (UC28-TMP). Nessun extend o padre comune: sono tutti avviati dall'utente.
-% - UC15.1 (conferma eliminazione) rimosso: la conferma e' un passo di UC27-TMP.
+% - UC15.1 (conferma eliminazione) sostituito da UC29-TMP (conferma operazione), incluso da UC27-TMP:
+%   la conferma e' sempre richiesta e puo' essere riutilizzata da altre rimozioni (es. UC6, da concordare).
 % - UC15.2 (entita' non piu' presente) rimosso: riguarda la visualizzazione, quindi e' descritto in UC13.
 % - I numeri con suffisso -TMP sono provvisori, da sistemare con la rinumerazione finale.
 \subsubsection{UC15 - Inserimento annotazione}
@@ -819,7 +820,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente seleziona il comando di rimozione dell'annotazione;
-        \item Il sistema chiede conferma dell'eliminazione;
+        \item Il sistema chiede conferma dell'eliminazione (\textbf{UC29-TMP});
         \item Ottenuta la conferma, il sistema elimina l'annotazione.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio eliminare un'annotazione non più valida per mantenere aggiornata la documentazione.
@@ -843,6 +844,44 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
         \item Il sistema salva la marcatura, indicandone l'autore e la data.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio marcare un'entità come intenzionale per segnalare al gruppo di lavoro che non va rimossa.
+\end{itemize}
+
+\subsubsection{UC29-TMP - Conferma operazione}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/uc29_tmp.png}
+    \caption{UC29-TMP - Conferma operazione}
+    \label{fig:uc29_tmp}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} L'utente conferma un'operazione non reversibile prima che venga eseguita. Caso d'uso incluso da \textbf{UC27-TMP};
+    \item \textbf{Precondizioni:} L'utente ha richiesto un'operazione che necessita di conferma;
+    \item \textbf{Postcondizioni:} L'operazione richiesta è confermata e può essere eseguita;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema chiede conferma, indicando l'operazione richiesta e i suoi effetti;
+        \item L'utente conferma.
+    \end{enumerate}
+    \item \textbf{Estensioni:}
+    \begin{itemize}
+        \item \textbf{L'utente annulla l'operazione:} il flusso viene esteso tramite \textbf{UC29.1-TMP -- Annullamento operazione}.
+    \end{itemize}
+    \item \textbf{User story associata:} Come utente autenticato voglio confermare le operazioni non reversibili per evitare cancellazioni accidentali.
+\end{itemize}
+
+\subsubsection{UC29.1-TMP - Annullamento operazione}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC29-TMP} relativa all'annullamento dell'operazione richiesta;
+    \item \textbf{Precondizioni:} Durante \textbf{UC29-TMP} il sistema ha chiesto conferma dell'operazione;
+    \item \textbf{Postcondizioni:} L'operazione non viene eseguita e i dati restano invariati;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente annulla l'operazione;
+        \item Il sistema riporta l'utente alla schermata da cui aveva richiesto l'operazione.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio poter annullare un'operazione non reversibile richiesta per errore.
 \end{itemize}
 
 \subsubsection{UC16 - Stima dell'impatto della rimozione di un'entità}

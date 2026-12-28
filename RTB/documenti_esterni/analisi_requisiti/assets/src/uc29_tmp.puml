@@ -1,0 +1,20 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC29-TMP - Conferma operazione" as UC29_TMP
+    usecase "UC29.1-TMP - Annullamento operazione" as UC29_1_TMP
+
+    UC29_1_TMP .up.> UC29_TMP : <<extend>>
+    note on link
+      L'utente annulla
+      l'operazione richiesta
+    end note
+}
+
+AuthUser -right- UC29_TMP
+@enduml

@@ -7,6 +7,9 @@ actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
     usecase "UC27-TMP - Rimozione annotazione" as UC27_TMP
+    usecase "UC29-TMP - Conferma operazione" as UC29_TMP
+
+    UC27_TMP ..> UC29_TMP : <<include>>
 }
 
 AuthUser -right- UC27_TMP
