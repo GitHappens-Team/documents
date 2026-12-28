@@ -1022,19 +1022,14 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Postcondizioni:} L'utente conosce la motivazione e le evidenze della segnalazione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema mostra la regola che ha generato la segnalazione, con identificativo, descrizione e severità;
+        \item Il sistema mostra la regola che ha generato la segnalazione, con identificativo, descrizione e severità, e l'entità coinvolta;
         \item Il sistema mostra la motivazione in forma testuale, comprensibile all'utente;
-        \item Il sistema mostra le evidenze su cui si basa la segnalazione, come i riferimenti nel codice del tema (file e righe) o i conteggi del campionamento, distinguendo ciò che è stato letto da ciò che è stato dedotto;
-        \item Il sistema mostra le indicazioni operative per un eventuale intervento manuale sullo store, che \textbf{Sonar} non esegue;
-        \item L'utente può accedere al dettaglio dell'entità coinvolta (\textbf{UC13}).
+        \item Il sistema mostra le evidenze su cui si basa la segnalazione, come i riferimenti nel codice del tema (file e righe) o i conteggi del campionamento, con il livello di confidenza e distinguendo ciò che è stato letto da ciò che è stato dedotto;
+        \item Il sistema mostra le indicazioni per un eventuale intervento manuale sullo store, che \textbf{Sonar} non esegue.
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
         \item \textbf{Evidenze incomplete a causa di una copertura parziale:} qualora lo \textit{snapshot} su cui è stata rilevata la segnalazione presenti una copertura parziale (ad esempio file del tema non analizzabili o famiglie di risorse non acquisite), il flusso viene esteso tramite \textbf{UC18.1 -- Visualizzazione avviso evidenze incomplete}. Il sistema mostra comunque i dettagli disponibili ma evidenzia chiaramente quali parti rilevanti non hanno potuto essere verificate e in che modo l'incompletezza incide sull'affidabilità della segnalazione, evitando di trarre conclusioni definitive su elementi non osservabili.
-    \end{itemize}
-    \item \textbf{Scenari di errore:}
-    \begin{itemize}
-        \item \textbf{Entità o risorsa collegata non più disponibile:} qualora uno degli elementi richiamati dal dettaglio della segnalazione (ad esempio un'entità correlata o il file di origine) non risulti più accessibile o presente nel contesto dello \textit{snapshot} consultato, il sistema segnala esplicitamente la mancata disponibilità del collegamento senza interrompere la visualizzazione del resto della scheda, lasciando l'utente in grado di consultare la motivazione, le restanti evidenze e le indicazioni operative.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere le evidenze di una segnalazione per verificare che sia corretta prima di intervenire sullo store.
 \end{itemize}
@@ -1047,8 +1042,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Postcondizioni:} L'utente sa che le evidenze sono incomplete e come questo incide sull'affidabilità della segnalazione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema individua le parti dello store rilevanti per la segnalazione che non sono state acquisite o analizzate;
-        \item Il sistema le indica insieme alle evidenze, precisando l'effetto sull'affidabilità della segnalazione.
+        \item Il sistema indica, insieme alle evidenze, le parti dello store rilevanti non acquisite o non analizzate e l'effetto sull'affidabilità della segnalazione.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere se una segnalazione si basa su evidenze incomplete, per verificarla prima di intervenire sullo store.
 \end{itemize}
