@@ -160,9 +160,9 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
 
     \requisito{RF-D-04}{L'utente deve poter richiedere per un'entità una descrizione in linguaggio naturale generata a partire dalle informazioni acquisite, mostrata nel dettaglio dell'entità come generata e con la data di generazione; una nuova richiesta sostituisce la descrizione precedente.}{RFD-02; VE 11/11 \S1.7; VE 02/12 D05; UC13; UC14}{T}
     \requisito{RF-D-05}{Se il servizio di generazione del linguaggio non è disponibile o è stato raggiunto il limite di utilizzo previsto, il sistema deve informare l'utente senza effetti sulle altre informazioni dell'entità.}{RFD-02; Cap. \S12; UC14}{T}
-    \requisito{RF-D-06}{L'utente deve poter aggiungere, modificare e rimuovere annotazioni testuali su un'entità, visibili ai membri della propria organizzazione e riportanti autore e data, distinte dalle informazioni lette e dedotte.}{RFD-03; VE 02/12 D05; UC13; UC15; UC15.1}{T}
-    \requisito{RF-D-07}{Le annotazioni devono essere conservate negli \textit{snapshot} successivi e, se l'entità non è più rilevata, mostrate come riferite a un'entità non più presente.}{RFD-03; UC15; UC15.2}{T}
-    \requisito{RF-D-08}{L'utente deve poter marcare manualmente un'entità come intenzionale da non rimuovere; la marcatura deve essere conservata negli \textit{snapshot} successivi.}{RFD-03; UC15}{T}
+    \requisito{RF-D-06}{L'utente deve poter aggiungere, modificare e rimuovere annotazioni testuali su un'entità, visibili ai membri della propria organizzazione e riportanti autore e data, distinte dalle informazioni lette e dedotte.}{RFD-03; VE 02/12 D05; UC13; UC15; UC26-TMP; UC27-TMP}{T}
+    \requisito{RF-D-07}{Le annotazioni devono essere conservate negli \textit{snapshot} successivi e, se l'entità non è più rilevata, mostrate come riferite a un'entità non più presente.}{RFD-03; UC13; UC15}{T}
+    \requisito{RF-D-08}{L'utente deve poter marcare manualmente un'entità come intenzionale da non rimuovere; la marcatura deve essere conservata negli \textit{snapshot} successivi.}{RFD-03; UC13; UC28-TMP}{T}
     \requisito{RF-D-09}{L'utente deve poter stimare l'impatto della rimozione di un'entità, ottenendo l'elenco delle entità che ne dipendono direttamente e indirettamente, con il percorso di dipendenza, il livello di confidenza più basso lungo il percorso e l'indicazione delle parti dello store non considerate.}{RFD-04; VE 02/12 D05; UC13; UC16; UC16.1; UC16.2}{T}
     % VE 11/11 parla di JSON/XML; il capitolato di JSON e JSON-LD
     \requisito{RF-D-14}{L'utente deve poter esportare il grafo completo di uno \textit{snapshot} in formato JSON o JSON-LD, con entità, dipendenze, origine delle evidenze e livelli di confidenza.}{RFD-07; VE 11/11 \S1.7; VE 02/12 D05; UC24; UC24.1}{T}
@@ -384,12 +384,13 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC11 & RF-O-54 \\ \hline
     UC12 & RF-O-55, RF-O-56, RF-O-57, RF-O-58, RF-O-59, RF-O-60 \\ \hline
     UC12.1 & RF-O-59 \\ \hline
-    UC13 & RF-O-61, RF-O-62, RF-O-63, RF-O-70, RF-D-04, RF-D-06, RF-D-09 \\ \hline
+    UC13 & RF-O-61, RF-O-62, RF-O-63, RF-O-70, RF-D-04, RF-D-06, RF-D-07, RF-D-08, RF-D-09 \\ \hline
     UC13.1 & RF-O-63 \\ \hline
     UC14 & RF-D-04, RF-D-05 \\ \hline
-    UC15 & RF-D-06, RF-D-07, RF-D-08 \\ \hline
-    UC15.1 & RF-D-06 \\ \hline
-    UC15.2 & RF-D-07 \\ \hline
+    UC15 & RF-D-06, RF-D-07 \\ \hline
+    UC26-TMP & RF-D-06 \\ \hline
+    UC27-TMP & RF-D-06 \\ \hline
+    UC28-TMP & RF-D-08 \\ \hline
     UC16 & RF-D-09 \\ \hline
     UC16.1 & RF-D-09 \\ \hline
     UC16.2 & RF-D-09 \\ \hline

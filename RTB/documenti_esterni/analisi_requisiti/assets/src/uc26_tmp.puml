@@ -1,0 +1,13 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC26-TMP - Modifica annotazione" as UC26_TMP
+}
+
+AuthUser -right- UC26_TMP
+@enduml

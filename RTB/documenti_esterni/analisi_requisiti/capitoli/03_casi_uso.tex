@@ -692,7 +692,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
         \item Il sistema mostra gli attributi dell'entità così come letti dallo store (ad esempio l'argomento di un \textit{webhook}, il tipo di dato di un \textit{metafield}, il percorso di un file del tema);
         \item Il sistema mostra le dipendenze in entrata e in uscita, indicando per ciascuna l'origine dell'evidenza e il livello di confidenza (accertato, probabile o ipotizzato);
         \item Per le definizioni di \textit{metafield}, il sistema mostra l'utilizzo stimato, la dimensione del campione e l'incertezza della stima;
-        \item Il sistema mostra le eventuali segnalazioni sull'entità, con la regola che le ha generate e la motivazione, le eventuali annotazioni del gruppo di lavoro (\textbf{UC15}) e l'eventuale descrizione generata, marcata come tale (\textbf{UC14});
+        \item Il sistema mostra le eventuali segnalazioni sull'entità, con la regola che le ha generate e la motivazione, le eventuali annotazioni del gruppo di lavoro (\textbf{UC15}), l'eventuale marcatura come intenzionale (\textbf{UC28-TMP}) e l'eventuale descrizione generata, marcata come tale (\textbf{UC14}). Se l'entità non è più rilevata nello \textit{snapshot} consultato, le annotazioni sono indicate come riferite a un'entità non più presente;
         \item L'utente può selezionare un'entità collegata per consultarne il dettaglio, una dipendenza per ispezionarne l'evidenza (\textbf{UC20}), richiedere una descrizione generata (\textbf{UC14}) o stimare l'impatto di una rimozione dell'entità (\textbf{UC16}).
     \end{enumerate}
     \item \textbf{Scenari di errore:}
@@ -753,62 +753,96 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{User story associata:} Come utente autenticato voglio leggere una descrizione comprensibile di un'entità per capire rapidamente a cosa serve, sapendo che si tratta di un testo generato.
 \end{itemize}
 
-\subsubsection{UC15 - Gestione annotazioni su un'entità}
+% Revisione UC15 (testo e diagramma):
+% - "Gestione annotazioni" diviso in quattro casi d'uso separati, perche' univa obiettivi diversi
+%   dell'utente: inserimento (UC15), modifica (UC26-TMP), rimozione (UC27-TMP) e marcatura come
+%   intenzionale (UC28-TMP). Nessun extend o padre comune: sono tutti avviati dall'utente.
+% - UC15.1 (conferma eliminazione) rimosso: la conferma e' un passo di UC27-TMP.
+% - UC15.2 (entita' non piu' presente) rimosso: riguarda la visualizzazione, quindi e' descritto in UC13.
+% - I numeri con suffisso -TMP sono provvisori, da sistemare con la rinumerazione finale.
+\subsubsection{UC15 - Inserimento annotazione}
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{assets/uc15.png}
-    \caption{UC15 - Gestione annotazioni su un'entità}
+    \caption{UC15 - Inserimento annotazione}
     \label{fig:uc15}
 \end{figure}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} L'utente arricchisce un'entità con una nota testuale, visibile agli altri utenti della propria organizzazione, oppure modifica o rimuove una nota esistente. Le annotazioni restano associate all'entità anche negli \textit{snapshot} successivi. Caso d'uso relativo al requisito desiderabile RFD-03;
+    \item \textbf{Descrizione:} L'utente aggiunge a un'entità una nota testuale, visibile agli altri utenti della propria organizzazione. L'annotazione resta associata all'entità anche negli \textit{snapshot} successivi. Caso d'uso relativo al requisito desiderabile RFD-03;
     \item \textbf{Precondizioni:} L'utente sta consultando il dettaglio di un'entità (\textbf{UC13});
-    \item \textbf{Postcondizioni:} L'annotazione è salvata, aggiornata o rimossa ed è distinta dalle informazioni lette dallo store e da quelle dedotte dal sistema;
+    \item \textbf{Postcondizioni:} L'annotazione è associata all'entità, con autore e data, ed è distinta dalle informazioni lette dallo store e da quelle dedotte dal sistema;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente seleziona il comando di aggiunta o di modifica dell'annotazione;
-        \item L'utente scrive o modifica il testo della nota;
-        \item L'utente conferma;
-        \item Il sistema salva l'annotazione indicandone l'autore e la data e la mostra nel dettaglio dell'entità.
+        \item L'utente seleziona il comando di aggiunta di un'annotazione;
+        \item L'utente scrive il testo della nota;
+        \item L'utente invia l'annotazione;
+        \item Il sistema mostra l'annotazione tra quelle dell'entità.
     \end{enumerate}
-    \item \textbf{Estensioni:}
-    \begin{itemize}
-        \item \textbf{Rimozione di un'annotazione esistente:} qualora l'utente scelga di eliminare una nota già salvata sull'entità, il flusso viene esteso tramite \textbf{UC15.1 -- Conferma eliminazione annotazione}. Il sistema richiede una conferma esplicita per evitare cancellazioni accidentali: se l'utente conferma, la nota viene rimossa in modo definitivo e non compare più nel dettaglio né negli \textit{snapshot} futuri (lasciando invariati gli altri dati e le eventuali altre annotazioni); se annulla, la nota resta salvata senza modifiche.
-        \item \textbf{Entità annotata non più presente in uno snapshot successivo:} qualora l'utente consulti uno \textit{snapshot} in cui l'entità su cui era stata inserita un'annotazione non risulta più presente o rilevata, il flusso viene esteso tramite \textbf{UC15.2 -- Annotazione su entità non più presente}. Il sistema conserva comunque l'annotazione e la mostra indicando esplicitamente che fa riferimento a un'entità non più rilevata in quello \textit{snapshot}, così da non perdere informazioni contestuali e consentire di verificare se l'entità è stata rimossa dallo store o esclusa da una copertura parziale.
-        \item \textbf{Marcatura dell'entità come intenzionale:} qualora l'utente decida di marcare l'entità come intenzionale (da non rimuovere) anziché limitarsi a una nota generica, il sistema registra la marcatura con autore e data, la mostra nel dettaglio dell'entità e la conserva negli \textit{snapshot} successivi senza alterare i dati letti dallo store o dedotti dal sistema.
-    \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio annotare un'entità con informazioni note al gruppo di lavoro per conservarle insieme alla documentazione.
 \end{itemize}
 
-\subsubsection{UC15.1 - Conferma eliminazione annotazione}
+\subsubsection{UC26-TMP - Modifica annotazione}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/uc26_tmp.png}
+    \caption{UC26-TMP - Modifica annotazione}
+    \label{fig:uc26_tmp}
+\end{figure}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC15} relativa alla rimozione di un'annotazione esistente;
-    \item \textbf{Precondizioni:} Durante \textbf{UC15} l'utente sceglie di eliminare un'annotazione esistente;
-    \item \textbf{Postcondizioni:} L'annotazione viene eliminata e non è più visibile nel dettaglio dell'entità;
+    \item \textbf{Descrizione:} L'utente modifica il testo di un'annotazione esistente su un'entità. Caso d'uso relativo al requisito desiderabile RFD-03;
+    \item \textbf{Precondizioni:} L'utente sta consultando il dettaglio di un'entità (\textbf{UC13}) che dispone di almeno un'annotazione;
+    \item \textbf{Postcondizioni:} L'annotazione contiene il nuovo testo, con autore e data aggiornati;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente seleziona l'annotazione da eliminare;
-        \item Il sistema chiede conferma dell'eliminazione;
-        \item L'utente conferma;
-        \item Il sistema elimina l'annotazione e la rimuove dal dettaglio dell'entità.
+        \item L'utente seleziona l'annotazione da modificare;
+        \item L'utente modifica il testo della nota;
+        \item L'utente invia le modifiche;
+        \item Il sistema mostra l'annotazione aggiornata.
     \end{enumerate}
-    \item \textbf{User story associata:} Come utente autenticato voglio che il sistema mi chieda conferma prima di eliminare un'annotazione.
+    \item \textbf{User story associata:} Come utente autenticato voglio modificare un'annotazione per correggerla o aggiornarla quando le informazioni cambiano.
 \end{itemize}
 
-\subsubsection{UC15.2 - Annotazione su entità non più presente}
+\subsubsection{UC27-TMP - Rimozione annotazione}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/uc27_tmp.png}
+    \caption{UC27-TMP - Rimozione annotazione}
+    \label{fig:uc27_tmp}
+\end{figure}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC15} relativa a un'annotazione su un'entità non più presente in uno \textit{snapshot} successivo;
-    \item \textbf{Precondizioni:} Durante \textbf{UC15} l'entità annotata non è più presente nello \textit{snapshot} consultato;
-    \item \textbf{Postcondizioni:} L'annotazione è visibile e contrassegnata come riferita a un'entità non più rilevata;
+    \item \textbf{Descrizione:} L'utente elimina un'annotazione esistente su un'entità. Caso d'uso relativo al requisito desiderabile RFD-03;
+    \item \textbf{Precondizioni:} L'utente sta consultando il dettaglio di un'entità (\textbf{UC13}) che dispone di almeno un'annotazione;
+    \item \textbf{Postcondizioni:} L'annotazione è eliminata in modo definitivo; le altre annotazioni e gli altri dati dell'entità restano invariati;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente accede al dettaglio di un'entità non più presente;
-        \item Il sistema mostra l'annotazione associata all'entità, contrassegnandola come riferita a un'entità non più rilevata.
+        \item L'utente seleziona il comando di rimozione dell'annotazione;
+        \item Il sistema chiede conferma dell'eliminazione;
+        \item Ottenuta la conferma, il sistema elimina l'annotazione.
     \end{enumerate}
-    \item \textbf{User story associata:} Come utente autenticato voglio visualizzare le annotazioni associate a entità che non sono più presenti in uno snapshot successivo.
+    \item \textbf{User story associata:} Come utente autenticato voglio eliminare un'annotazione non più valida per mantenere aggiornata la documentazione.
+\end{itemize}
+
+\subsubsection{UC28-TMP - Marcatura entità come intenzionale}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{assets/uc28_tmp.png}
+    \caption{UC28-TMP - Marcatura entità come intenzionale}
+    \label{fig:uc28_tmp}
+\end{figure}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} L'utente marca un'entità come intenzionale, cioè da non rimuovere. La marcatura è conservata negli \textit{snapshot} successivi e non altera i dati letti dallo store o dedotti dal sistema. Caso d'uso relativo al requisito desiderabile RFD-03;
+    \item \textbf{Precondizioni:} L'utente sta consultando il dettaglio di un'entità (\textbf{UC13});
+    \item \textbf{Postcondizioni:} L'entità è marcata come intenzionale, con autore e data della marcatura;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente seleziona il comando di marcatura dell'entità come intenzionale;
+        \item Il sistema salva la marcatura, indicandone l'autore e la data.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio marcare un'entità come intenzionale per segnalare al gruppo di lavoro che non va rimossa.
 \end{itemize}
 
 \subsubsection{UC16 - Stima dell'impatto della rimozione di un'entità}

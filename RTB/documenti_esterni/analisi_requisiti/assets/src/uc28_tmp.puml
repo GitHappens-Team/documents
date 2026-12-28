@@ -1,0 +1,13 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC28-TMP - Marcatura entità\ncome intenzionale" as UC28_TMP
+}
+
+AuthUser -right- UC28_TMP
+@enduml

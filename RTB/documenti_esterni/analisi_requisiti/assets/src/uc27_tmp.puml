@@ -1,0 +1,14 @@
+@startuml
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utente base" as AuthUser
+
+rectangle "Sonar" {
+    usecase "UC27-TMP - Rimozione annotazione" as UC27_TMP
+}
+
+AuthUser -right- UC27_TMP
+@enduml
+
