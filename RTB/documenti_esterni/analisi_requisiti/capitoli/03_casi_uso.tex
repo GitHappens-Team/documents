@@ -122,7 +122,7 @@ I casi d'uso di quest'area riguardano l'accesso alla piattaforma tramite Google,
         \item Il sistema invalida immediatamente l'eventuale sessione temporanea e reindirizza l'utente alla schermata di login;
         \item Il sistema visualizza un messaggio che informa l'utente che il proprio account non è abilitato e lo invita a richiederne l'abilitazione agli amministratori della piattaforma.
     \end{enumerate}
-    \item \textbf{User story associata:} Come utente non autorizzato voglio ricevere un avviso esplicito se il mio account Google non è associato ad alcuna organizzazione abilitata.
+    \item \textbf{User story associata:} Come utente non autenticato voglio ricevere un avviso esplicito se il mio account Google non è associato ad alcuna organizzazione abilitata.
 \end{itemize}
 
 \subsubsection{UC2 - Disconnessione dal sistema (Logout)}
@@ -426,7 +426,7 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente seleziona il comando di aggiornamento delle credenziali dal riepilogo dello store;
-        \item L'utente conferma o reinserisce il dominio dello store selezionato (\textbf{include UC3.1}), che deve corrispondere allo store di cui si stanno aggiornando le credenziali;
+        \item L'utente inserisce il dominio dello store selezionato (\textbf{include UC3.1}), che deve corrispondere allo store di cui si stanno aggiornando le credenziali;
         \item L'utente fornisce o autorizza le nuove credenziali di accesso in sola lettura verso Shopify;
         \item Il sistema verifica presso Shopify la raggiungibilità dello store, la validità delle nuove credenziali e i permessi concessi (punto di estensione per \textbf{UC3.2});
         \item Il sistema sostituisce le credenziali precedenti con quelle nuove e conferma l'operazione.
@@ -439,6 +439,7 @@ I casi d'uso di quest'area riguardano il collegamento degli store Shopify alla p
     \end{itemize}
     \item \textbf{Scenari di errore:}
     \begin{itemize}
+        \item \textbf{Dominio non corrispondente allo store selezionato:} qualora il dominio inserito tramite \textbf{UC3.1} non corrisponda allo store di cui si stanno aggiornando le credenziali, il sistema blocca l'aggiornamento lasciando invariate le credenziali salvate in precedenza e invita l'utente a verificare lo store selezionato o a correggere il dominio inserito;
         \item \textbf{Credenziali non valide o store irraggiungibile (\textbf{UC5.E1}):} qualora lo store risulti irraggiungibile, le nuove credenziali vengano rifiutate da Shopify oppure manchino i permessi minimi di accesso, l'aggiornamento viene interrotto lasciando invariate le credenziali salvate in precedenza e il sistema presenta l'errore descritto in \textbf{UC5.E1}.
     \end{itemize}
     \item \textbf{User story associata:} Come tecnico voglio aggiornare le credenziali dello store per continuare ad analizzarlo dopo averle rigenerate.
@@ -513,12 +514,12 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
     \label{fig:uc_area_scansione}
 \end{figure}
 
-\subsubsection{UC7 - Avvio scansione manuale}
+\subsubsection{UC7 - Avvio ed esecuzione scansione manuale}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.72\textwidth]{assets/uc7_scansione.png}
-    \caption{UC7 - Avvio scansione manuale: dettaglio}
+    \caption{UC7 - Avvio ed esecuzione scansione manuale: dettaglio}
     \label{fig:uc7_scansione}
 \end{figure}
 
@@ -551,7 +552,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
     \begin{itemize}
         \item \textbf{Scansione dello store già in corso (\textbf{UC7.E1}):} qualora sullo store risulti già attiva un'altra scansione (avviata manualmente o secondo la pianificazione configurata), il sistema impedisce l'avvio di una seconda scansione e presenta lo scenario di errore descritto in \textbf{UC7.E1}.
         \item \textbf{Credenziali dello store scadute o revocate all'avvio (\textbf{UC7.E2}):} qualora al momento della richiesta le credenziali registrate non siano più valide o vengano rifiutate da Shopify, il sistema non avvia la scansione e presenta lo scenario di errore descritto in \textbf{UC7.E2}.
-        \item \textbf{Shopify non raggiungibile o non risponde:} qualora i servizi di Shopify risultino non disponibili o non rispondano alle interrogazioni, il sistema effettua ulteriori tentativi automatici di connessione. Se l'impossibilità di comunicare persiste oltre la soglia prevista, la scansione viene interrotta e contrassegnata come fallita con l'indicazione di un errore di connessione; nessuno \textit{snapshot} incompleto viene salvato come valido e l'utente viene informato dell'esito tramite il monitoraggio (\textbf{UC9}) o le notifiche (\textbf{UC10}).
+        \item \textbf{Shopify non raggiungibile o non risponde:} qualora i servizi di Shopify risultino non disponibili o non rispondano alle interrogazioni, il sistema effettua ulteriori tentativi automatici di connessione. Se l'impossibilità di comunicare persiste oltre la soglia prevista, la scansione viene interrotta e contrassegnata come fallita con l'indicazione di un errore di connessione; nessuno \textit{snapshot} incompleto viene salvato come valido e l'utente viene informato dell'esito tramite il monitoraggio (\textbf{UC9}).
         \item \textbf{Credenziali rifiutate durante la scansione:} qualora, a esecuzione già avviata, Shopify rifiuti le credenziali registrate e il sistema non riesca a ripristinare l'accesso automaticamente, tutte le richieste successive verso lo store vengono immediatamente sospese. La scansione viene terminata e contrassegnata come fallita con la relativa motivazione, lasciando lo store nello stato di credenziali non valide e segnalando la necessità di aggiornarle (\textbf{UC5}).
         \item \textbf{Errore critico che impedisce di proseguire:} qualora si verifichi un'anomalia grave non recuperabile che comprometta la validità dell'intero processo di scansione, il sistema arresta immediatamente l'esecuzione, contrassegna la scansione come fallita e ne registra la motivazione. Nessuno \textit{snapshot} parziale viene presentato come completo all'utente, che può consultare l'esito del fallimento (\textbf{UC9}) e avviare successivamente una nuova scansione (\textbf{UC7}).
     \end{itemize}
@@ -598,7 +599,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
 % Nota modellazione UML: scelta la generalizzazione (UC8.1 / UC8.2) al posto di include+extend. L'unico caso in cui Impostazione frequenza sarebbe sempre eseguito è se nella UI esistesse solo un menu a tendina con una voce "Nessuna / Disattivata" — ma a quel punto non avrebbe più senso avere Disattivazione come <<extend>> separato.
 \begin{itemize}
     \item \textbf{Attore principale:} Tecnico;
-    \item \textbf{Descrizione:} L'utente accede alla configurazione della pianificazione periodica di uno store per gestire l'esecuzione automatica delle scansioni. Quando una pianificazione è attiva, il sistema avvia automaticamente le scansioni alle scadenze previste, aggiorna la data della scansione successiva e comunica l'esito e le principali differenze tramite le notifiche nell'interfaccia (\textbf{UC10});
+    \item \textbf{Descrizione:} L'utente accede alla configurazione della pianificazione periodica di uno store per gestire l'esecuzione automatica delle scansioni. Quando una pianificazione è attiva, alle scadenze previste il sistema esegue automaticamente lo stesso processo di acquisizione e analisi descritto in \textbf{UC7}, aggiorna la data della scansione successiva, registra eventuali esecuzioni saltate qualora sia già in corso una scansione sullo store oppure segnala credenziali scadute o revocate, e comunica esito e principali differenze tramite le notifiche nell'interfaccia (\textbf{UC10});
     \item \textbf{Precondizioni:} L'utente è autenticato come Tecnico (\textbf{UC1}) e la sua organizzazione ha registrato lo store (\textbf{UC3});
     \item \textbf{Postcondizioni:} La configurazione della pianificazione delle scansioni per lo store è aggiornata e visibile nel riepilogo dello store (\textbf{UC4});
     \item \textbf{Scenario principale:}
@@ -616,7 +617,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
     \item \textbf{Attore principale:} Tecnico;
     \item \textbf{Descrizione:} Specializzazione di \textbf{UC8} relativa all'attivazione o alla modifica della frequenza delle scansioni pianificate di uno store;
     \item \textbf{Precondizioni:} L'utente è autenticato come Tecnico (\textbf{UC1}) e la sua organizzazione ha registrato lo store (\textbf{UC3});
-    \item \textbf{Postcondizioni:} La pianificazione è attiva e salvata con la frequenza selezionata; il sistema mostra la data della prossima scansione e avvierà automaticamente le scansioni alle scadenze previste, aggiornando di volta in volta la data della scansione successiva e notificando l'esito tramite \textbf{UC10};
+    \item \textbf{Postcondizioni:} La pianificazione è attiva e salvata con la frequenza selezionata; il sistema mostra la data della prossima scansione e, alle scadenze previste, eseguirà automaticamente il processo di scansione descritto in \textbf{UC7} (registrando eventuali esecuzioni saltate se una scansione è già in corso oppure segnalando credenziali non valide), aggiornando di volta in volta la data della scansione successiva e notificando l'esito tramite \textbf{UC10};
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente accede alla configurazione della scansione pianificata dal riepilogo dello store (\textbf{UC4});
@@ -650,7 +651,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
 \begin{itemize}
     \item \textbf{Attore principale:} Tecnico;
     \item \textbf{Descrizione:} Scenario di errore associato a \textbf{UC8.1}, relativo all'inserimento di parametri di pianificazione non validi, incompleti o incoerenti;
-    \item \textbf{Precondizioni:} L'utente ha avviato \textbf{UC8.1} e ha confermato valori non validi, incompleti o incoerenti per la frequenza o per il giorno e l'orario di esecuzione;
+    \item \textbf{Precondizioni:} L'utente ha avviato \textbf{UC8.1} e ha confermato valori non validi, incompleti o incoerenti per la frequenza o per gli eventuali parametri temporali previsti;
     \item \textbf{Postcondizioni:} Nessuna modifica viene salvata alla pianificazione esistente e l'utente rimane nella schermata di configurazione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -695,7 +696,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
         \item Il sistema mostra lo stato della scansione (in corso oppure sospesa per limite di richieste) e la data di avvio;
         \item Il sistema mostra la fase corrente della scansione (\textbf{include UC9.4});
         \item Il sistema mostra la percentuale di avanzamento per ciascuna famiglia di risorse (\textbf{include UC9.5});
-        \item Il sistema mostra i contatori parziali delle entità acquisite (\textbf{include UC9.6}).
+        \item Il sistema mostra i contatori parziali delle entità acquisite (\textbf{include UC9.6}, punto di estensione per \textbf{UC9.10}).
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
@@ -716,7 +717,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
         \item Il sistema mostra l'esito della scansione (completata oppure completata con copertura parziale) e la data di avvio;
         \item Il sistema mostra la durata complessiva della scansione (\textbf{include UC9.7});
         \item Il sistema mostra il numero di entità acquisite (\textbf{include UC9.8});
-        \item Il sistema mostra le risorse consumate dalla scansione (\textbf{include UC9.9}).
+        \item Il sistema mostra le risorse consumate dalla scansione (\textbf{include UC9.9}, punto di estensione per \textbf{UC9.10}).
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
@@ -735,7 +736,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
     \begin{enumerate}
         \item L'utente accede alla vista di monitoraggio della scansione fallita;
         \item Il sistema mostra lo stato di scansione fallita, la data di avvio e la motivazione chiara dell'interruzione, senza presentare alcuno \textit{snapshot} parziale come valido;
-        \item Il sistema consente di consultare i dettagli dell'anomalia e propone l'avvio di una nuova scansione (\textbf{UC7}).
+        \item Il sistema consente di consultare i dettagli dell'anomalia e propone l'avvio di una nuova scansione (\textbf{UC7}); qualora il fallimento sia dovuto a credenziali non valide, propone inoltre l'aggiornamento delle credenziali (\textbf{UC5}) agli utenti con ruolo Tecnico o superiore, oppure invita l'Utente base a richiederne l'aggiornamento a un Tecnico dell'organizzazione.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio conoscere la motivazione di una scansione fallita per poter risolvere il problema e ripetere l'analisi.
 \end{itemize}
@@ -808,12 +809,12 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
 \subsubsection{UC9.9 - Visualizzazione risorse consumate}
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} L'utente visualizza le risorse operative impiegate da una scansione conclusa: numero di chiamate all'\textit{Admin API} di Shopify, numero di passi del processo di scansione e numero di richieste al servizio di generazione del linguaggio;
+    \item \textbf{Descrizione:} L'utente visualizza le risorse operative impiegate da una scansione conclusa: numero di chiamate all'\textit{Admin API} di Shopify, numero di passi del processo di scansione e numero di eventuali richieste al servizio di generazione del linguaggio (pari a zero qualora durante la scansione non vengano attivate elaborazioni basate su modello linguistico);
     \item \textbf{Precondizioni:} L'utente è autenticato (\textbf{UC1}) e sta consultando una scansione conclusa di uno store della propria organizzazione;
     \item \textbf{Postcondizioni:} L'utente visualizza il riepilogo delle risorse consumate dalla scansione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema recupera e visualizza il numero di chiamate all'\textit{Admin API}, il numero di passi del processo di scansione e il numero di richieste al servizio di generazione del linguaggio effettuate durante la scansione.
+        \item Il sistema recupera e visualizza il numero di chiamate all'\textit{Admin API}, il numero di passi del processo di scansione e il numero di eventuali richieste al servizio di generazione del linguaggio (pari a zero qualora durante la scansione non vengano attivate elaborazioni basate su modello linguistico).
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio visualizzare le risorse consumate da una scansione per valutarne il carico operativo.
 \end{itemize}
@@ -822,7 +823,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
     \item \textbf{Descrizione:} Estensione di \textbf{UC9.1} e \textbf{UC9.2} relativa alla segnalazione delle famiglie di risorse non accessibili o dei file del tema non analizzabili, con la relativa motivazione, durante o al termine di una scansione;
-    \item \textbf{Precondizioni:} L'utente sta consultando il monitoraggio di una scansione in corso (\textbf{UC9.1}) o conclusa (\textbf{UC9.2}) in cui una o più famiglie di risorse non sono state acquisite oppure uno o più file del tema non hanno potuto essere analizzati;
+    \item \textbf{Precondizioni:} L'utente consulta una scansione attiva (\textbf{UC9.1}) o conclusa (\textbf{UC9.2}) in cui alcune famiglie di risorse non sono state acquisite o alcuni file del tema non risultano analizzabili;
     \item \textbf{Postcondizioni:} L'utente visualizza l'indicazione esplicita di copertura parziale insieme all'elenco delle parti saltate e alla relativa motivazione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -866,7 +867,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
         \item Il sistema mostra l'elenco delle notifiche dell'organizzazione in ordine cronologico;
         \item Per ciascuna notifica dell'elenco, il sistema visualizza i relativi dettagli (\textbf{include UC10.3});
         \item Il sistema contrassegna come lette le notifiche consultate;
-        \item Il sistema consente all'utente, selezionando una notifica, di accedere alla scansione relativa (\textbf{UC9}) oppure al confronto con lo \textit{snapshot} precedente (\textbf{UC22}).
+        \item Il sistema consente all'utente, selezionando una notifica pertinente (ove applicabile), di accedere alla scansione relativa (\textbf{UC9}) oppure al confronto con lo \textit{snapshot} precedente (\textbf{UC22}).
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio consultare in ordine cronologico le notifiche ricevute per individuare rapidamente gli esiti e accedere agli approfondimenti relativi.
 \end{itemize}
@@ -881,7 +882,7 @@ I casi d'uso di quest'area riguardano l'acquisizione e l'analisi dello store, la
     \begin{enumerate}
         \item L'utente apre la sezione notifiche dell'interfaccia;
         \item Il sistema verifica che non esistano notifiche per l'organizzazione;
-        \item Il sistema mostra una vista vuota accompagnata da un messaggio esplicito che conferma l'assenza di avvisi recenti, lasciando l'utente libero di tornare alle altre viste della piattaforma.
+        \item Il sistema mostra una vista vuota accompagnata da un messaggio esplicito che conferma l'assenza di notifiche, lasciando l'utente libero di tornare alle altre viste della piattaforma.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio avere conferma chiara quando non sono presenti notifiche per la mia organizzazione.
 \end{itemize}
@@ -940,8 +941,8 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Postcondizioni:} L'utente visualizza l'elenco delle entità dello \textit{snapshot} selezionato (per impostazione predefinita l'ultimo disponibile), con tipologia, nome, stato e numero di segnalazioni associate;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente accede al catalogo delle entità dello store;
-        \item Il sistema carica l'ultimo \textit{snapshot} disponibile e mostra l'elenco delle entità rilevate, indicando per ciascuna la tipologia, il nome, lo stato (in uso oppure orfana) e il numero di segnalazioni associate;
+        \item L'utente accede al catalogo delle entità dello store (dal riepilogo dello store oppure dallo storico degli \textit{snapshot} \textbf{UC21});
+        \item Il sistema carica lo \textit{snapshot} selezionato (per impostazione predefinita l'ultimo disponibile) e mostra l'elenco delle entità rilevate, indicando per ciascuna la tipologia, il nome, lo stato (in uso oppure orfana) e il numero di segnalazioni associate (punti di estensione per \textbf{UC11.3}, \textbf{UC11.4}, \textbf{UC11.5});
         \item Il sistema consente all'utente di selezionare un'entità dell'elenco per consultarne il dettaglio (\textbf{UC12}).
     \end{enumerate}
     \item \textbf{Estensioni:}
@@ -972,7 +973,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
     \item \textbf{Descrizione:} Estensione di \textbf{UC11.1} relativa alla ricerca testuale, al filtraggio e all'ordinamento delle entità presenti nello \textit{snapshot} consultato;
-    \item \textbf{Precondizioni:} L'utente sta consultando il catalogo delle entità di uno \textit{snapshot} (\textbf{UC11.1});
+    \item \textbf{Precondizioni:} L'utente sta consultando il catalogo delle entità di uno \textit{snapshot} disponibile (\textbf{UC11.1});
     \item \textbf{Postcondizioni:} L'utente visualizza l'elenco delle entità dello \textit{snapshot} aggiornato secondo i criteri di ricerca, filtro e ordinamento impostati;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -994,7 +995,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Postcondizioni:} L'utente visualizza l'elenco delle entità appartenenti allo \textit{snapshot} storico scelto, con chiara evidenza della data di acquisizione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente seleziona uno \textit{snapshot} precedente tramite il selettore dedicato nel catalogo oppure accedendovi dallo storico degli \textit{snapshot} (\textbf{UC21});
+        \item L'utente seleziona uno \textit{snapshot} precedente tramite il selettore dedicato presente nella vista del catalogo;
         \item Il sistema carica e mostra le entità relative allo \textit{snapshot} selezionato, evidenziando in modo chiaro la data dello \textit{snapshot} esaminato.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio poter consultare il catalogo di uno \textit{snapshot} precedente per esaminare lo stato passato dello store.
@@ -1025,14 +1026,14 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
     \item \textbf{Descrizione:} L'utente consulta le informazioni di una singola entità: gli attributi letti dallo store, le dipendenze con le altre entità, le eventuali segnalazioni, annotazioni e descrizioni generate;
-    \item \textbf{Precondizioni:} L'utente è autenticato (\textbf{UC1}) e ha selezionato un'entità dal catalogo (\textbf{UC11}), da una segnalazione (\textbf{UC18}) oppure dal grafo delle dipendenze (\textbf{UC19});
+    \item \textbf{Precondizioni:} L'utente è autenticato (\textbf{UC1}) e ha selezionato un'entità (ad esempio dal catalogo \textbf{UC11}, da una segnalazione \textbf{UC18} oppure dal grafo delle dipendenze \textbf{UC19});
     \item \textbf{Postcondizioni:} L'utente visualizza la scheda di dettaglio dell'entità selezionata;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item Il sistema mostra gli attributi dell'entità così come letti dallo store (\textbf{include UC12.1});
         \item Il sistema mostra le dipendenze in entrata e in uscita dell'entità (\textbf{include UC12.2});
-        \item Il sistema mostra la sezione dedicata alle segnalazioni, alle annotazioni e alla descrizione generata dell'entità (\textbf{include UC12.3});
-        \item Il sistema consente all'utente di selezionare un'entità collegata per consultarne il dettaglio (\textbf{UC12}), una dipendenza per ispezionarne l'evidenza (\textbf{UC20}), richiedere una descrizione generata (\textbf{UC14}) oppure stimare l'impatto di una rimozione dell'entità (\textbf{UC16}).
+        \item Il sistema mostra la sezione dedicata alle segnalazioni, alle annotazioni e alla descrizione generata dell'entità (\textbf{include UC12.3}, punti di estensione per \textbf{UC12.4} e \textbf{UC12.5});
+        \item Il sistema consente all'utente di selezionare un'entità collegata per consultarne il dettaglio (\textbf{UC12}), ispezionare l'evidenza di una dipendenza (\textbf{UC20}), consultare il dettaglio di una segnalazione (\textbf{UC18}), esplorare il grafo delle dipendenze (\textbf{UC19}), gestire le annotazioni (\textbf{UC15}), richiedere una descrizione generata (\textbf{UC14}) oppure stimare l'impatto di una rimozione dell'entità (\textbf{UC16}).
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
@@ -1632,14 +1633,6 @@ I casi d'uso di quest'area riguardano le funzionalità riservate all'amministrat
     \item \textbf{User story associata:} Come amministratore voglio consultare il registro delle azioni eseguite nella mia organizzazione, con autore e data, per avere tracciabilità delle operazioni svolte sugli store e sulla documentazione.
 \end{itemize}
 
-% DUBBIO / RICHIESTA OPINIONE SU POSSIBILI ERRORI:
-% 1) In UC10 (scenario principale, punto 4) tra le risorse consumate di una scansione conclusa
-% compaiono anche "le richieste al servizio di generazione del linguaggio", ma in UC7.1 la generazione
-% in linguaggio naturale non avviene durante la scansione (avviene su richiesta in UC14): e' un
-% errore da rimuovere o e' previsto un consumo/trigger anche in scansione?
-% 2) Alcuni sottocasi attivati da Scenari di errore o legati a anomalie/blocchi (es. UC1.3, UC1.4,
-% UC1.5, UC3.2, UC6.1, UC7.2, UC7.3, UC23.1, UC24.1) riportano ancora "Estensione di..." o
-% "Specializzazione di..." nella Descrizione, mentre l'introduzione distingue nettamente Estensioni
-% (varianti non d'errore) e Scenari di errore: conviene uniformarli o mantenere la dicitura?
-% 3) In UC7.1 "Scansione interrotta da un errore temporaneo" e' in Scenari di errore ma prevede il
-% ripristino automatico dall'ultimo passo senza fallimento: va tenuto qui o spostato in Estensioni?
+% PROMEMORIA RESIDUO (area UC14-UC25):
+% Verificare la dicitura di eventuali sottocasi di errore residui (es. UC23.1, UC24.1) affinché siano
+% allineati alla distinzione tra Estensioni e Scenari di errore introdotta per UC1-UC12.

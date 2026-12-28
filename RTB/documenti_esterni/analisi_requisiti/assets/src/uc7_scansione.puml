@@ -8,7 +8,7 @@ actor "Shopify" as Shopify <<sistema esterno>>
 
 rectangle "Sonar" {
     rectangle " " #line:transparent {
-        usecase "UC7 - Avvio\nscansione manuale" as UC7
+        usecase "UC7 - Avvio ed esecuzione\nscansione manuale" as UC7
     }
 
     rectangle "Scenari di errore" {

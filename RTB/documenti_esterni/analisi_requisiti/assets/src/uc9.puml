@@ -34,7 +34,6 @@ rectangle "Sonar" {
     UC9_1 <.. UC9_10 : <<extend>>
 
     note right of UC9_10
-      Condizione:
       Presenza di risorse non acquisite
       o file non analizzati
     end note

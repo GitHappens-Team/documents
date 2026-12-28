@@ -31,7 +31,7 @@ rectangle "Sonar" {
     end note
 
     UC11_1 <.. UC11_3 : <<extend>>
-    note top on link
+    note bottom on link
       Applicazione ricerca,
       filtri o ordinamento
     end note

@@ -10,7 +10,7 @@ actor "Shopify" as Shopify <<sistema esterno>>
 Tecnico -left-|> AuthUser
 
 rectangle "Sonar" {
-    usecase "UC7 - Avvio\nscansione manuale" as UC7
+    usecase "UC7 - Avvio ed esecuzione\nscansione manuale" as UC7
     usecase "UC9 - Monitoraggio\ndella scansione" as UC9
     usecase "UC10 - Consultazione\nnotifiche" as UC10
     usecase "UC8 - Configurazione\nscansione pianificata" as UC8
