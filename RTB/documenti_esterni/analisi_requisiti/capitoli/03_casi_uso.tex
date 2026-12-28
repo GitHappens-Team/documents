@@ -950,19 +950,61 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Attore principale:} Utente base;
     \item \textbf{Descrizione:} L'utente consulta i problemi rilevati dalle regole di rilevamento in uno \textit{snapshot}: entità orfane, codice non più utilizzato e dipendenze fragili;
     \item \textbf{Precondizioni:} L'utente è autenticato ed è disponibile almeno uno \textit{snapshot} dello store della sua organizzazione;
-    \item \textbf{Postcondizioni:} L'utente visualizza le segnalazioni dello \textit{snapshot} selezionato che soddisfano i criteri scelti;
+    \item \textbf{Postcondizioni:} L'utente visualizza le segnalazioni dello \textit{snapshot} selezionato;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente accede all'elenco delle segnalazioni;
-        \item Il sistema mostra le segnalazioni con l'identificativo della regola, la severità, l'entità coinvolta e una motivazione testuale comprensibile all'utente;
-        \item L'utente filtra le segnalazioni per severità, per regola o per livello di confidenza delle evidenze;
-        \item L'utente seleziona una segnalazione per consultarne il dettaglio (\textbf{UC18}).
+        \item Il sistema mostra, per ogni segnalazione, l'identificativo della regola, la severità, l'entità coinvolta, la motivazione e il livello di confidenza delle evidenze.
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item \textbf{Nessuna segnalazione rilevata:} qualora, nello \textit{snapshot} selezionato (o in corrispondenza dei filtri applicati), non risulti alcuna segnalazione di entità orfane, codice morto o dipendenze fragili, il sistema lo indica esplicitamente all'utente. Specifica inoltre la copertura dello \textit{snapshot} su cui sono state valutate le regole (ad esempio completa o parziale), così che l'utente sappia se l'assenza di segnalazioni riguarda l'intero store oppure solo le porzioni effettivamente acquisite e analizzate, rimanendo libero di modificare i filtri o consultare altre sezioni.
+        \item \textbf{L'utente filtra le segnalazioni:} il flusso viene esteso tramite \textbf{UC17.1 -- Filtraggio segnalazioni};
+        \item \textbf{Nessuna segnalazione da mostrare:} qualora lo \textit{snapshot} non contenga segnalazioni o nessuna soddisfi i filtri applicati, il flusso viene esteso tramite \textbf{UC17.2 -- Visualizzazione assenza di segnalazioni};
+        \item \textbf{Snapshot con copertura parziale:} qualora alcune famiglie di risorse non siano state acquisite, il flusso viene esteso tramite \textbf{UC17.3 -- Visualizzazione avviso copertura parziale}.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere quali elementi dello store risultano orfani o inutilizzati per poterli ripulire in sicurezza.
+\end{itemize}
+
+\subsubsection{UC17.1 - Filtraggio segnalazioni}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC17} relativa alla selezione delle sole segnalazioni di interesse;
+    \item \textbf{Precondizioni:} Durante \textbf{UC17} il sistema mostra l'elenco delle segnalazioni;
+    \item \textbf{Postcondizioni:} L'utente visualizza solo le segnalazioni che soddisfano i filtri applicati;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente imposta uno o più filtri tra severità, regola e livello di confidenza delle evidenze;
+        \item Il sistema mostra le sole segnalazioni che li soddisfano.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio filtrare le segnalazioni per concentrarmi su quelle più rilevanti.
+\end{itemize}
+
+\subsubsection{UC17.2 - Visualizzazione assenza di segnalazioni}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC17} relativa all'assenza di segnalazioni da mostrare;
+    \item \textbf{Precondizioni:} Durante \textbf{UC17} lo \textit{snapshot} non contiene segnalazioni o nessuna soddisfa i filtri applicati;
+    \item \textbf{Postcondizioni:} L'utente sa che non ci sono segnalazioni da mostrare e se lo \textit{snapshot} ha copertura completa o parziale;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema indica che non ci sono segnalazioni da mostrare;
+        \item Il sistema precisa la copertura dello \textit{snapshot} su cui sono state valutate le regole.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio sapere se l'assenza di segnalazioni riguarda l'intero store o solo le parti analizzate.
+\end{itemize}
+
+\subsubsection{UC17.3 - Visualizzazione avviso copertura parziale}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC17} relativa a uno \textit{snapshot} in cui alcune famiglie di risorse non sono state acquisite;
+    \item \textbf{Precondizioni:} Durante \textbf{UC17} lo \textit{snapshot} consultato ha copertura parziale;
+    \item \textbf{Postcondizioni:} L'utente sa che l'elenco delle segnalazioni può essere incompleto e quali famiglie di risorse non sono state acquisite;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema indica, insieme all'elenco delle segnalazioni, le famiglie di risorse non acquisite;
+        \item Il sistema precisa che per queste risorse potrebbero esserci segnalazioni non rilevate.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio sapere se l'elenco delle segnalazioni può essere incompleto, per non considerare privo di problemi ciò che non è stato analizzato.
 \end{itemize}
 
 \subsubsection{UC18 - Visualizzazione dettaglio segnalazione}

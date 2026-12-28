@@ -129,12 +129,12 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-56}{L'utente deve poter cercare le entità del catalogo per nome, identificativo oppure \textit{namespace} e chiave.}{RFO-12; UC12}{T}
     \requisito{RF-O-57}{L'utente deve poter filtrare le entità del catalogo per tipologia, stato e severità delle segnalazioni associate.}{RFO-12; UC12}{T}
     \requisito{RF-O-58}{L'utente deve poter ordinare le entità del catalogo.}{RFO-12; UC12}{T}
-    \requisito{RF-O-59}{Per uno \textit{snapshot} con copertura parziale, il catalogo e l'elenco delle segnalazioni devono indicare le famiglie di risorse non acquisite, distinguendo questa situazione dall'assenza di entità.}{RFO-20; UC12; UC12.1; UC17}{T}
+    \requisito{RF-O-59}{Per uno \textit{snapshot} con copertura parziale, il catalogo e l'elenco delle segnalazioni devono indicare le famiglie di risorse non acquisite, distinguendo questa situazione dall'assenza di entità.}{RFO-20; UC12; UC12.1; UC17; UC17.2; UC17.3}{T}
     \requisito{RF-O-60}{Il sistema deve indicare esplicitamente l'assenza di risultati di una ricerca o di un filtro e, in assenza di \textit{snapshot}, proporre di avviare una scansione.}{Interno; UC12; UC19; UC21}{T}
     \requisito{RF-O-61}{L'utente deve poter consultare il dettaglio di un'entità: attributi letti dallo store, dipendenze in entrata e in uscita con origine dell'evidenza e livello di confidenza, segnalazioni che la riguardano; da esso deve poter raggiungere le entità collegate.}{RFO-13; UC13}{T}
     \requisito{RF-O-62}{Il dettaglio di una definizione di \textit{metafield} deve mostrare l'utilizzo stimato, la dimensione del campione e l'incertezza della stima.}{RFO-07; RFO-13; UC13}{T}
     \requisito{RF-O-63}{Il dettaglio di un'entità deve indicare con la relativa motivazione le informazioni non acquisite o non analizzate, senza presentarle come assenti.}{RFO-20; UC13; UC13.1}{T}
-    \requisito{RF-O-64}{L'utente deve poter consultare le segnalazioni di uno \textit{snapshot}, con identificativo della regola, severità, entità coinvolta e motivazione, filtrandole per severità, regola o livello di confidenza delle evidenze.}{RFO-10; Cap. \S4.5; UC17}{T}
+    \requisito{RF-O-64}{L'utente deve poter consultare le segnalazioni di uno \textit{snapshot}, con identificativo della regola, severità, entità coinvolta, motivazione e livello di confidenza delle evidenze, filtrandole per severità, regola o livello di confidenza.}{RFO-10; Cap. \S4.5; UC17; UC17.1}{T}
     \requisito{RF-O-65}{L'utente deve poter consultare il dettaglio di una segnalazione: regola che l'ha generata (identificativo, descrizione, severità), motivazione, evidenze distinguendo ciò che è stato letto da ciò che è stato dedotto ed effetto di eventuali lacune sulla sua affidabilità.}{RFO-10; Cap. \S5; UC18; UC18.1}{T}
     % DA VALIDARE con Halue: livello di dettaglio atteso delle indicazioni per l'intervento manuale
     \requisito{RF-O-66}{Il dettaglio di una segnalazione deve riportare le indicazioni per un eventuale intervento manuale sullo store, che il sistema non esegue.}{Cap. \S8; UC18}{T}
@@ -397,6 +397,9 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC16.1 & RF-D-09 \\ \hline
     UC16.2 & RF-D-09 \\ \hline
     UC17 & RF-O-59, RF-O-64 \\ \hline
+    UC17.1 & RF-O-64 \\ \hline
+    UC17.2 & RF-O-59 \\ \hline
+    UC17.3 & RF-O-59 \\ \hline
     UC18 & RF-O-65, RF-O-66 \\ \hline
     UC18.1 & RF-O-65 \\ \hline
     UC19 & RF-O-60, RF-O-67, RF-O-68, RF-O-69, RF-O-70 \\ \hline

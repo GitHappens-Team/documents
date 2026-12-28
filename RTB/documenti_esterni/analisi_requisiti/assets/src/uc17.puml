@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -8,7 +8,29 @@ actor "Utente base" as AuthUser
 rectangle "Sonar" {
     usecase "UC17 - Consultazione segnalazioni" as UC17
 
+    usecase "UC17.1 - Filtraggio\nsegnalazioni" as UC17_1
+
+    usecase "UC17.2 - Visualizzazione assenza\ndi segnalazioni" as UC17_2
+
+    usecase "UC17.3 - Visualizzazione avviso\ncopertura parziale" as UC17_3
+
+    UC17_1 ..> UC17 : <<extend>>
+    note on link
+      L'utente applica
+      uno o più filtri
+    end note
+
+    UC17_2 ..> UC17 : <<extend>>
+    note on link
+      Nessuna segnalazione
+      da mostrare
+    end note
+
+    UC17_3 .up.> UC17 : <<extend>>
+    note on link
+      Snapshot con copertura parziale
+    end note
 }
 
-AuthUser -- UC17
+AuthUser -right- UC17
 @enduml
