@@ -716,6 +716,16 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{User story associata:} Come utente autenticato voglio sapere quali informazioni mancano di un'entità e perché, per non trarre conclusioni da dati incompleti.
 \end{itemize}
 
+% Revisione UC14 (testo e diagramma):
+% - UC14.1 (rigenerazione) rimosso: l'obiettivo dell'utente e' lo stesso di UC14, cioe' ottenere una
+%   descrizione generata. Non e' un extend (scenario e postcondizioni non cambiano) ne' un include (non
+%   avviene sempre): la sostituzione della descrizione precedente e' parte del passo 3. Avviene solo
+%   dopo aver ottenuto la nuova, cosi' in caso di errore la vecchia non va persa. Tolta anche la conferma.
+% - UC14.2 (errore) rimosso: gli errori non sono casi d'uso e non compaiono nel diagramma, sono descritti
+%   solo in "Scenari di errore" (VI 22/12 D05). Divisi in due perche' hanno cause diverse.
+% - UC14 termina quando la descrizione e' associata all'entita': la visualizzazione della descrizione fa parte di UC13.
+% - Passi 2 e 3 riscritti senza dettagli interni al sistema (visione esterna, P2a slide 8).
+% - Diagramma: resta solo UC14, con il servizio di generazione indicato come <<sistema esterno>>.
 \subsubsection{UC14 - Generazione descrizione in linguaggio naturale}
 \begin{figure}[H]
     \centering
@@ -728,56 +738,19 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Attore secondario:} Servizio di generazione del linguaggio;
     \item \textbf{Descrizione:} L'utente richiede, tramite un comando dedicato nel dettaglio dell'entità, una descrizione in linguaggio naturale di un'entità, generata a partire dalle informazioni acquisite dallo store (VE 02/12 D05). La descrizione è sempre marcata come generata e non concorre in alcun modo a stabilire se un'entità sia orfana. Caso d'uso relativo al requisito desiderabile RFD-02;
     \item \textbf{Precondizioni:} L'utente sta consultando il dettaglio di un'entità (\textbf{UC13});
-    \item \textbf{Postcondizioni:} La descrizione generata è associata all'entità e mostrata nel suo dettaglio con l'indicazione che è stata generata automaticamente;
+    \item \textbf{Postcondizioni:} L'entità dispone di una nuova descrizione, marcata come generata e con la data di generazione;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente seleziona il comando di generazione della descrizione;
-        \item Il sistema richiede al Servizio di generazione del linguaggio una descrizione dell'entità, fornendogli gli attributi letti dallo store e le dipendenze rilevate;
-        \item Il sistema salva la descrizione e la mostra nel dettaglio dell'entità, marcata come generata e con la data di generazione.
+        \item Il Servizio di generazione del linguaggio fornisce una descrizione dell'entità;
+        \item Il sistema associa la descrizione all'entità, sostituendo l'eventuale descrizione precedente.
     \end{enumerate}
-    \item \textbf{Estensioni:}
+    \item \textbf{Scenari di errore:} in entrambi i casi non viene salvata alcuna nuova descrizione e l'eventuale descrizione precedente resta invariata.
     \begin{itemize}
-        \item \textbf{Descrizione generata già presente:} qualora per l'entità selezionata sia già stata generata e salvata in precedenza una descrizione in linguaggio naturale, il flusso viene esteso tramite \textbf{UC14.1 -- Rigenerazione descrizione}. Il sistema espone comunque la descrizione esistente con la marcatura di testo generato e la data di generazione, consentendo all'utente di confermare la rigenerazione (sostituendo il testo precedente senza alterare dati letti dallo store o annotazioni) oppure di annullare lasciandola invariata.
-    \end{itemize}
-    \item \textbf{Scenari di errore:}
-    \begin{itemize}
-        \item \textbf{Servizio di generazione non disponibile o limite di utilizzo raggiunto:} qualora il servizio esterno di generazione del linguaggio non sia raggiungibile, restituisca un errore tecnico oppure risulti esaurita la quota o il limite di utilizzo previsto, il flusso viene esteso tramite \textbf{UC14.2 -- Visualizzazione errore servizio di generazione non disponibile}. Il sistema interrompe la generazione senza produrre alcuna descrizione e mostra all'utente un messaggio chiaro sulla causa dell'anomalia, lasciando invariate tutte le altre informazioni dell'entità e consentendogli di riprovare in seguito.
+        \item \textbf{Servizio di generazione non disponibile:} il sistema informa l'utente che il servizio non è raggiungibile e lo invita a riprovare;
+        \item \textbf{Limite di utilizzo raggiunto:} il sistema informa l'utente che il limite di utilizzo è stato raggiunto e che la generazione non è al momento possibile.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio leggere una descrizione comprensibile di un'entità per capire rapidamente a cosa serve, sapendo che si tratta di un testo generato.
-\end{itemize}
-
-\subsubsection{UC14.1 - Rigenerazione descrizione}
-\begin{itemize}
-    \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Attore secondario:} Servizio di generazione del linguaggio;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC14} relativa a un'entità che dispone già di una descrizione generata;
-    \item \textbf{Precondizioni:} Durante \textbf{UC14} l'entità selezionata dispone già di una descrizione generata;
-    \item \textbf{Postcondizioni:} La nuova descrizione generata sostituisce la precedente;
-    \item \textbf{Scenario principale:}
-    \begin{enumerate}
-        \item Il sistema mostra la descrizione esistente con la data di generazione e chiede se generarne una nuova;
-        \item L'utente conferma;
-        \item Il sistema genera la nuova descrizione e la salva al posto della precedente.
-    \end{enumerate}
-    \item \textbf{Estensioni:}
-    \begin{itemize}
-        \item \textbf{L'utente non conferma la rigenerazione:} qualora l'utente scelga di non procedere con la generazione di un nuovo testo dopo aver visualizzato la descrizione esistente, il sistema non invia alcuna richiesta al Servizio di generazione del linguaggio. La descrizione precedente (con la relativa data e marcatura) resta invariata nel dettaglio dell'entità e l'utente rimane sulla schermata potendo consultare le altre informazioni o riprovare in seguito.
-    \end{itemize}
-    \item \textbf{User story associata:} Come utente autenticato voglio poter rigenerare la descrizione di un'entità quando quella esistente non è più adeguata.
-\end{itemize}
-
-\subsubsection{UC14.2 - Visualizzazione errore servizio di generazione non disponibile}
-\begin{itemize}
-    \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} Estensione di \textbf{UC14} relativa al caso in cui la descrizione non possa essere generata;
-    \item \textbf{Precondizioni:} Durante \textbf{UC14} il Servizio di generazione del linguaggio non è disponibile oppure è stato raggiunto il limite di utilizzo previsto;
-    \item \textbf{Postcondizioni:} Nessuna descrizione viene generata e le altre informazioni dell'entità restano invariate;
-    \item \textbf{Scenario principale:}
-    \begin{enumerate}
-        \item Il sistema rileva che la descrizione non può essere generata e ne individua la causa;
-        \item Il sistema informa l'utente indicando la causa (servizio non disponibile o limite di utilizzo raggiunto).
-    \end{enumerate}
-    \item \textbf{User story associata:} Come utente autenticato voglio sapere perché non è stato possibile generare una descrizione, per riprovare in un secondo momento.
 \end{itemize}
 
 \subsubsection{UC15 - Gestione annotazioni su un'entità}
