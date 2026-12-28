@@ -685,7 +685,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
     \item \textbf{Descrizione:} L'utente consulta le informazioni di una singola entità: gli attributi letti dallo store, le dipendenze con le altre entità, le eventuali segnalazioni, annotazioni e descrizioni generate;
-    \item \textbf{Precondizioni:} L'utente ha selezionato un'entità dal catalogo (\textbf{UC12}), da una segnalazione (\textbf{UC18}) o dal grafo (\textbf{UC19});
+    \item \textbf{Precondizioni:} L'utente ha selezionato un'entità dal catalogo (\textbf{UC12}), da una stima dell'impatto (\textbf{UC16}), da una segnalazione (\textbf{UC18}) o dal grafo (\textbf{UC19});
     \item \textbf{Postcondizioni:} L'utente visualizza il dettaglio dell'entità selezionata;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -894,15 +894,13 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} L'utente valuta quali parti dello store sarebbero coinvolte se un'entità venisse rimossa, prima di intervenire manualmente sullo store. \textbf{Sonar} non rimuove nulla: si limita a stimare l'impatto. Caso d'uso relativo al requisito desiderabile RFD-04;
+    \item \textbf{Descrizione:} L'utente valuta quali parti dello store sarebbero coinvolte se un'entità venisse rimossa, prima di intervenire manualmente sullo store. \textbf{Sonar} non rimuove nulla, si limita a stimare l'impatto. Caso d'uso relativo al requisito desiderabile RFD-04;
     \item \textbf{Precondizioni:} L'utente sta consultando il dettaglio di un'entità (\textbf{UC13});
     \item \textbf{Postcondizioni:} L'utente conosce le entità che dipendono, direttamente o indirettamente, dall'entità selezionata e l'affidabilità della stima;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente seleziona il comando di stima dell'impatto della rimozione;
-        \item Il sistema individua le entità che dipendono direttamente dall'entità selezionata e quelle che ne dipendono indirettamente;
-        \item Il sistema mostra l'elenco delle entità coinvolte, indicando per ciascuna il percorso di dipendenza e il livello di confidenza più basso lungo il percorso;
-        \item L'utente seleziona un'entità coinvolta per consultarne il dettaglio (\textbf{UC13}).
+        \item Il sistema mostra l'elenco delle entità che dipendono, direttamente o indirettamente, da quella selezionata, indicando per ciascuna il percorso di dipendenza e il livello di confidenza più basso lungo il percorso.
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
