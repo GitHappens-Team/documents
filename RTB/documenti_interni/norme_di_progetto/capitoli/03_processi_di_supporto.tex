@@ -15,8 +15,7 @@ Gli obiettivi perseguiti da questo processo comprendono:
     \item Raccogliere e formalizzare norme operative condivise che agevolino e guidino i membri del team durante la stesura dei testi;
     \item Garantire la trasparenza e la verificabilità dei processi produttivi, attestando il raggiungimento della qualità attesa.
 \end{itemize}
-\noindent Il gruppo adotta la filosofia \textit{Documentation as Code}, trattando i documenti con il medesimo rigore riservato al codice sorgente.
-
+\noindent Il gruppo adotta la filosofia \textit{Documentation as Code}, trattando i documenti con il medesimo rigore riservato al codice sorgente. \\
 Tutti i documenti formali vengono redatti mediante il sistema di composizione tipografica \LaTeX{} e versionati all'interno del repository GitHub del team, assicurando rigore stilistico, controllo di versione e pubblicazione automatizzata. \\
 Il ciclo di vita di ciascun documento vede la cooperazione strutturata di tre ruoli distinti: il \textit{Redattore} per la stesura, il \textit{Verificatore} per il controllo di qualità e il \textit{Responsabile} per l'approvazione formale.
 
@@ -88,8 +87,7 @@ dove:
     \item \textbf{NUMBER}: è il numero identificativo progressivo della issue su Jira;
     \item \textbf{DESC}: è una descrizione sintetica del task in formato minuscolo, con le parole separate da trattini alti (\texttt{-}).
 \end{itemize}
-\emph{Esempio}: \texttt{SWE-37-bootstrap-del-way-of-working}.
-
+\emph{Esempio}: \texttt{SWE-37-bootstrap-del-way-of-working}. \\
 L'utilizzo dell'estensione ufficiale di Atlassian per VS Code consente di automatizzare la creazione del branch e la corretta applicazione di questa convenzione direttamente dall'interfaccia di sviluppo.
 
 \paragraph{Struttura della repository e convenzione delle cartelle}~\\[0.15cm]
@@ -104,8 +102,7 @@ La repository della documentazione (\url{https://github.com/GitHappens-Team/docu
 \end{itemize}
 
 \paragraph{Nominazione dei file e struttura della documentazione}~\\[0.15cm]
-La stesura e la pubblicazione della documentazione seguono uno standard organizzativo basato su cartelle dedicate all'interno della repository di progetto (ad esempio \path{verbali/interni/AAAA-MM-GG/} oppure \path{verbali/esterni/AAAA-MM-GG/}).
-
+La stesura e la pubblicazione della documentazione seguono uno standard organizzativo basato su cartelle dedicate all'interno della repository di progetto (ad esempio \path{verbali/interni/AAAA-MM-GG/} oppure \path{verbali/esterni/AAAA-MM-GG/}). \\
 Per quanto riguarda i file sorgente e gli asset correlati, valgono le seguenti regole:
 \begin{itemize}
     \item \textbf{File principale}: ogni documento deve essere strutturato attorno a un file radice denominato \texttt{main.tex};
@@ -116,8 +113,7 @@ Per quanto riguarda i file sorgente e gli asset correlati, valgono le seguenti r
 
 \subsubsection{Versionamento}
 \label{sec:versionamento}
-Il gruppo \textbf{Git Happens} adotta regole uniformi per la numerazione delle versioni documentali e per i messaggi di commit sul codice sorgente, con l'obiettivo di garantire tracciabilità e coerenza nell'evoluzione dei manufatti di progetto.
-
+Il gruppo \textbf{Git Happens} adotta regole uniformi per la numerazione delle versioni documentali e per i messaggi di commit sul codice sorgente, con l'obiettivo di garantire tracciabilità e coerenza nell'evoluzione dei manufatti di progetto. \\
 Per il \textbf{Registro delle Modifiche} di tutti i documenti di progetto, i numeri di versione seguono il formato a tre cifre \texttt{X.Y.Z}, attribuendo a ciascun campo un significato univoco:
 \begin{itemize}
     \item \textbf{Cifra \textit{Z} (Bozza e modifiche)}: viene incrementata dal Redattore ad ogni stesura, integrazione di contenuto o modifica del documento;
@@ -168,8 +164,7 @@ Il controllo sulla copertura terminologica è affidato allo script \texttt{.gith
 \noindent I termini che non devono essere proposti dal sistema (quali sigle societarie, chiavi Jira o intestazioni di tabella) sono registrati, uno per riga, nel file \texttt{RTB/\allowbreak documenti\_interni/\allowbreak glossario/\allowbreak gl-ignore.txt}. Spetta all'Amministratore (o al Responsabile negli sprint in cui tale ruolo non sia assegnato) valutare le segnalazioni prodotte, integrando nel \textit{Glossario} le voci o gli alias effettivamente mancanti e aggiungendo in \texttt{gl-ignore.txt} i falsi positivi ricorrenti.
 
 \subsubsection{Procedura di approvazione}
-L'approvazione è l'atto formale con cui il \textbf{Responsabile di Progetto} autorizza il rilascio di un documento, sancendo il raggiungimento di una \textbf{baseline}. Nel corso del progetto possono esistere molteplici milestone, corrispondenti alle chiusure di sprint, alle revisioni di avanzamento quali RTB e PB, oppure al rilascio ufficiale dei verbali. Ciascuna di esse può essere concretizzata da una baseline, ovvero una versione approvata del prodotto di lavoro.
-
+L'approvazione è l'atto formale con cui il \textbf{Responsabile di Progetto} autorizza il rilascio di un documento, sancendo il raggiungimento di una \textbf{baseline}. Nel corso del progetto possono esistere molteplici milestone, corrispondenti alle chiusure di sprint, alle revisioni di avanzamento quali RTB e PB, oppure al rilascio ufficiale dei verbali. Ciascuna di esse può essere concretizzata da una baseline, ovvero una versione approvata del prodotto di lavoro. \\
 L'approvazione va tenuta nettamente distinta sia dalla \textbf{verifica} sia dalla \textbf{validazione}: la verifica accerta la correttezza tecnica, formale e stilistica dell'artefatto ed è condotta da un Verificatore indipendente dagli autori con consolidamento della cifra \textit{Y}; la validazione accerta che il prodotto finale soddisfi le attese dell'azienda proponente; l'approvazione, invece, è un atto gestionale di competenza esclusiva del Responsabile, successivo all'esito positivo della verifica, che porta la versione del documento a \texttt{X.0.0}.
 
 \paragraph{Iter operativo di approvazione}~\\[0.15cm]
@@ -234,15 +229,13 @@ Ciascun caso di test documentato nel \textit{Piano di Qualifica} è identificato
 Il team adotta \textbf{Vitest} per i test di unità e di integrazione — già integrato nella pipeline CI del repository \texttt{PoC} tramite il comando \texttt{pnpm test} — affiancato da \textbf{MSW} (\textit{Mock Service Worker}) per la simulazione deterministica delle chiamate verso le API Shopify e da \textbf{Playwright} per i test \textit{End-to-End} di sistema.
 
 \subsection{Validazione}
-In conformità allo standard ISO/IEC 12207:1995, la validazione è il processo di supporto che agisce a fine progetto per confermare, tramite esame ed evidenze oggettive, che il prodotto finale \textbf{Sonar} soddisfi le aspettative dell'azienda proponente Halue S.r.l. SB e gli usi previsti dal capitolato \textbf{C8}.
-
+In conformità allo standard ISO/IEC 12207:1995, la validazione è il processo di supporto che agisce a fine progetto per confermare, tramite esame ed evidenze oggettive, che il prodotto finale \textbf{Sonar} soddisfi le aspettative dell'azienda proponente Halue S.r.l. SB e gli usi previsti dal capitolato \textbf{C8}. \\
 Nel modello a V, la validazione si colloca al livello più alto a fronte del capitolato d'appalto e si concretizza nell'attività finale di \textbf{collaudo} con il proponente, condotta mediante i \textbf{test di accettazione} (\texttt{TA}) definiti nel \textit{Piano di Qualifica} (avvalendosi di analisi statica, prove dinamiche e dimostrazioni dal vivo). Le attività di verifica svolte lungo le baseline intermedie preparano il successo della validazione finale, riducendo il rischio di difetti in fase di consegna.
 
 \subsection{Gestione della configurazione}
 \subsubsection{Introduzione}
 La gestione della configurazione disciplina il controllo e la tracciabilità di ogni elemento di configurazione (Configuration Item) del progetto. \\
-Le attività di tracciamento operativo si basano sulla sinergia tra l'Issue Tracking System di Jira (fonte di verità per la pianificazione e lo stato dei task) e GitHub (per il controllo di versione del codice e dei documenti).
-
+Le attività di tracciamento operativo si basano sulla sinergia tra l'Issue Tracking System di Jira (fonte di verità per la pianificazione e lo stato dei task) e GitHub (per il controllo di versione del codice e dei documenti). \\
 La gestione dei flussi di lavoro adotta il modello \emph{GitHub flow}, garantendo che ogni modifica sia isolata in appositi branch, sottoposta a revisione paritaria tramite Pull Request e validata da controlli automatici prima dell'incorporazione nel ramo stabile. \\
 Il coordinamento interno del team \textbf{Git Happens} e le comunicazioni esterne con il proponente completano l'infrastruttura di governo del progetto, i cui indicatori di qualità e le metriche di riferimento trovano riscontro puntuale all'interno del documento \textbf{Piano di Qualifica}.
 
