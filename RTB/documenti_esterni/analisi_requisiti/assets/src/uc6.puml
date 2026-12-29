@@ -16,5 +16,4 @@ rectangle "Sonar" {
 }
 
 Admin -- UC6
-Admin -- UC6_E1
 @enduml

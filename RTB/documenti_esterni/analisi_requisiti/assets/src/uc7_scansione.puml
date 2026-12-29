@@ -19,6 +19,5 @@ rectangle "Sonar" {
 
 AuthUser -- UC7
 UC7 -- Shopify
-AuthUser -- UC7_E1
-AuthUser -- UC7_E2
+UC7 -[hidden]right- UC7_E1
 @enduml

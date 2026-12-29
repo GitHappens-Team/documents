@@ -21,5 +21,4 @@ rectangle "Sonar" {
 }
 
 Tecnico -- UC8
-Tecnico -- UC8_E1
 @enduml

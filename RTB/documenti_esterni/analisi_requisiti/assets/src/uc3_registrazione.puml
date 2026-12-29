@@ -28,8 +28,6 @@ rectangle "Sonar" {
 actor "Shopify" as Shopify <<sistema esterno>>
 
 Tecnico -- UC3
-Tecnico -- UC3_E1
-Tecnico -- UC3_E2
 UC3 --- Shopify
 UC3_1 -[hidden]-- Shopify
 @enduml

@@ -19,6 +19,4 @@ rectangle "Sonar" {
 
 User -- UC1
 UC1 -- Google
-User -- UC1_E1
-User -- UC1_E2
 @enduml
