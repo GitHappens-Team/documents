@@ -31,7 +31,7 @@ Per lo Sprint 4 è stata concordata la seguente ripartizione dei ruoli tra i com
 \end{tabularx}
 
 \vspace{0.3cm}
-I ruoli di \textit{Amministratore} e \textit{Progettista} non vengono formalmente assegnati per lo sprint corrente, in quanto ritenuti non prioritari in questa fase del progetto. L'aggiornamento dei ruoli sul sito web del team è delegato al Responsabile (T. Caon), mentre la redazione del presente verbale interno è affidata a G. Grinovero.
+I ruoli di \textit{Amministratore} e \textit{Progettista} non vengono formalmente assegnati per lo Sprint corrente, in quanto ritenuti non prioritari in questa fase del progetto. L'aggiornamento dei ruoli sul sito web del team è delegato al Responsabile (T. Caon), mentre la redazione del presente verbale interno è affidata a G. Grinovero.
 
 La presenza di due verificatori consente di presidiare in parallelo la revisione dell'\textit{Analisi dei Requisiti} (D. Grosselle) e l'aggiornamento del \textit{Piano di Qualifica} (G. Gambarro), mentre due analisti si dedicheranno al consolidamento dell'\textit{Analisi dei Requisiti}.
 
@@ -41,7 +41,7 @@ La presenza di due verificatori consente di presidiare in parallelo la revisione
     \item \textbf{Workflow di scansione e persistenza:} è stata implementata la scansione dello store Shopify tramite Vercel Workflow, corredata da interfaccia web di monitoraggio (\texttt{pnpm dlx workflow-web}) e salvataggio su Supabase di identificativo di scansione, store, run ID, stato e nodi (con tipo e contenuto).
     \item \textbf{Paginazione e gestione del throttling:} la paginazione è gestita con un massimo di 250 elementi per pagina; gli step del workflow operano per singola pagina, così che un eventuale fallimento non imponga la riesecuzione dall'inizio. È inoltre gestito il \textit{throttling} delle API Shopify sfruttando i crediti rimanenti e i tempi di attesa restituiti dalle risposte.
     \item \textbf{Modalità di scansione implementate:} sono state predisposte quattro modalità di esecuzione: \textit{Normal scan} (dati reali dallo store), \textit{Stress scan} (verifica del \textit{rate limiting} Shopify), \textit{Flaky scan} (simulazione di fallimenti casuali per testare la resilienza) e \textit{Mock scan} (dati fittizi per testare workflow e riavvii del server).
-    \item \textbf{Rimozione store e grafo:} è stato confermato il funzionamento in \textit{cascade} della rimozione dello store (che elimina anche le scansioni associate). La visualizzazione del grafo delle dipendenze viene rinviata allo sprint successivo.
+    \item \textbf{Rimozione store e grafo:} è stato confermato il funzionamento in \textit{cascade} della rimozione dello store (che elimina anche le scansioni associate). La visualizzazione del grafo delle dipendenze viene rinviata allo Sprint successivo.
     \item \textbf{Limiti sulla scansione delle app:} è emerso che tramite le API disponibili non è possibile elencare tutte le app attive nello store, ma soltanto rilevare i riferimenti presenti nei temi o nei componenti.
 \end{itemize}
 
@@ -89,7 +89,7 @@ Il prossimo incontro esterno con il referente dell'azienda proponente Halue è p
     \hline
     VI\_2026-12-22\_D03 & Aggiornamento del Piano di Progetto e del Piano di Qualifica con la consuntivazione e le metriche dello Sprint 3. \\
     \hline
-    VI\_2026-12-22\_D04 & Pianificazione delle attività PoC per lo Sprint 4: analisi del tema tramite parser Liquid (\texttt{@shopify/theme-tools}) prima o in parallelo alla costruzione del grafo, scansione dei webhook con inserimento a grafo, gestione delle \textit{Bulk Operations} e individuazione di due regole di rilevamento da implementare. \\
+    VI\_2026-12-22\_D04 & Pianificazione delle attività del PoC per lo Sprint 4: analisi del tema tramite parser Liquid (\texttt{@shopify/theme-tools}) prima o in parallelo alla costruzione del grafo, scansione dei webhook con inserimento a grafo, gestione delle \textit{Bulk Operations} e individuazione di due regole di rilevamento da implementare. \\
     \hline
     VI\_2026-12-22\_D05 & Revisione dell'Analisi dei Requisiti secondo le indicazioni del Prof. Cardin (diagramma attori completo, revisione dell'uso di \texttt{<<include>>} ed \texttt{<<extend>>}, rimozione dei casi d'uso di errore) e integrazione delle soglie numeriche concordate con Halue. \\
     \hline
