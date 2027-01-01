@@ -1,0 +1,37 @@
+\newpage
+\vspace{0.8cm}
+
+\section{Ordine del giorno}
+La riunione interna del 29 dicembre 2026 ha avuto come obiettivo la preparazione delle domande da porre all'azienda proponente, la scelta di convenzioni comuni per i casi d'uso dell'\textit{Analisi dei Requisiti} e un chiarimento sul lavoro svolto finora per il \textit{Proof of Concept} (PoC).
+
+\subsection{Domande per l'azienda proponente}
+Il gruppo ha stilato una lista di domande da porre a Valentino Baraldo, referente dell'azienda proponente Halue.
+
+\subsection{Convenzioni per i casi d'uso dell'Analisi dei Requisiti (AdR)}
+La revisione dell'\textit{Analisi dei Requisiti} avviata nella settimana precedente ha permesso agli analisti di esplorare in parallelo alcune scelte di stile per i casi d'uso. Sulla base di questo primo lavoro, il gruppo ha confrontato le soluzioni emerse e ha concordato una convenzione comune, utile anche all'aggiornamento delle \textit{Norme di Progetto}:
+\begin{itemize}
+    \item \textbf{Errori nei diagrammi dei casi d'uso:} gli errori non sono modellati come casi d'uso, ma vengono riportati nei diagrammi come sola rappresentazione grafica, senza collegamenti con gli attori o con i casi d'uso.
+    \item \textbf{Suddivisione dei casi d'uso:} è stato discusso quando mantenere un unico caso d'uso con dei sottocasi e quando invece separarlo. Azioni che per l'utente sono distinte vanno descritte in casi d'uso separati, anche se riguardano la stessa entità: ad esempio, la gestione delle annotazioni va suddivisa in creazione, modifica ed eliminazione di un'annotazione.
+\end{itemize}
+Le parti dell'AdR già revisionate verranno uniformate alla convenzione scelta con lievi correzioni.
+
+\subsection{Vercel Workflow e gestione dei dati estratti da Shopify}
+F. Lissandrin ha illustrato il lavoro svolto sul PoC nelle settimane precedenti, in risposta alla richiesta di chiarimenti di uno dei programmatori dello Sprint corrente. In particolare, sono stati approfonditi il funzionamento di Vercel Workflow e la gestione dei dati estratti da Shopify.
+
+\section{Programmazione prossimo incontro}
+La prossima riunione interna del gruppo è fissata per \textbf{martedì 05/01/2027 dalle ore 15:00} su Discord.
+
+Il prossimo incontro esterno con il referente dell'azienda proponente Halue è previsto per \textbf{giovedì 07/01/2027} (come stabilito in \texttt{VE\_2026-12-17\_D05}).
+
+\section{Tabella decisioni prese}
+\renewcommand{\arraystretch}{1.3}
+\noindent
+\begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Codice} & \textbf{Decisione} \\
+    \hline
+    VI\_2026-12-29\_D01 & Assegnazione della stesura del verbale interno a F. Lissandrin. \\
+    \hline
+    VI\_2026-12-29\_D02 & Adozione di una convenzione comune per i casi d'uso dell'Analisi dei Requisiti: errori non modellati come casi d'uso e riportati nei diagrammi solo graficamente, senza collegamenti, e casi d'uso separati per azioni distinte dal punto di vista dell'utente, anche se sulla stessa entità. \\
+    \hline
+\end{tabularx}
