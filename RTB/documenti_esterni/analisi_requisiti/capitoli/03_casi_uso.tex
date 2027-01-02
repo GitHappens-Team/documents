@@ -1129,6 +1129,10 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{User story associata:} Come utente autenticato voglio sapere se il grafo può essere incompleto, per non considerare assenti dipendenze che non sono state analizzate.
 \end{itemize}
 
+% Revisione UC20 (testo):
+% - "Origine dell'evidenza non disponibile" rimosso: gli snapshot sono immutabili (RF-O-40) e ogni dipendenza
+%   riporta sempre l'origine dell'evidenza (RF-O-37), quindi il caso non puo' verificarsi.
+% - Passo 2: distinto cio' che e' stato letto da cio' che e' stato dedotto (Cap. par. 5), come in UC18.
 \subsubsection{UC20 - Ispezione evidenza di una dipendenza}
 \begin{figure}[H]
     \centering
@@ -1145,13 +1149,9 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item Il sistema mostra le due entità collegate e il tipo di dipendenza;
-        \item Il sistema mostra l'origine dell'evidenza, ad esempio il riferimento nel codice del tema (file e riga) oppure il dato letto dallo store;
+        \item Il sistema mostra le evidenze su cui si basa la dipendenza, come il riferimento nel codice del tema (file e riga) o il dato letto dallo store, distinguendo ciò che è stato letto da ciò che è stato dedotto;
         \item Il sistema mostra il livello di confidenza (accertato, probabile o ipotizzato) e la motivazione che lo giustifica.
     \end{enumerate}
-    \item \textbf{Scenari di errore:}
-    \begin{itemize}
-        \item \textbf{Origine dell'evidenza non disponibile o non accessibile:} qualora il riferimento associato alla dipendenza selezionata (ad esempio il file del tema, la porzione di codice o il dato letto dallo store) non sia più disponibile o non possa essere mostrato nella vista di dettaglio dello \textit{snapshot} consultato, il sistema segnala esplicitamente la mancata disponibilità dell'evidenza senza interrompere la visualizzazione della dipendenza. L'utente rimane sulla scheda potendo comunque consultare le due entità collegate, il livello di confidenza attribuito e la relativa motivazione.
-    \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere da dove deriva una dipendenza e quanto è affidabile, per non basare le mie decisioni su relazioni solo ipotizzate.
 \end{itemize}
 
