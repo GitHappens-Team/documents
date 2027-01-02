@@ -1,25 +1,32 @@
 \section{Metriche di qualità}
+Le metriche di qualità costituiscono gli strumenti oggettivi adottati dal gruppo per valutare l'efficacia dei processi e la qualità del prodotto software lungo il ciclo di vita del progetto. \\
+In coerenza con la separazione tra \textbf{visione orizzontale} e \textbf{visione verticale}, la presente sezione stabilisce la convenzione di codifica, le famiglie metodologiche e gli strumenti di misura adottati; il catalogo puntuale delle metriche specifiche di \textbf{Sonar}, le formule operative, le soglie di accettabilità e ottimalità e il cruscotto di rilevazione per sprint sono invece definiti nel \textit{Piano di Qualifica}.
 
-Le metriche di qualità dei processi e dei prodotti software costituiscono strumenti fondamentali per misurare, valutare e migliorare l'efficacia e l'efficienza nello sviluppo del progetto. \\
-\\
-Tali indicatori oggettivi consentono di verificare la conformità agli standard stabiliti, di monitorare l'andamento del lavoro e di individuare tempestivamente eventuali aree di criticità o miglioramento.
+\noindent Ogni metrica è identificata da un codice univoco secondo la convenzione:
+\begin{itemize}
+    \item \texttt{MPC-<SIGLA>} per le \textbf{metriche di qualità di processo};
+    \item \texttt{MPD-<SIGLA>} per le \textbf{metriche di qualità di prodotto}.
+\end{itemize}
 
 \subsection{Qualità di processo}
-Le metriche per la qualità di processo permettono di monitorare l'efficienza della pianificazione, l'andamento dei costi, il rispetto delle scadenze temporali e l'efficacia delle attività di verifica e di gestione dei rischi.\\
-\\
-Esse comprendono, tra gli altri:
+In accordo con lo standard \textbf{ISO/IEC 12207:1995}, le metriche di qualità di processo monitorano l'andamento delle attività lungo le tre macro-categorie di processi:
 \begin{itemize}
-    \item \textbf{Indicatori di costo e schedulazione}: indicatori basati sull'analisi del valore prodotto (Earned Value Management), come il \emph{Cost Performance Index} e la \emph{Schedule Variance}, utili a controllare gli scostamenti rispetto al budget e ai tempi preventivati;
-    \item \textbf{Metriche di verifica e test}: misurazioni relative alla percentuale di casi di test superati o falliti e agli indici di copertura del codice, che attestano la bontà dei processi di controllo e testing;
-    \item \textbf{Gestione delle modifiche e dei rischi}: indicatori focalizzati sul monitoraggio delle variazioni dei requisiti e sulla gestione dei rischi non previsti emersi durante il ciclo di vita del progetto.
+    \item \textbf{Fornitura (costi e schedulazione)}: indicatori basati sull'analisi del valore prodotto (\textit{Earned Value Management}, EVM), quali \textit{Cost Performance Index}, \textit{Schedule Performance Index} ed \textit{Estimate at Completion}, ricavati a chiusura di ogni sprint a partire da \textit{BAC}, \textit{PV}, \textit{EV} e \textit{AC};
+    \item \textbf{Sviluppo (stabilità dei requisiti)}: misurazione delle variazioni dei requisiti tra sprint consecutivi a valle della prima baseline dell'\textit{Analisi dei Requisiti} (\textit{Requirements Stability Index});
+    \item \textbf{Documentazione}: controllo della leggibilità dei testi in lingua italiana mediante l'\textbf{Indice di Gulpease} — calcolato automaticamente in CI tramite lo script \texttt{gulpease.py} sul solo testo narrativo (escluso il \textit{Glossario}) — e verifica dell'assenza di errori ortografici o refusi;
+    \item \textbf{Verifica e gestione della qualità}: percentuale di casi di test superati, copertura strutturale del codice (\textit{Statement Coverage} e \textit{Branch Coverage} misurate con \textbf{Vitest}) e percentuale complessiva di metriche soddisfatte rispetto alle soglie fissate nel \textit{Piano di Qualifica};
+    \item \textbf{Processi organizzativi e rischi}: percentuale di attività completate nello sprint secondo la \textit{Definition of Done} (\textit{Completeness Issue}) e conteggio dei rischi imprevisti emersi rispetto all'analisi del \textit{Piano di Progetto}.
 \end{itemize}
 
 \subsection{Qualità di prodotto}
-Le metriche per la qualità di prodotto valutano le caratteristiche intrinseche del software e della documentazione prodotta, riflettendo la rispondenza alle attese degli stakeholder e ai requisiti definiti. \\
-\\
-In accordo con il quadro di riferimento ISO/IEC 25010, esse si suddividono in base ad attributi chiave quali:
+In coerenza con le otto caratteristiche del modello \textbf{ISO/IEC 25010}, le metriche di qualità di prodotto valutano gli attributi interni, esterni e in uso del software sviluppato:
 \begin{itemize}
-    \item \textbf{Funzionalità}: misurazione della percentuale di requisiti obbligatori, desiderabili e opzionali effettivamente soddisfatti dal sistema;
-    \item \textbf{Affidabilità e manutenibilità}: indicatori mirati a valutare la densità degli errori, la complessità ciclomatica del codice, l'accoppiamento tra le classi e la leggibilità della documentazione (tramite indici specifici come l'indice Gulpease);
-    \item \textbf{Efficienza, usabilità e portabilità}: metriche orientate a monitorare i tempi di risposta medi del sistema, la facilità di apprendimento, l'usabilità complessiva e la compatibilità con i diversi ambienti e browser supportati.
+    \item \textbf{Adeguatezza funzionale}: copertura dei requisiti obbligatori e desiderabili concordati e correttezza delle rilevazioni prodotte dal sistema;
+    \item \textbf{Affidabilità}: capacità di tollerare guasti isolati e limitazioni temporanee dei servizi esterni, verificata anche mediante simulazione controllata con \textbf{MSW};
+    \item \textbf{Usabilità}: semplicità di navigazione e tempo medio necessario a completare le funzionalità primarie;
+    \item \textbf{Efficienza prestazionale}: tempi di risposta dell'interfaccia e delle API sincrone (misurati tramite \textbf{Playwright}) e monitoraggio dei consumi rispetto alle quote delle piattaforme cloud adottate;
+    \item \textbf{Compatibilità}: interoperabilità con le API e i servizi esterni integrati, verificata mediante test di integrazione;
+    \item \textbf{Sicurezza}: assenza di vulnerabilità critiche o alte nelle dipendenze (verificata con \texttt{pnpm audit}), copertura delle policy \textit{Row Level Security} (RLS) sulle tabelle multi-tenant e conformità ai vincoli di accesso in sola lettura verso lo store esterno;
+    \item \textbf{Manutenibilità}: complessità ciclomatica e densità di avvisi non bloccanti rilevati tramite \textbf{ESLint} (fermo restando lo zero assoluto per errori di linting e type-checking TypeScript), affiancati dall'analisi automatica delle dipendenze tra moduli (violazioni tra strati, dipendenze circolari e \textit{fan-out}) mediante \textbf{dependency-cruiser};
+    \item \textbf{Portabilità}: conformità funzionale e visiva dell'applicazione web sui principali motori di rendering desktop (\textit{Chromium}, \textit{Firefox} e \textit{WebKit}), verificata tramite test \textit{End-to-End} con \textbf{Playwright}.
 \end{itemize}
