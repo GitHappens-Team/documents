@@ -130,7 +130,7 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-57}{L'utente deve poter filtrare le entità del catalogo per tipologia, stato e severità delle segnalazioni associate.}{RFO-12; UC12}{T}
     \requisito{RF-O-58}{L'utente deve poter ordinare le entità del catalogo.}{RFO-12; UC12}{T}
     \requisito{RF-O-59}{Per uno \textit{snapshot} con copertura parziale, il catalogo, l'elenco delle segnalazioni e il grafo devono indicare le famiglie di risorse non acquisite, distinguendo questa situazione dall'assenza di entità.}{RFO-20; UC12; UC12.1; UC17; UC17.2; UC17.3; UC19; UC19.3}{T}
-    \requisito{RF-O-60}{Il sistema deve indicare esplicitamente l'assenza di risultati di una ricerca o di un filtro e, in assenza di \textit{snapshot}, proporre di avviare una scansione.}{Interno; UC12; UC19.2; UC21}{T}
+    \requisito{RF-O-60}{Il sistema deve indicare esplicitamente l'assenza di risultati di una ricerca o di un filtro e, in assenza di \textit{snapshot}, proporre di avviare una scansione.}{Interno; UC12; UC19.2; UC21.1}{T}
     \requisito{RF-O-61}{L'utente deve poter consultare il dettaglio di un'entità: attributi letti dallo store, dipendenze in entrata e in uscita con origine dell'evidenza e livello di confidenza, segnalazioni che la riguardano; da esso deve poter raggiungere le entità collegate.}{RFO-13; UC13}{T}
     \requisito{RF-O-62}{Il dettaglio di una definizione di \textit{metafield} deve mostrare l'utilizzo stimato, la dimensione del campione e l'incertezza della stima.}{RFO-07; RFO-13; UC13}{T}
     \requisito{RF-O-63}{Il dettaglio di un'entità deve indicare con la relativa motivazione le informazioni non acquisite o non analizzate, senza presentarle come assenti.}{RFO-20; UC13; UC13.1}{T}
@@ -143,7 +143,7 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-69}{L'utente deve poter filtrare il grafo per tipologia di entità, tipologia di dipendenza e livello di confidenza.}{RFO-14; UC19; UC19.1}{T}
     \requisito{RF-O-70}{L'utente deve poter ispezionare una dipendenza: entità collegate, tipo di dipendenza, origine dell'evidenza (ad esempio file e riga del tema o dato letto dallo store), livello di confidenza e relativa motivazione, distinguendo ciò che è stato letto da ciò che è stato dedotto.}{RFO-08; Cap. \S5; UC13; UC20}{T}
     % Snapshot ed esportazione
-    \requisito{RF-O-71}{L'utente deve poter consultare gli \textit{snapshot} di uno store in ordine cronologico, con data, modalità di avvio, copertura, numero di entità e di segnalazioni, e selezionarne uno su cui effettuare le consultazioni.}{RFO-09; UC21}{T}
+    \requisito{RF-O-71}{L'utente deve poter consultare gli \textit{snapshot} di uno store in ordine cronologico, con data, modalità di avvio, copertura, numero di entità e di segnalazioni, e selezionarne uno su cui effettuare le consultazioni.}{RFO-09; UC12; UC17; UC19; UC21}{T}
     \requisito{RF-O-72}{L'utente deve poter confrontare due \textit{snapshot} dello stesso store, visualizzando le entità aggiunte, rimosse e modificate, le dipendenze cambiate e le segnalazioni nuove o non più presenti.}{RFO-15; Cap. \S4.5; UC22}{T}
     \requisito{RF-O-73}{L'utente deve poter filtrare le differenze tra due \textit{snapshot} per tipo di variazione e per tipologia di entità; le modifiche significative devono essere evidenziate.}{RFO-15; UC22}{T}
     \requisito{RF-O-74}{Se uno dei due \textit{snapshot} confrontati ha copertura parziale, il sistema deve indicare per quali famiglie di risorse il confronto non è attendibile e non deve presentare come rimosse le entità non acquisite.}{RFO-15; RFO-20; UC22; UC22.1}{T}
@@ -382,7 +382,7 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC9 & RF-O-51, RF-O-76 \\ \hline
     UC10 & RF-O-47, RF-O-48, RF-O-49, RF-O-50 \\ \hline
     UC11 & RF-O-54 \\ \hline
-    UC12 & RF-O-55, RF-O-56, RF-O-57, RF-O-58, RF-O-59, RF-O-60 \\ \hline
+    UC12 & RF-O-55, RF-O-56, RF-O-57, RF-O-58, RF-O-59, RF-O-60, RF-O-71 \\ \hline
     UC12.1 & RF-O-59 \\ \hline
     UC13 & RF-O-61, RF-O-62, RF-O-63, RF-O-68, RF-O-70, RF-D-04, RF-D-06, RF-D-07, RF-D-08, RF-D-09 \\ \hline
     UC13.1 & RF-O-63 \\ \hline
@@ -396,18 +396,19 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC16 & RF-D-09 \\ \hline
     UC16.1 & RF-D-09 \\ \hline
     UC16.2 & RF-D-09 \\ \hline
-    UC17 & RF-O-59, RF-O-64 \\ \hline
+    UC17 & RF-O-59, RF-O-64, RF-O-71 \\ \hline
     UC17.1 & RF-O-64 \\ \hline
     UC17.2 & RF-O-59 \\ \hline
     UC17.3 & RF-O-59 \\ \hline
     UC18 & RF-O-65, RF-O-66 \\ \hline
     UC18.1 & RF-O-65 \\ \hline
-    UC19 & RF-O-59, RF-O-67, RF-O-68, RF-O-69 \\ \hline
+    UC19 & RF-O-59, RF-O-67, RF-O-68, RF-O-69, RF-O-71 \\ \hline
     UC19.1 & RF-O-69 \\ \hline
     UC19.2 & RF-O-60 \\ \hline
     UC19.3 & RF-O-59 \\ \hline
     UC20 & RF-O-70 \\ \hline
-    UC21 & RF-O-60, RF-O-71 \\ \hline
+    UC21 & RF-O-71 \\ \hline
+    UC21.1 & RF-O-60 \\ \hline
     UC22 & RF-O-72, RF-O-73, RF-O-74 \\ \hline
     UC22.1 & RF-O-74 \\ \hline
     UC23 & RF-O-75 \\ \hline

@@ -1,5 +1,5 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -7,7 +7,15 @@ actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
     usecase "UC21 - Consultazione elenco snapshot" as UC21
+
+    usecase "UC21.1 - Visualizzazione\nassenza di snapshot" as UC21_1
+
+    UC21_1 .up.> UC21 : <<extend>>
+    note on link
+      Nessuno snapshot
+      disponibile
+    end note
 }
 
-AuthUser -- UC21
+AuthUser -right- UC21
 @enduml

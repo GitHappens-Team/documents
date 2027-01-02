@@ -949,7 +949,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
     \item \textbf{Descrizione:} L'utente consulta i problemi rilevati dalle regole di rilevamento in uno \textit{snapshot}: entità orfane, codice non più utilizzato e dipendenze fragili;
-    \item \textbf{Precondizioni:} L'utente è autenticato ed è disponibile almeno uno \textit{snapshot} dello store della sua organizzazione;
+    \item \textbf{Precondizioni:} L'utente è autenticato e sta consultando uno \textit{snapshot} dello store della sua organizzazione: l'ultimo disponibile oppure uno selezionato dall'elenco (\textbf{UC21});
     \item \textbf{Postcondizioni:} L'utente visualizza le segnalazioni dello \textit{snapshot} selezionato;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -1068,7 +1068,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
     \item \textbf{Descrizione:} L'utente esplora la struttura dello store a partire da un'entità di interesse, seguendo su più livelli le dipendenze che la collegano alle altre entità;
-    \item \textbf{Precondizioni:} L'utente è autenticato ed è disponibile almeno uno \textit{snapshot} dello store della sua organizzazione;
+    \item \textbf{Precondizioni:} L'utente è autenticato e sta consultando uno \textit{snapshot} dello store della sua organizzazione: l'ultimo disponibile oppure uno selezionato dall'elenco (\textbf{UC21});
     \item \textbf{Postcondizioni:} L'utente conosce la posizione dell'entità di interesse nella struttura dello store e le entità a cui è collegata, direttamente o indirettamente;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -1165,6 +1165,11 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \label{fig:uc_area_snapshot}
 \end{figure}
 
+% Revisione UC21 (testo e diagramma):
+% - Il caso d'uso riguarda solo l'elenco: la selezione di uno snapshot e' nelle precondizioni dei casi d'uso che
+%   ne mostrano il contenuto (UC17, UC19; per UC12 e' gia' descritta tra le estensioni).
+% - "Nessuno snapshot disponibile" spostato da errore a estensione (UC21.1): uno store non ancora scansionato e'
+%   una situazione normale, non un malfunzionamento.
 \subsubsection{UC21 - Consultazione elenco snapshot}
 \begin{figure}[H]
     \centering
@@ -1175,20 +1180,33 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} L'utente consulta lo storico degli \textit{snapshot} dello store e ne seleziona uno su cui effettuare le consultazioni;
+    \item \textbf{Descrizione:} L'utente consulta l'elenco degli \textit{snapshot} dello store;
     \item \textbf{Precondizioni:} L'utente è autenticato e la sua organizzazione ha registrato lo store;
-    \item \textbf{Postcondizioni:} L'utente visualizza l'elenco degli \textit{snapshot} ed eventualmente ne ha selezionato uno;
+    \item \textbf{Postcondizioni:} L'utente visualizza l'elenco degli \textit{snapshot} dello store;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
         \item L'utente accede all'elenco degli \textit{snapshot};
-        \item Il sistema mostra gli \textit{snapshot} in ordine cronologico, con data, modalità di avvio (manuale o pianificata), copertura, numero di entità e numero di segnalazioni;
-        \item L'utente seleziona uno \textit{snapshot} per consultarne il catalogo (\textbf{UC12}), le segnalazioni (\textbf{UC17}) o il grafo (\textbf{UC19}).
+        \item Il sistema mostra gli \textit{snapshot} in ordine cronologico, con data, modalità di avvio (manuale o pianificata), copertura, numero di entità e numero di segnalazioni.
     \end{enumerate}
-    \item \textbf{Scenari di errore:}
+    \item \textbf{Estensioni:}
     \begin{itemize}
-        \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda allo storico degli \textit{snapshot} ma per lo store dell'organizzazione non sia stato ancora prodotto alcuno \textit{snapshot}, il sistema non mostra alcun elenco di esecuzioni passate e segnala esplicitamente l'assenza di \textit{snapshot}. L'utente viene lasciato in una schermata informativa con un invito diretto ad avviare una scansione (\textbf{UC7}) per generare il primo \textit{snapshot}.
+        \item \textbf{Nessuno snapshot disponibile:} qualora per lo store non sia ancora stato prodotto alcuno \textit{snapshot}, il flusso viene esteso tramite \textbf{UC21.1 -- Visualizzazione assenza di snapshot}.
     \end{itemize}
-    \item \textbf{User story associata:} Come utente autenticato voglio consultare gli \textit{snapshot} passati per conoscere lo stato dello store in un determinato momento.
+    \item \textbf{User story associata:} Come utente autenticato voglio vedere l'elenco degli \textit{snapshot} dello store per sapere quali sono disponibili e scegliere quale consultare.
+\end{itemize}
+
+\subsubsection{UC21.1 - Visualizzazione assenza di snapshot}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC21} relativa a uno store per cui non è disponibile alcuno \textit{snapshot};
+    \item \textbf{Precondizioni:} Durante \textbf{UC21} per lo store non è ancora stato prodotto alcuno \textit{snapshot};
+    \item \textbf{Postcondizioni:} L'utente sa che per lo store non è ancora disponibile alcuno \textit{snapshot};
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema indica che non è ancora disponibile alcuno \textit{snapshot} dello store;
+        \item Il sistema propone di avviare una scansione (\textbf{UC7}).
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio sapere se per lo store non esiste ancora alcuno \textit{snapshot}, per poter avviare la prima scansione.
 \end{itemize}
 
 \subsubsection{UC22 - Confronto tra snapshot}
