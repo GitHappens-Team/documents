@@ -74,7 +74,7 @@ ed è corredato da una scheda testuale strutturata nei seguenti campi:
 \noindent\textbf{Attori del sistema}\\[0.15cm]
 Gli attori identificati per il sistema \textbf{Sonar} si distinguono in:
 \begin{itemize}
-    \item \textbf{Attori primari}: \textbf{Utente non autenticato}, la gerarchia di utenti autenticati associati a un'organizzazione (\textit{tenant}) composta da \textbf{Utente base}, \textbf{Tecnico} (specializzazione dell'Utente base) e \textbf{Admin} (specializzazione del Tecnico), concordata con il proponente (\texttt{VE\_2026-12-02\_D04}), e il \textbf{Temporizzatore (Scheduler)} per l'avvio automatico delle scansioni periodiche. In virtù della gerarchia di generalizzazione, ciascun caso d'uso indica come attore principale il ruolo meno privilegiato abilitato a svolgerlo;
+    \item \textbf{Attori primari}: \textbf{Utente non autenticato} e la gerarchia di utenti autenticati associati a un'organizzazione (\textit{tenant}) composta da \textbf{Utente base}, \textbf{Tecnico} (specializzazione dell'Utente base) e \textbf{Admin} (specializzazione del Tecnico), concordata con il proponente (\texttt{VE\_2026-12-02\_D04}). In virtù della gerarchia di generalizzazione, ciascun caso d'uso indica come attore principale il ruolo meno privilegiato abilitato a svolgerlo;
     \item \textbf{Attori secondari}: \textbf{Google} (provider di autenticazione OAuth), \textbf{Shopify} (piattaforma che ospita lo store analizzato, interrogata esclusivamente in sola lettura) e \textbf{Servizio di generazione del linguaggio} (utilizzato per le descrizioni testuali generate, senza alcun ruolo nella rilevazione degli orfani).
 \end{itemize}
 
