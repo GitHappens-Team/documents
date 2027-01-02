@@ -1,5 +1,5 @@
 @startuml
-top to bottom direction
+left to right direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
@@ -8,9 +8,16 @@ actor "Utente base" as AuthUser
 actor "Servizio di generazione\ndel linguaggio" as AIService <<sistema esterno>>
 
 rectangle "Sonar" {
-    usecase "UC14 - Generazione descrizione\nin linguaggio naturale" as UC14
+    rectangle " " #line:transparent {
+        usecase "UC14 - Generazione descrizione\nin linguaggio naturale" as UC14
+    }
+
+    rectangle "Scenari di errore" {
+        usecase "UC14.E1 - Visualizzazione errore\nservizio di generazione non disponibile" as UC14_E1
+        usecase "UC14.E2 - Visualizzazione errore\nlimite di utilizzo raggiunto" as UC14_E2
+    }
 }
 
-AuthUser -right- UC14
-AIService -left- UC14
+AuthUser -- UC14
+UC14 -- AIService
 @enduml

@@ -721,11 +721,11 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 %   descrizione generata. Non e' un extend (scenario e postcondizioni non cambiano) ne' un include (non
 %   avviene sempre): la sostituzione della descrizione precedente e' parte del passo 3. Avviene solo
 %   dopo aver ottenuto la nuova, cosi' in caso di errore la vecchia non va persa. Tolta anche la conferma.
-% - UC14.2 (errore) rimosso: gli errori non sono casi d'uso e non compaiono nel diagramma, sono descritti
-%   solo in "Scenari di errore" (VI 22/12 D05). Divisi in due perche' hanno cause diverse.
+% - UC14.2 (errore) rimosso: gli errori non sono casi d'uso. Sono descritti in "Scenari di errore" e riportati
+%   nel diagramma senza collegamenti (VI 29/12 D02). Divisi in due (E1, E2) perche' hanno cause diverse.
 % - UC14 termina quando la descrizione e' associata all'entita': la visualizzazione della descrizione fa parte di UC13.
 % - Passi 2 e 3 riscritti senza dettagli interni al sistema (visione esterna, P2a slide 8).
-% - Diagramma: resta solo UC14, con il servizio di generazione indicato come <<sistema esterno>>.
+% - Diagramma: UC14 e il riquadro degli errori, con il servizio di generazione indicato come <<sistema esterno>>.
 \subsubsection{UC14 - Generazione descrizione in linguaggio naturale}
 \begin{figure}[H]
     \centering
@@ -747,8 +747,8 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \end{enumerate}
     \item \textbf{Scenari di errore:} in entrambi i casi non viene salvata alcuna nuova descrizione e l'eventuale descrizione precedente resta invariata.
     \begin{itemize}
-        \item \textbf{Servizio di generazione non disponibile:} il sistema informa l'utente che il servizio non è raggiungibile e lo invita a riprovare;
-        \item \textbf{Limite di utilizzo raggiunto:} il sistema informa l'utente che il limite di utilizzo è stato raggiunto e che la generazione non è al momento possibile.
+        \item \textbf{Servizio di generazione non disponibile (UC14.E1):} il sistema informa l'utente che il servizio non è raggiungibile e lo invita a riprovare;
+        \item \textbf{Limite di utilizzo raggiunto (UC14.E2):} il sistema informa l'utente che il limite di utilizzo è stato raggiunto e che la generazione non è al momento possibile.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio leggere una descrizione comprensibile di un'entità per capire rapidamente a cosa serve, sapendo che si tratta di un testo generato.
 \end{itemize}
