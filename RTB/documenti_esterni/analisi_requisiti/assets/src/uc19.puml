@@ -1,14 +1,37 @@
 @startuml
-left to right direction
+top to bottom direction
 skinparam packageStyle rectangle
 skinparam shadowing false
 
 actor "Utente base" as AuthUser
 
 rectangle "Sonar" {
-    usecase "UC19 - Visualizzazione grafo delle dipendenze" as UC19
+    usecase "UC19 - Visualizzazione\ngrafo delle dipendenze" as UC19
 
+    usecase "UC19.1 - Filtraggio grafo" as UC19_1
+
+    usecase "UC19.2 - Visualizzazione\nassenza di dipendenze" as UC19_2
+
+    usecase "UC19.3 - Visualizzazione avviso\ncopertura parziale" as UC19_3
+
+    UC19_1 ..> UC19 : <<extend>>
+    note on link
+      L'utente applica
+      uno o più filtri
+    end note
+
+    UC19_2 .up.> UC19 : <<extend>>
+    note on link
+      Nessuna dipendenza
+      da mostrare
+    end note
+
+    UC19_3 .up.> UC19 : <<extend>>
+    note on link
+      Snapshot con
+      copertura parziale
+    end note
 }
 
-AuthUser -- UC19
+AuthUser -right- UC19
 @enduml

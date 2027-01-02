@@ -1047,6 +1047,16 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
     \item \textbf{User story associata:} Come utente autenticato voglio sapere se una segnalazione si basa su evidenze incomplete, per verificarla prima di intervenire sullo store.
 \end{itemize}
 
+% Revisione UC19 (testo e diagramma):
+% - Il caso d'uso descriveva "vedere un grafo" in modo generico: ora indica quali entita' contiene e cosa
+%   l'utente vuole capire, cioe' come un'entita' (es. un tema) e' collegata al resto dello store.
+% - Differenza con UC13 e UC20: UC13 mostra i soli collegamenti diretti di un'entita', UC19 permette di seguirli
+%   su piu' livelli, UC20 spiega su cosa si basa una singola dipendenza.
+% - Filtri spostati in un'estensione (UC19.1), perche' sono facoltativi.
+% - Profondita' di esplorazione rimossa: e' un'ottimizzazione interna, non qualcosa che l'utente deve gestire, e non
+%   e' richiesta dal capitolato (RFO-14). L'utente prosegue selezionando un'entita' collegata (passo 5).
+% - "Nessuno snapshot disponibile" rimosso: la precondizione richiede gia' almeno uno snapshot.
+% - Apertura del dettaglio di un'entita' e di una dipendenza rimossa dallo scenario: e' nelle precondizioni di UC13 e UC20.
 \subsubsection{UC19 - Visualizzazione grafo delle dipendenze}
 \begin{figure}[H]
     \centering
@@ -1057,27 +1067,66 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
-    \item \textbf{Descrizione:} L'utente esplora graficamente le entità dello store e le dipendenze tra di esse, a partire da un'entità di interesse;
+    \item \textbf{Descrizione:} L'utente esplora la struttura dello store a partire da un'entità di interesse, seguendo su più livelli le dipendenze che la collegano alle altre entità;
     \item \textbf{Precondizioni:} L'utente è autenticato ed è disponibile almeno uno \textit{snapshot} dello store della sua organizzazione;
-    \item \textbf{Postcondizioni:} L'utente visualizza il grafo delle dipendenze dello \textit{snapshot} selezionato secondo i criteri scelti;
+    \item \textbf{Postcondizioni:} L'utente conosce la posizione dell'entità di interesse nella struttura dello store e le entità a cui è collegata, direttamente o indirettamente;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente accede alla vista del grafo, eventualmente a partire dal dettaglio di un'entità (\textbf{UC13});
-        \item Il sistema mostra le entità collegate a quella di partenza fino a una profondità predefinita, rappresentando le entità come nodi e le dipendenze come archi e distinguendo visivamente i livelli di confidenza;
-        \item L'utente aumenta o riduce la profondità di esplorazione, oppure centra il grafo su un'altra entità;
-        \item L'utente filtra il grafo per tipologia di entità, tipologia di dipendenza o livello di confidenza;
-        \item L'utente seleziona un nodo per consultare il dettaglio dell'entità (\textbf{UC13}) oppure un arco per ispezionarne l'evidenza (\textbf{UC20}).
+        \item L'utente apre il grafo dello \textit{snapshot} selezionato. Se lo apre dal dettaglio di un'entità (\textbf{UC13}), lo scenario prosegue dal passo 4;
+        \item Il sistema mostra lo store e le sue entità raggruppate per tipologia: temi, applicazioni, \textit{webhook}, \textit{script tag}, definizioni di \textit{metafield} e \textit{metaobject}, \textit{Functions} e canali di vendita;
+        \item L'utente seleziona un'entità, ad esempio un tema;
+        \item Il sistema mostra le entità collegate, direttamente o tramite altre entità, distinguendo la tipologia e il livello di confidenza delle dipendenze. Ad esempio, per un tema mostra i suoi file e i \textit{metafield} che questi leggono;
+        \item L'utente prosegue l'esplorazione selezionando una delle entità collegate.
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item \textbf{L'entità selezionata non ha dipendenze:} qualora per l'entità di partenza (oppure in base ai filtri o alla profondità impostati) non risultino relazioni di dipendenza rilevabili, il sistema lo indica esplicitamente nella vista del grafo, precisando se lo \textit{snapshot} ha copertura completa o parziale. L'utente rimane nella vista del grafo e può selezionare un'altra entità, modificare i filtri o tornare al dettaglio dell'entità (\textbf{UC13}).
-        \item \textbf{Grafo potenzialmente incompleto a causa di una copertura parziale:} qualora lo \textit{snapshot} selezionato presenti una copertura parziale (ad esempio una o più famiglie di risorse non acquisite o file del tema non analizzati), il sistema mostra comunque il grafo ricavabile dai dati disponibili ma evidenzia chiaramente le lacune di acquisizione. L'utente rimane nella vista del grafo sapendo che alcuni nodi o archi potrebbero mancare a causa della copertura parziale.
-    \end{itemize}
-    \item \textbf{Scenari di errore:}
-    \begin{itemize}
-        \item \textbf{Nessuno snapshot disponibile:} qualora l'utente acceda alla vista del grafo ma per lo store dell'organizzazione non sia ancora stato generato alcuno \textit{snapshot}, il sistema non può costruire il grafo e segnala l'assenza di dati analizzati. L'utente viene lasciato in una schermata informativa con un invito esplicito ad avviare una scansione (\textbf{UC7}) per produrre il primo \textit{snapshot}.
+        \item \textbf{L'utente filtra il grafo:} il flusso viene esteso tramite \textbf{UC19.1 -- Filtraggio grafo};
+        \item \textbf{Nessuna dipendenza da mostrare:} qualora per l'entità selezionata non risultino dipendenze o nessuna soddisfi i filtri applicati, il flusso viene esteso tramite \textbf{UC19.2 -- Visualizzazione assenza di dipendenze};
+        \item \textbf{Snapshot con copertura parziale:} qualora alcune parti dello store non siano state acquisite o analizzate, il flusso viene esteso tramite \textbf{UC19.3 -- Visualizzazione avviso copertura parziale}.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio vedere le dipendenze tra le entità in forma di grafo per capire come sono collegate le parti dello store.
+\end{itemize}
+
+\subsubsection{UC19.1 - Filtraggio grafo}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC19} relativa alla selezione delle sole entità e dipendenze di interesse;
+    \item \textbf{Precondizioni:} Durante \textbf{UC19} il sistema mostra il grafo;
+    \item \textbf{Postcondizioni:} L'utente visualizza solo le entità e le dipendenze che soddisfano i filtri applicati;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente imposta uno o più filtri tra tipologia di entità, tipologia di dipendenza e livello di confidenza;
+        \item Il sistema mostra le sole entità e dipendenze che li soddisfano.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio filtrare il grafo per concentrarmi sulle entità e sulle dipendenze che mi interessano.
+\end{itemize}
+
+\subsubsection{UC19.2 - Visualizzazione assenza di dipendenze}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC19} relativa a un'entità senza dipendenze da mostrare;
+    \item \textbf{Precondizioni:} Durante \textbf{UC19} per l'entità selezionata non risultano dipendenze o nessuna soddisfa i filtri applicati;
+    \item \textbf{Postcondizioni:} L'utente sa che non ci sono dipendenze da mostrare e se l'entità è stata analizzata;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema indica che non ci sono dipendenze da mostrare per l'entità selezionata;
+        \item Il sistema precisa se l'entità è stata analizzata oppure no, come nel caso dei temi non pubblicati, di cui non vengono acquisiti i file.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio sapere se un'entità è davvero priva di dipendenze o se non è stata analizzata, per non considerarla isolata per errore.
+\end{itemize}
+
+\subsubsection{UC19.3 - Visualizzazione avviso copertura parziale}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC19} relativa a uno \textit{snapshot} in cui alcune parti dello store non sono state acquisite o analizzate;
+    \item \textbf{Precondizioni:} Durante \textbf{UC19} lo \textit{snapshot} consultato ha copertura parziale;
+    \item \textbf{Postcondizioni:} L'utente sa che il grafo può essere incompleto e quali parti dello store non sono state acquisite o analizzate;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema indica, insieme al grafo, le parti dello store non acquisite o non analizzate;
+        \item Il sistema precisa che alcune entità o dipendenze potrebbero mancare.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio sapere se il grafo può essere incompleto, per non considerare assenti dipendenze che non sono state analizzate.
 \end{itemize}
 
 \subsubsection{UC20 - Ispezione evidenza di una dipendenza}
