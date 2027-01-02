@@ -97,7 +97,7 @@ Uno \textbf{scenario di errore} è una situazione anomala che impedisce di raggi
         \texttt{UC[Numero caso d'uso].E[Numero errore]} \quad (ad esempio \texttt{UC25.E1})
     \end{center}
     L'etichetta serve solo a collegare la descrizione testuale alla sua rappresentazione nel diagramma e non identifica un caso d'uso;
-    \item \textbf{Diagrammi}: gli errori sono raccolti nel riquadro \texttt{Scenari di errore} e collegati con una semplice associazione all'attore principale del caso d'uso in cui possono verificarsi, come avviene per i casi d'uso principali. Non hanno collegamenti con i casi d'uso: sono quindi escluse le relazioni \texttt{<<include>>} ed \texttt{<<extend>>} e le generalizzazioni.
+    \item \textbf{Diagrammi}: gli errori sono collegati con una semplice associazione all'attore principale del caso d'uso in cui possono verificarsi, come avviene per i casi d'uso principali, senza essere raccolti in un riquadro dedicato. Non hanno collegamenti con i casi d'uso: sono quindi escluse le relazioni \texttt{<<include>>} ed \texttt{<<extend>>} e le generalizzazioni.
 \end{itemize}
 
 \needspace{5\baselineskip}
@@ -186,7 +186,7 @@ Al fine di garantire omogeneità grafica e ridurre l'impegno di revisione incroc
     \item \textbf{Organizzazione e file}: i sorgenti PlantUML (\texttt{.puml}) sono versionati in \texttt{assets/src/} ed esportati in formato PNG in \texttt{assets/}. Ogni area funzionale si apre con un diagramma panoramico (\texttt{uc\_area\_<area>.puml}), mentre i casi d'uso con relazioni di inclusione, estensione, generalizzazione o scenari di errore dedicati dispongono di un diagramma di dettaglio (\texttt{uc<n>.puml} oppure \texttt{uc<n>\_<descrizione>.puml});
     \item \textbf{Stile uniforme}: tutti i sorgenti usano stile piatto e contenitori rettangolari (\texttt{skinparam packageStyle rectangle} e \texttt{skinparam shadowing false}), racchiudendo i casi d'uso nel perimetro \texttt{rectangle "Sonar"} e collocando gli attori all'esterno; gli attori secondari riportano lo stereotipo \texttt{<<sistema esterno>>};
     \item \textbf{Attori e livello di dettaglio}: nei diagrammi di area e di dettaglio si rappresenta esclusivamente l'attore primario meno privilegiato abilitato al caso d'uso (demandando la gerarchia completa al diagramma degli attori \texttt{uc\_attori.puml}), evitando associazioni ridondanti;
-    \item \textbf{Relazioni e scenari di errore}: \texttt{<<include>>} ed \texttt{<<extend>>} sono impiegati solo per sotto-funzionalità condivise o per comportamenti opzionali o alternativi che non costituiscono un errore (corredando ogni \texttt{<<extend>>} con una nota sulla condizione di attivazione); conformemente a UML~2.5.1, gli \textbf{scenari di errore} non sono modellati come \texttt{<<extend>>}, ma raccolti nel riquadro \texttt{Scenari di errore} e associati al solo attore principale (sezione~\ref{sec:errori-adr}).
+    \item \textbf{Relazioni e scenari di errore}: \texttt{<<include>>} ed \texttt{<<extend>>} sono impiegati solo per sotto-funzionalità condivise o per comportamenti opzionali o alternativi che non costituiscono un errore (corredando ogni \texttt{<<extend>>} con una nota sulla condizione di attivazione); conformemente a UML~2.5.1, gli \textbf{scenari di errore} non sono modellati come \texttt{<<extend>>}, ma associati al solo attore principale (sezione~\ref{sec:errori-adr}).
 \end{itemize}
 
 \needspace{5\baselineskip}
