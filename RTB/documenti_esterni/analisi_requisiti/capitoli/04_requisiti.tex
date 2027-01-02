@@ -130,7 +130,7 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     \requisito{RF-O-57}{L'utente deve poter filtrare le entità del catalogo per tipologia, stato e severità delle segnalazioni associate.}{RFO-12; UC12}{T}
     \requisito{RF-O-58}{L'utente deve poter ordinare le entità del catalogo.}{RFO-12; UC12}{T}
     \requisito{RF-O-59}{Per uno \textit{snapshot} con copertura parziale, il catalogo, l'elenco delle segnalazioni e il grafo devono indicare le famiglie di risorse non acquisite, distinguendo questa situazione dall'assenza di entità.}{RFO-20; UC12; UC12.1; UC17; UC17.2; UC17.3; UC19; UC19.3}{T}
-    \requisito{RF-O-60}{Il sistema deve indicare esplicitamente l'assenza di risultati di una ricerca o di un filtro e, in assenza di \textit{snapshot}, proporre di avviare una scansione.}{Interno; UC12; UC19.2; UC21.1}{T}
+    \requisito{RF-O-60}{Il sistema deve indicare esplicitamente l'assenza di risultati di una ricerca o di un filtro e, in assenza di \textit{snapshot}, proporre di avviare una scansione.}{Interno; UC12; UC19.2; UC21.1; UC22.3}{T}
     \requisito{RF-O-61}{L'utente deve poter consultare il dettaglio di un'entità: attributi letti dallo store, dipendenze in entrata e in uscita con origine dell'evidenza e livello di confidenza, segnalazioni che la riguardano; da esso deve poter raggiungere le entità collegate.}{RFO-13; UC13}{T}
     \requisito{RF-O-62}{Il dettaglio di una definizione di \textit{metafield} deve mostrare l'utilizzo stimato, la dimensione del campione e l'incertezza della stima.}{RFO-07; RFO-13; UC13}{T}
     \requisito{RF-O-63}{Il dettaglio di un'entità deve indicare con la relativa motivazione le informazioni non acquisite o non analizzate, senza presentarle come assenti.}{RFO-20; UC13; UC13.1}{T}
@@ -145,7 +145,7 @@ La colonna \textit{Verifica} indica il metodo con cui sarà accertato il soddisf
     % Snapshot ed esportazione
     \requisito{RF-O-71}{L'utente deve poter consultare gli \textit{snapshot} di uno store in ordine cronologico, con data, modalità di avvio, copertura, numero di entità e di segnalazioni, e selezionarne uno su cui effettuare le consultazioni.}{RFO-09; UC12; UC17; UC19; UC21}{T}
     \requisito{RF-O-72}{L'utente deve poter confrontare due \textit{snapshot} dello stesso store, visualizzando le entità aggiunte, rimosse e modificate, le dipendenze cambiate e le segnalazioni nuove o non più presenti.}{RFO-15; Cap. \S4.5; UC22}{T}
-    \requisito{RF-O-73}{L'utente deve poter filtrare le differenze tra due \textit{snapshot} per tipo di variazione e per tipologia di entità; le modifiche significative devono essere evidenziate.}{RFO-15; UC22}{T}
+    \requisito{RF-O-73}{L'utente deve poter filtrare le differenze tra due \textit{snapshot} per tipo di variazione e per tipologia di entità; le modifiche significative devono essere evidenziate.}{RFO-15; UC22; UC22.2}{T}
     \requisito{RF-O-74}{Se uno dei due \textit{snapshot} confrontati ha copertura parziale, il sistema deve indicare per quali famiglie di risorse il confronto non è attendibile e non deve presentare come rimosse le entità non acquisite.}{RFO-15; RFO-20; UC22; UC22.1}{T}
     % DA VALIDARE con Halue: formati aggiuntivi (PDF, CSV/XLSX) e scelta delle sezioni del pacchetto
     \requisito{RF-O-75}{L'utente deve poter esportare la documentazione di uno \textit{snapshot} come pacchetto autoconsistente in formato Markdown o HTML, comprendente catalogo, dettaglio delle entità, dipendenze corredate da diagrammi, segnalazioni e copertura; se la generazione non va a buon fine, il sistema deve consentire di ripeterla.}{RFO-16; Cap. \S4.5; UC23; UC23.1}{T}
@@ -411,6 +411,8 @@ Il tracciamento collega ogni fonte ai requisiti che la soddisfano; la direzione 
     UC21.1 & RF-O-60 \\ \hline
     UC22 & RF-O-72, RF-O-73, RF-O-74 \\ \hline
     UC22.1 & RF-O-74 \\ \hline
+    UC22.2 & RF-O-73 \\ \hline
+    UC22.3 & RF-O-60 \\ \hline
     UC23 & RF-O-75 \\ \hline
     UC23.1 & RF-O-75 \\ \hline
     UC24 & RF-D-14 \\ \hline

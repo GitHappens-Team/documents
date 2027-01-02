@@ -685,7 +685,7 @@ I casi d'uso di quest'area riguardano l'esplorazione della documentazione prodot
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
     \item \textbf{Descrizione:} L'utente consulta le informazioni di una singola entità: gli attributi letti dallo store, le dipendenze con le altre entità, le eventuali segnalazioni, annotazioni e descrizioni generate;
-    \item \textbf{Precondizioni:} L'utente ha selezionato un'entità dal catalogo (\textbf{UC12}), da una stima dell'impatto (\textbf{UC16}), da una segnalazione (\textbf{UC18}) o dal grafo (\textbf{UC19});
+    \item \textbf{Precondizioni:} L'utente ha selezionato un'entità dal catalogo (\textbf{UC12}), da una stima dell'impatto (\textbf{UC16}), da una segnalazione (\textbf{UC18}), dal grafo (\textbf{UC19}) o da un confronto tra \textit{snapshot} (\textbf{UC22});
     \item \textbf{Postcondizioni:} L'utente visualizza il dettaglio dell'entità selezionata;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
@@ -1209,6 +1209,11 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \item \textbf{User story associata:} Come utente autenticato voglio sapere se per lo store non esiste ancora alcuno \textit{snapshot}, per poter avviare la prima scansione.
 \end{itemize}
 
+% Revisione UC22 (testo e diagramma):
+% - Filtri spostati in un'estensione (UC22.2), perche' sono facoltativi. Apertura del dettaglio di un'entita' rimossa
+%   dallo scenario: e' nelle precondizioni di UC13.
+% - Aggiunto UC22.3: due snapshot uguali sono un caso frequente, ad esempio con le scansioni pianificate.
+% - Aggiunta l'evidenza delle modifiche significative, richiesta da RFO-15 e RF-O-73.
 \subsubsection{UC22 - Confronto tra snapshot}
 \begin{figure}[H]
     \centering
@@ -1216,6 +1221,7 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \caption{UC22 - Confronto tra snapshot}
     \label{fig:uc22}
 \end{figure}
+% DA VALIDARE con Halue: quali modifiche sono da considerare significative (RFO-15 non lo definisce)
 
 \begin{itemize}
     \item \textbf{Attore principale:} Utente base;
@@ -1224,15 +1230,15 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \item \textbf{Postcondizioni:} L'utente visualizza le differenze tra i due \textit{snapshot} selezionati;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item L'utente seleziona i due \textit{snapshot} da confrontare;
-        \item Il sistema mostra le entità aggiunte, rimosse e modificate, insieme alle dipendenze cambiate;
-        \item Il sistema mostra le segnalazioni nuove e quelle non più presenti;
-        \item L'utente filtra le differenze per tipo di variazione (aggiunta, rimozione, modifica) o per tipologia di entità;
-        \item L'utente seleziona una differenza per consultare il dettaglio dell'entità (\textbf{UC13}).
+        \item L'utente seleziona i due \textit{snapshot} da confrontare. Se arriva da una notifica (\textbf{UC11}), sono già selezionati e lo scenario prosegue dal passo 2;
+        \item Il sistema mostra le entità aggiunte, rimosse e modificate e le dipendenze cambiate, evidenziando le modifiche significative;
+        \item Il sistema mostra le segnalazioni nuove e quelle non più presenti.
     \end{enumerate}
     \item \textbf{Estensioni:}
     \begin{itemize}
-        \item \textbf{Uno dei due snapshot ha copertura parziale:} qualora almeno uno dei due \textit{snapshot} selezionati per il confronto presenti una copertura parziale, il flusso viene esteso tramite \textbf{UC22.1 -- Visualizzazione avviso confronto non attendibile}. Il sistema mostra comunque le differenze rilevabili ma indica esplicitamente per quali famiglie di risorse il confronto non è attendibile, senza presentare come rimosse le entità non acquisite.
+        \item \textbf{Uno dei due snapshot ha copertura parziale:} qualora almeno uno dei due \textit{snapshot} selezionati per il confronto presenti una copertura parziale, il flusso viene esteso tramite \textbf{UC22.1 -- Visualizzazione avviso confronto non attendibile}. Il sistema mostra comunque le differenze rilevabili ma indica esplicitamente per quali famiglie di risorse il confronto non è attendibile, senza presentare come rimosse le entità non acquisite;
+        \item \textbf{L'utente filtra le differenze:} il flusso viene esteso tramite \textbf{UC22.2 -- Filtraggio differenze};
+        \item \textbf{Nessuna differenza da mostrare:} qualora i due \textit{snapshot} non presentino differenze o nessuna soddisfi i filtri applicati, il flusso viene esteso tramite \textbf{UC22.3 -- Visualizzazione assenza di differenze}.
     \end{itemize}
     \item \textbf{User story associata:} Come utente autenticato voglio confrontare due \textit{snapshot} per sapere cosa è stato aggiunto, rimosso o modificato nello store.
 \end{itemize}
@@ -1245,10 +1251,36 @@ I casi d'uso di quest'area riguardano lo storico degli \textit{snapshot}, il con
     \item \textbf{Postcondizioni:} L'utente sa per quali famiglie di risorse il confronto non è attendibile;
     \item \textbf{Scenario principale:}
     \begin{enumerate}
-        \item Il sistema individua le famiglie di risorse non acquisite in almeno uno dei due \textit{snapshot};
         \item Il sistema indica per quali famiglie il confronto non è attendibile e non presenta come rimosse le entità non acquisite.
     \end{enumerate}
     \item \textbf{User story associata:} Come utente autenticato voglio sapere quando un confronto tra \textit{snapshot} non è attendibile, per non scambiare una lacuna per una rimozione.
+\end{itemize}
+
+\subsubsection{UC22.2 - Filtraggio differenze}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC22} relativa alla selezione delle sole differenze di interesse;
+    \item \textbf{Precondizioni:} Durante \textbf{UC22} il sistema mostra le differenze tra i due \textit{snapshot};
+    \item \textbf{Postcondizioni:} L'utente visualizza solo le differenze che soddisfano i filtri applicati;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item L'utente imposta uno o più filtri tra tipo di variazione (aggiunta, rimozione, modifica) e tipologia di entità;
+        \item Il sistema mostra le sole differenze che li soddisfano.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio filtrare le differenze tra due \textit{snapshot} per concentrarmi su quelle che mi interessano.
+\end{itemize}
+
+\subsubsection{UC22.3 - Visualizzazione assenza di differenze}
+\begin{itemize}
+    \item \textbf{Attore principale:} Utente base;
+    \item \textbf{Descrizione:} Estensione di \textbf{UC22} relativa all'assenza di differenze da mostrare;
+    \item \textbf{Precondizioni:} Durante \textbf{UC22} i due \textit{snapshot} non presentano differenze o nessuna soddisfa i filtri applicati;
+    \item \textbf{Postcondizioni:} L'utente sa che non ci sono differenze da mostrare;
+    \item \textbf{Scenario principale:}
+    \begin{enumerate}
+        \item Il sistema indica che non ci sono differenze da mostrare, precisando se i due \textit{snapshot} sono uguali o se nessuna differenza soddisfa i filtri applicati.
+    \end{enumerate}
+    \item \textbf{User story associata:} Come utente autenticato voglio sapere se tra due \textit{snapshot} non è cambiato nulla, per non dover controllare di nuovo lo store.
 \end{itemize}
 
 %\subsubsection{UC24 - Confronto tra temi}

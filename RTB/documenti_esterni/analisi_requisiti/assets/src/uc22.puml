@@ -10,12 +10,28 @@ rectangle "Sonar" {
 
     usecase "UC22.1 - Visualizzazione avviso\nconfronto non attendibile" as UC22_1
 
-    UC22_1 ..> UC22 : <<extend>>
+    usecase "UC22.2 - Filtraggio differenze" as UC22_2
+
+    usecase "UC22.3 - Visualizzazione\nassenza di differenze" as UC22_3
+
+    UC22_2 ..> UC22 : <<extend>>
+    note on link
+      L'utente applica
+      uno o più filtri
+    end note
+
+    UC22_1 .up.> UC22 : <<extend>>
     note on link
       Almeno uno dei due snapshot
       con copertura parziale
     end note
+
+    UC22_3 .up.> UC22 : <<extend>>
+    note on link
+      Nessuna differenza
+      da mostrare
+    end note
 }
 
-AuthUser -- UC22
+AuthUser -right- UC22
 @enduml
